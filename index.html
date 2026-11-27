@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShouArchive — iOS 프로파일 관리 · IPA/APK 검사 (Mac)</title>
-  <meta name="description" content="프로비저닝 프로파일 관리, IPA·APK·AAB 산출물 검사를 한 앱에서. 파일은 Mac 안에서만 읽습니다. macOS 15 이상 · 한 번 구매 · 2026년 12월 31일까지 모든 기능 무료.">
+  <title>ShouArchive — iOS · Android 빌드 · 서명 · 검사 · 스토어 배포 (Mac)</title>
+  <meta name="description" content="iOS · Android 앱의 빌드 · 서명 · 검사 · 스토어 배포를 워크플로로 이어 Mac 한 대에서. 코드와 키는 Mac 안에 있습니다. macOS 15 이상 · 한 번 구매 · 2026년 12월 31일까지 모든 기능 무료.">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ShouArchive — iOS 프로파일 관리 · IPA/APK 검사">
-  <meta property="og:description" content="프로비저닝 프로파일 관리, IPA·APK·AAB 산출물 검사를 한 앱에서. macOS 15 이상.">
+  <meta property="og:title" content="ShouArchive — iOS · Android 빌드 · 서명 · 검사 · 스토어 배포">
+  <meta property="og:description" content="빌드 · 서명 · 검사 · 스토어 배포를 워크플로로 이어 Mac 한 대에서. macOS 15 이상.">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="ko_KR">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="es" href="https://shouarchive.beakbig.com/es/">
   <link rel="alternate" hreflang="x-default" href="https://shouarchive.beakbig.com/en/">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 
@@ -29,7 +30,7 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="30" height="30">ShouArchive</a>
     <nav class="nav" aria-label="주 메뉴">
-      <a href="#features" aria-current="page">기능</a>
+      <a href="#highlights" aria-current="page">기능</a>
       <a href="pricing">가격</a>
       <a href="download">다운로드</a>
       <a href="support">지원</a>
@@ -40,373 +41,508 @@
 </header>
 
 <main>
-  <section class="hero">
+  <section class="p-hero">
     <div class="wrap">
       <img class="hero-icon" src="assets/icon.png" alt="ShouArchive 앱 아이콘" width="512" height="512">
-      <div>
-        <h1>ShouArchive</h1>
-        <p class="tagline">iOS · Android 앱의 빌드 · 서명 · 검사 · 스토어 배포를 Mac 한 대에서.</p>
-        <p class="sub">프로젝트를 등록하고 컴파일 · 서명 · 배포 파일 만들기 · 검사 · 업로드를 워크플로로 이어 돌립니다. 트리거와 메신저 승인으로 내 Mac 을 빌드 서버처럼 쓰고, 프로비저닝 프로파일과 키 · 스토어 등록 정보도 같은 앱에서 관리합니다. 코드와 키는 Mac 안에 있습니다. 본인의 Apple · Google 개발자 계정과 인증서로, 직접 만든 앱을 빌드 · 서명 · 배포하는 개발자 도구입니다.</p>
-        <div class="palette" aria-hidden="true">
-          <span style="background:#3EC0F0"></span><span style="background:#E6007E"></span><span style="background:#FF6B1A"></span><span style="background:#6B3FE0"></span><span style="background:#8BE000"></span>
-        </div>
-        <div class="hero-actions">
+      <p class="p-name">ShouArchive</p>
+      <h1>빌드부터 스토어까지.<br><em>Mac 한 대로.</em></h1>
+      <p class="tagline">iOS · Android 앱의 빌드 · 서명 · 검사 · 스토어 배포를 워크플로로 이어 돌립니다. 코드와 키는 Mac 안에 있습니다.</p>
+      <div class="hero-actions">
           <a class="btn mac-only" href="download">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
             <span data-if="!free_period.until" hidden>다운로드 · <span data-price="trial_days">14</span>일 체험</span><span data-if="free_period.until">무료 다운로드</span>
           </a>
           <p class="mac-note" data-if="commercial.download">ShouArchive 는 Mac 용 앱입니다. Mac 에서 이 페이지를 열어 내려받으세요.</p>
-          <a class="btn ghost" href="#features">기능 살펴보기</a>
+          <a class="btn ghost" href="#highlights">기능 살펴보기</a>
         </div>
-        <p class="hero-note">macOS 15 Sequoia 이상 · Apple Silicon · Intel · <a href="pricing">한 번 구매 <span data-price="commercial.price">US$29</span></a><span data-if="!free_period.until" hidden> · 결제 수단 없이 <span data-price="trial_days">14</span>일 체험</span></p>
-        <p class="hero-note" data-if="free_period.until"><strong><span data-price="free_period.until">2026년 12월 31일</span>까지 모든 기능 무료</strong> — 라이선스 없이 앱 빌드 · OTA 배포 · 스토어 배포까지 씁니다.</p>
-        <p class="hero-note" data-if="early_bird.percent commercial.checkout"><strong>얼리버드 <span data-price="early_bird.percent">30%</span> 할인</strong> — <span data-price="early_bird.until">2026년 12월 31일</span>까지 첫 구매에 적용 · 갱신 요금은 그대로</p>
-      </div>
+      <p class="hero-note">macOS 15 Sequoia 이상 · Apple Silicon · Intel · <a href="pricing">한 번 구매 <span data-price="commercial.price">US$29</span></a><span data-if="!free_period.until" hidden> · 결제 수단 없이 <span data-price="trial_days">14</span>일 체험</span></p>
+<p class="hero-note" data-if="free_period.until"><strong><span data-price="free_period.until">2026년 12월 31일</span>까지 모든 기능 무료</strong> — 라이선스 없이 앱 빌드 · OTA 배포 · 스토어 배포까지 씁니다.</p>
+<p class="hero-note" data-if="early_bird.percent commercial.checkout"><strong>얼리버드 <span data-price="early_bird.percent">30%</span> 할인</strong> — <span data-price="early_bird.until">2026년 12월 31일</span>까지 첫 구매에 적용 · 갱신 요금은 그대로</p>
+    </div>
+    <div class="p-stage reveal">
+      <figure class="p-frame">
+<video muted loop playsinline preload="metadata" width="1440" height="900" poster="assets/screenshots/ko/hero.png" aria-label="ShouArchive 화면: 대시보드, 프로젝트 개요, 워크플로를 차례로 보는 모습"><source src="assets/screenshots/ko/hero.mp4" type="video/mp4"></video>
+<button class="p-toggle" type="button" hidden aria-label="영상 멈춤 · 재생"><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.3v11.4a.6.6 0 0 0 .9.5l9-5.7a.6.6 0 0 0 0-1L4.9 1.8a.6.6 0 0 0-.9.5z"/></svg></button>
+</figure>
     </div>
   </section>
-
-  <section class="section" id="features">
+  <nav class="p-localnav" aria-label="기능 꼭지">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow cyan">프로젝트 · 워크플로</p>
-        <h2>프로젝트를 등록하고, 빌드부터 업로드까지 노드로 잇기</h2>
+      <ul>
+        <li><a href="#features">워크플로</a></li>
+        <li><a href="#cicd">CI/CD</a></li>
+        <li><a href="#store">스토어</a></li>
+        <li><a href="#profiles">프로파일</a></li>
+        <li><a href="#inspect">검사</a></li>
+        <li><a href="#plans">계획</a></li>
+        <li><a href="#ai">AI 연동</a></li>
+        <li><a href="#screens">화면</a></li>
+      </ul>
+      <a class="btn mac-only" href="download">다운로드</a>
+    </div>
+  </nav>
+  <section class="p-highlights" id="highlights">
+    <div class="wrap p-head">
+      <h2>한눈에 보기.</h2>
+      <div class="p-arrows"><button type="button" data-rail="prev" aria-label="앞 카드"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" data-rail="next" aria-label="다음 카드"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="p-rail">
+      <a class="p-card c-cyan" href="#features"><div class="p-card-text"><p class="k">워크플로</p><h3>컴파일부터 업로드까지 노드로 이어 실행</h3></div><img src="assets/screenshots/ko/flow.png" alt="" width="2880" height="1800" loading="lazy"></a>
+      <a class="p-card c-orange" href="#cicd"><div class="p-card-text"><p class="k">CI/CD</p><h3>트리거와 메신저 승인으로 내 Mac 을 빌드 서버처럼</h3></div><img src="assets/screenshots/ko/cicd.png" alt="" width="2880" height="1800" loading="lazy"></a>
+      <a class="p-card c-magenta" href="#store"><div class="p-card-text"><p class="k">스토어</p><h3>App Store · Google Play 등록 정보와 출시</h3></div><img src="assets/screenshots/ko/store.png" alt="" width="2880" height="1800" loading="lazy"></a>
+      <a class="p-card c-cyan" href="#profiles"><div class="p-card-text"><p class="k">프로파일</p><h3>프로비저닝 프로파일의 남은 날 · 만들기 · 기기 등록</h3></div><img src="assets/screenshots/ko/profiles.png" alt="" width="2880" height="1800" loading="lazy"></a>
+      <a class="p-card c-magenta" href="#inspect"><div class="p-card-text"><p class="k">검사</p><h3>IPA · APK · AAB 를 올리기 전에 열어 보기</h3></div><img src="assets/screenshots/ko/inspect.png" alt="" width="2880" height="1800" loading="lazy"></a>
+      <a class="p-card c-violet" href="#plans"><div class="p-card-text"><p class="k">계획</p><h3>일정 · 칸반보드 · 개발 노트 · 소식</h3></div><img src="assets/screenshots/ko/plans.png" alt="" width="2880" height="1800" loading="lazy"></a>
+      <a class="p-card c-lime" href="#ai"><div class="p-card-text"><p class="k">AI 연동</p><h3>AI 도구에게 묻고, 승인한 일만 맡기기</h3></div><img src="assets/screenshots/ko/ai.png" alt="" width="2880" height="1800" loading="lazy"></a>
+    </div>
+    <div class="p-dots"></div>
+  </section>
+  <section class="p-pledge">
+    <div class="wrap">
+      <div class="reveal"><h3>Mac 안에서.</h3><p>코드와 키는 Mac 안에 있습니다. 산출물 검사는 파일을 바꾸지 않고, 어디에도 올리지 않습니다.</p></div>
+      <div class="reveal"><h3>승인한 일만.</h3><p>업로드 · 심사 제출처럼 밖으로 나가는 일은 확인을 받은 뒤에 돕니다. 자리에 없으면 메신저로 묻습니다.</p></div>
+      <div class="reveal"><h3>내 계정으로.</h3><p>본인의 Apple · Google 개발자 계정과 인증서로, 직접 만든 앱을 빌드 · 서명 · 배포하는 개발자 도구입니다.</p></div>
+    </div>
+  </section>
+  <section class="p-chapter is-paper c-cyan" id="features">
+    <div class="wrap">
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">프로젝트 · 워크플로</p>
+        <h2>빌드부터 업로드까지.<br>노드로 잇습니다.</h2>
         <p class="lead">프로젝트 폴더를 등록하면 그 프로젝트의 개요 · 워크플로 · 계획 · 라이브러리 · 배포 · 스토어 · 프로파일 · 기록이 한자리에 모입니다. 빌드는 워크플로로 합니다 — 컴파일 · 서명 · 배포 파일 만들기 · 검사 · 업로드를 노드로 이어 차례로 돌립니다.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>프로젝트</h3>
-          <ul>
-            <li>폴더를 골라 등록 — 그 안의 <strong>Xcode · Gradle 프로젝트</strong>를 찾아 iOS · Android 자리로 (Flutter · React Native 폴더도)</li>
-            <li><strong>개요</strong>: 버전 · 스킴별 빌드 정보 · Git 브랜치 · 이 프로젝트의 워크플로 · 개발 노트 · 최근 빌드</li>
-            <li>스킴마다 <strong>서명 기본값</strong>(팀 · 인증서 · 프로파일 · 방식)을 정해 두면 워크플로의 서명 노드가 물려받습니다</li>
-            <li><strong>라이브러리</strong>: 외부 라이브러리 목록 · 최신 버전 · 업데이트</li>
-            <li>스토어에만 있는 앱은 <strong>이름만</strong>, 웹 사이트 · 서버 저장소는 <strong>폴더만</strong> 등록할 수 있습니다</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>iOS · Mac 워크플로</h3>
-          <ul>
-            <li>프로젝트 → 테스트 → 컴파일 → 서명 → 배포 파일 만들기 → 산출물 검사 → 업로드</li>
-            <li>서명 방식 <strong>App Store · Ad Hoc · Enterprise · Development · Direct Distribution (Mac)</strong> — 이은 서명마다 배포 파일이 하나씩</li>
-            <li>App Store 업로드 뒤 <strong>TestFlight</strong>(테스트할 내용 · 그룹) 또는 <strong>App Store 정보 입력 → 심사 제출</strong></li>
-            <li>Mac 앱은 Developer ID 서명 · 공증 · DMG, <strong>Sparkle appcast</strong> 까지</li>
-            <li>Ad Hoc · Enterprise · Development 는 <strong>OTA 설치 페이지 · QR</strong> 을 같이 만듭니다</li>
-            <li>실행할 때만 쓰는 버전 · 빌드 번호 · 릴리스 노트를 넣는 <strong>「값 넣고 실행」</strong></li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Android · 그 밖의 노드</h3>
-          <ul>
-            <li>Gradle 로 <strong>APK · AAB</strong> 만들기 → 산출물 검사 → <strong>Google Play 업로드</strong></li>
-            <li><strong>다른 곳에 올리기</strong>: S3 호환 저장소(Cloudflare R2 등) · Firebase App Distribution · GitHub Releases · SFTP · HTTP</li>
-            <li><strong>명령 실행</strong>: 컴파일 앞이나 배포 파일이 나온 뒤에 셸 명령을 돌리고, 버전 · 빌드 번호 · 브랜치 · 파일 경로를 환경 변수로 받습니다</li>
-            <li><strong>Godot 게임</strong>: Godot 이 프로젝트를 내보낸 뒤 이어서 빌드합니다</li>
-            <li><strong>폴더 워크플로</strong>: 컴파일 없이 폴더에서 명령만 — 웹 사이트 빌드 · 배포 스크립트</li>
-          </ul>
-          <p class="card-note">업로드 · 심사 제출처럼 밖으로 나가는 노드는 확인을 받은 뒤에 돕니다. 노드마다 「실행 전 확인」 을 켤 수도 있습니다.</p>
-        </article>
+      <div class="p-media reveal">
+<figure class="p-frame">
+<video muted loop playsinline preload="metadata" width="1440" height="900" poster="assets/screenshots/ko/flow.png" aria-label="워크플로 화면: 컴파일 · 서명 · 배포 파일 만들기 · 검사 · 업로드 노드가 차례로 도는 모습"><source src="assets/screenshots/ko/flow.mp4" type="video/mp4"></video>
+<button class="p-toggle" type="button" hidden aria-label="영상 멈춤 · 재생"><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.3v11.4a.6.6 0 0 0 .9.5l9-5.7a.6.6 0 0 0 0-1L4.9 1.8a.6.6 0 0 0-.9.5z"/></svg></button>
+</figure>
+<p class="p-caption">워크플로 — 노드를 이어 두고 처음부터 실행</p>
+      </div>
+      <div class="p-tiles">
+        <article class="p-tile reveal">
+<h3>프로젝트</h3>
+<p>폴더를 고르면 그 안의 Xcode · Gradle 프로젝트를 찾아 등록합니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>폴더를 골라 등록 — 그 안의 <strong>Xcode · Gradle 프로젝트</strong>를 찾아 iOS · Android 자리로 (Flutter · React Native 폴더도)</li>
+<li><strong>개요</strong>: 버전 · 스킴별 빌드 정보 · Git 브랜치 · 이 프로젝트의 워크플로 · 개발 노트 · 최근 빌드</li>
+<li>스킴마다 <strong>서명 기본값</strong>(팀 · 인증서 · 프로파일 · 방식)을 정해 두면 워크플로의 서명 노드가 물려받습니다</li>
+<li><strong>라이브러리</strong>: 외부 라이브러리 목록 · 최신 버전 · 업데이트</li>
+<li>스토어에만 있는 앱은 <strong>이름만</strong>, 웹 사이트 · 서버 저장소는 <strong>폴더만</strong> 등록할 수 있습니다</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>iOS · Mac 워크플로</h3>
+<p>컴파일 · 서명 · 배포 파일 만들기 · 검사 · 업로드를 차례로 돌립니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>프로젝트 → 테스트 → 컴파일 → 서명 → 배포 파일 만들기 → 산출물 검사 → 업로드</li>
+<li>서명 방식 <strong>App Store · Ad Hoc · Enterprise · Development · Direct Distribution (Mac)</strong> — 이은 서명마다 배포 파일이 하나씩</li>
+<li>App Store 업로드 뒤 <strong>TestFlight</strong>(테스트할 내용 · 그룹) 또는 <strong>App Store 정보 입력 → 심사 제출</strong></li>
+<li>Mac 앱은 Developer ID 서명 · 공증 · DMG, <strong>Sparkle appcast</strong> 까지</li>
+<li>Ad Hoc · Enterprise · Development 는 <strong>OTA 설치 페이지 · QR</strong> 을 같이 만듭니다</li>
+<li>실행할 때만 쓰는 버전 · 빌드 번호 · 릴리스 노트를 넣는 <strong>「값 넣고 실행」</strong></li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>Android · 그 밖의 노드</h3>
+<p>APK · AAB, 다른 곳에 올리기, 명령 실행, Godot, 폴더 워크플로.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>Gradle 로 <strong>APK · AAB</strong> 만들기 → 산출물 검사 → <strong>Google Play 업로드</strong></li>
+<li><strong>다른 곳에 올리기</strong>: S3 호환 저장소(Cloudflare R2 등) · Firebase App Distribution · GitHub Releases · SFTP · HTTP</li>
+<li><strong>명령 실행</strong>: 컴파일 앞이나 배포 파일이 나온 뒤에 셸 명령을 돌리고, 버전 · 빌드 번호 · 브랜치 · 파일 경로를 환경 변수로 받습니다</li>
+<li><strong>Godot 게임</strong>: Godot 이 프로젝트를 내보낸 뒤 이어서 빌드합니다</li>
+<li><strong>폴더 워크플로</strong>: 컴파일 없이 폴더에서 명령만 — 웹 사이트 빌드 · 배포 스크립트</li>
+</ul>
+<p class="card-note">업로드 · 심사 제출처럼 밖으로 나가는 노드는 확인을 받은 뒤에 돕니다. 노드마다 「실행 전 확인」 을 켤 수도 있습니다.</p>
+</details>
+</article>
       </div>
     </div>
   </section>
-
-  <section class="section alt" id="cicd">
+  <section class="p-chapter is-stage c-orange" id="cicd">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow orange">CI/CD</p>
-        <h2>내 Mac 이 빌드 서버 — 트리거 · 승인 · 알림</h2>
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">CI/CD</p>
+        <h2>내 Mac 이<br>빌드 서버.</h2>
         <p class="lead">CI/CD 를 켜면 창 없이 도는 상주 실행이 이 Mac 에서 워크플로를 돌립니다. 코드 · 인증서 · 키는 Mac 밖으로 나가지 않습니다.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>트리거</h3>
-          <ul>
-            <li><strong>수동 · 일정 · 브랜치 새 커밋 · 태그</strong> — 워크플로마다 몇 개든</li>
-            <li>브랜치 · 태그는 패턴으로 고릅니다(연결된 Git 저장소의 브랜치 목록에서 고르기)</li>
-            <li><strong>「검증만」</strong> 을 켜면 테스트 · 컴파일까지만 돕니다</li>
-            <li>트리거로 돌 때는 <strong>커밋한 코드</strong>로 빌드합니다 — 작업 중인 폴더와 섞이지 않게 따로 받아서</li>
-            <li>일정 · 커밋 · 태그 트리거는 CI/CD 를 켠 Mac 이 깨어 있을 때 돕니다</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>메신저 승인</h3>
-          <ul>
-            <li>확인이 필요한 단계에서 <strong>Slack · Discord · Telegram</strong> 으로 승인 · 거절 버튼을 보냅니다</li>
-            <li><strong>정해 둔 승인자</strong>가 먼저 누른 답 하나만 받고, 누가 언제 눌렀는지 실행 기록에 남깁니다</li>
-            <li>정한 시간 안에 답이 없으면 그 실행을 멈춥니다 — 사람 없이 올리지 않습니다</li>
-            <li>채팅에서 워크플로를 골라 바로 돌릴 수도 있습니다</li>
-            <li>워크플로마다 쓸 메신저를 고릅니다</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>결과 알림</h3>
-          <ul>
-            <li>성공 · 실패 · 멈춤 · 확인 기다림을 <strong>Mac 알림</strong>과 메신저로</li>
-            <li>메신저에는 <strong>요약만</strong> 보냅니다 — 로그 원문과 이 Mac 의 경로는 빼고</li>
-            <li>빌드가 도는 동안 화면 맨 위 가운데에 단계 · 결과를 보여 줍니다</li>
-            <li>실행마다 노드 상태 · 로그 · 확인 답을 기록으로 남깁니다</li>
-          </ul>
-          <p class="card-note">CI/CD 는 라이선스 하나에 Mac 한 대에서 켭니다.</p>
-        </article>
+      <div class="p-media reveal">
+<figure class="p-frame">
+<img src="assets/screenshots/ko/cicd.png" alt="도구 › CI/CD 화면: 상주 실행 상태, 결과 알림, 메신저 승인 설정" width="2880" height="1800" loading="lazy">
+</figure>
+<p class="p-caption">도구 › CI/CD — 상주 실행 · 결과 알림 · 메신저 승인</p>
+      </div>
+      <div class="p-tiles">
+        <article class="p-tile reveal">
+<h3>트리거</h3>
+<p>수동 · 일정 · 브랜치 새 커밋 · 태그로 워크플로를 시작합니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li><strong>수동 · 일정 · 브랜치 새 커밋 · 태그</strong> — 워크플로마다 몇 개든</li>
+<li>브랜치 · 태그는 패턴으로 고릅니다(연결된 Git 저장소의 브랜치 목록에서 고르기)</li>
+<li><strong>「검증만」</strong> 을 켜면 테스트 · 컴파일까지만 돕니다</li>
+<li>트리거로 돌 때는 <strong>커밋한 코드</strong>로 빌드합니다 — 작업 중인 폴더와 섞이지 않게 따로 받아서</li>
+<li>일정 · 커밋 · 태그 트리거는 CI/CD 를 켠 Mac 이 깨어 있을 때 돕니다</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>메신저 승인</h3>
+<p>Slack · Discord · Telegram 의 버튼으로 승인하거나 거절합니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>확인이 필요한 단계에서 <strong>Slack · Discord · Telegram</strong> 으로 승인 · 거절 버튼을 보냅니다</li>
+<li><strong>정해 둔 승인자</strong>가 먼저 누른 답 하나만 받고, 누가 언제 눌렀는지 실행 기록에 남깁니다</li>
+<li>정한 시간 안에 답이 없으면 그 실행을 멈춥니다 — 사람 없이 올리지 않습니다</li>
+<li>채팅에서 워크플로를 골라 바로 돌릴 수도 있습니다</li>
+<li>워크플로마다 쓸 메신저를 고릅니다</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>결과 알림</h3>
+<p>성공 · 실패 · 멈춤 · 확인 기다림을 Mac 알림과 메신저로 받습니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>성공 · 실패 · 멈춤 · 확인 기다림을 <strong>Mac 알림</strong>과 메신저로</li>
+<li>메신저에는 <strong>요약만</strong> 보냅니다 — 로그 원문과 이 Mac 의 경로는 빼고</li>
+<li>빌드가 도는 동안 화면 맨 위 가운데에 단계 · 결과를 보여 줍니다</li>
+<li>실행마다 노드 상태 · 로그 · 확인 답을 기록으로 남깁니다</li>
+</ul>
+<p class="card-note">CI/CD 는 라이선스 하나에 Mac 한 대에서 켭니다.</p>
+</details>
+</article>
       </div>
     </div>
   </section>
-
-  <section class="section" id="store">
+  <section class="p-chapter  c-magenta" id="store">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow magenta">스토어 · 배포</p>
-        <h2>App Store · Google Play 일을 앱 안에서</h2>
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">스토어 · 배포</p>
+        <h2>스토어 일도<br>앱 안에서.</h2>
         <p class="lead">App Store Connect API 키와 Google Play 서비스 계정 키로, 스토어 등록 정보와 출시를 Mac 에서 처리합니다.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>App Store</h3>
-          <ul>
-            <li>새 버전 만들기 · 언어별 문구 · 「새로운 기능」</li>
-            <li>스크린샷 올리기</li>
-            <li>빌드 연결 · <strong>심사 제출</strong> · 출시</li>
-            <li>TestFlight 빌드 · 테스트할 내용 · 그룹</li>
-            <li>고객 리뷰 보기 · 답변</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Google Play</h3>
-          <ul>
-            <li>앱 설정 · 언어별 문구 · 이미지</li>
-            <li>테스트 · 프로덕션 <strong>트랙 출시</strong></li>
-            <li>리뷰 보기 · 답변</li>
-            <li>바꿀 것을 모아 본 뒤 한 번에 적용</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>배포 파일 나누기</h3>
-          <ul>
-            <li><strong>OTA 배포</strong>: 설치 페이지(install.html) · manifest · QR 코드 만들기</li>
-            <li>만든 파일을 워크플로에 정해 둔 곳(S3 호환 · GitHub Releases · SFTP …)으로 올리기</li>
-            <li>기기에 바로 설치 · 다시 서명</li>
-            <li>빌드 기록에서 지난 배포 파일 찾기</li>
-          </ul>
-        </article>
+      <div class="p-media reveal">
+<figure class="p-frame">
+<img src="assets/screenshots/ko/store.png" alt="프로젝트 › 스토어 화면: App Store 버전과 언어별 문구" width="2880" height="1800" loading="lazy">
+</figure>
+<p class="p-caption">프로젝트 › 스토어 — App Store 버전 · 언어별 문구</p>
+      </div>
+      <div class="p-tiles">
+        <article class="p-tile reveal">
+<h3>App Store</h3>
+<p>새 버전 · 언어별 문구 · 스크린샷 · 심사 제출 · 출시.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>새 버전 만들기 · 언어별 문구 · 「새로운 기능」</li>
+<li>스크린샷 올리기</li>
+<li>빌드 연결 · <strong>심사 제출</strong> · 출시</li>
+<li>TestFlight 빌드 · 테스트할 내용 · 그룹</li>
+<li>고객 리뷰 보기 · 답변</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>Google Play</h3>
+<p>언어별 문구 · 이미지 · 트랙 출시 · 리뷰 답변.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>앱 설정 · 언어별 문구 · 이미지</li>
+<li>테스트 · 프로덕션 <strong>트랙 출시</strong></li>
+<li>리뷰 보기 · 답변</li>
+<li>바꿀 것을 모아 본 뒤 한 번에 적용</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>배포 파일 나누기</h3>
+<p>OTA 설치 페이지와 QR 을 만들고, 정해 둔 곳으로 올립니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li><strong>OTA 배포</strong>: 설치 페이지(install.html) · manifest · QR 코드 만들기</li>
+<li>만든 파일을 워크플로에 정해 둔 곳(S3 호환 · GitHub Releases · SFTP …)으로 올리기</li>
+<li>기기에 바로 설치 · 다시 서명</li>
+<li>빌드 기록에서 지난 배포 파일 찾기</li>
+</ul>
+</details>
+</article>
       </div>
     </div>
   </section>
-
-  <section class="section alt" id="profiles">
+  <section class="p-chapter is-paper c-cyan" id="profiles">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow cyan">프로파일 · 키</p>
-        <h2>프로비저닝 프로파일, 만료일부터 기기 등록까지</h2>
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">프로파일 · 키</p>
+        <h2>프로파일,<br>남은 날까지 한눈에.</h2>
         <p class="lead">Xcode 가 설치한 프로파일을 한눈에 보고, App Store Connect API 키가 있으면 내려받기 · 만들기 · 갱신까지 앱 안에서 끝냅니다.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>설치된 프로파일</h3>
-          <ul>
-            <li>목록마다 <strong>남은 날</strong> — 30일 안에 만료되는 것과 만료된 것을 따로 표시</li>
-            <li>거르기: <strong>전체 · 곧 만료 · 유효 · 만료됨 · 신규 · 중복</strong>, 팀 · 종류(Developer · Ad Hoc · Distribution · Enterprise) · 키체인의 인증서별</li>
-            <li>상세: 기기 UDID · 들어 있는 인증서(SHA-1 · SHA-256) · Entitlements, 항목별 복사</li>
-            <li>이름 · 번들 ID · 팀 · UUID · <strong>기기 UDID</strong> 로 검색</li>
-            <li>두 프로파일을 골라 나란히 <strong>비교</strong> — 기기 · 인증서 · Entitlements 차이</li>
-            <li><strong>내보내기</strong>: 하나는 파일 그대로, 여러 개 · 팀 단위는 zip 으로</li>
-            <li>팀에 <strong>닉네임</strong>을 붙여 알아보기 쉽게</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>App Store Connect API</h3>
-          <ul>
-            <li>팀의 프로파일 목록을 받아 <strong>없는 것만 골라 설치</strong></li>
-            <li>등록된 기기 목록과 <strong>새 기기 등록</strong> — 종류별 남은 자리 표시</li>
-            <li><strong>새 프로파일 만들기</strong>: 종류 · 플랫폼 · 번들 ID · 인증서 · 기기</li>
-            <li>기기가 바뀌었거나 만료가 가까우면 <strong>다시 만들기</strong></li>
-            <li>빌드할 때 맞는 프로파일이 없으면 <strong>자동으로 만들기</strong>(끌 수 있습니다)</li>
-            <li>다운로드 · 생성 · 기기 등록 · 삭제를 날짜별 <strong>기록</strong>으로</li>
-          </ul>
-          <p class="card-note">Issuer ID · Key ID · <code>.p8</code> 만 씁니다. 키 파일은 Mac 에 그대로 두고, 요청 토큰은 로컬에서 서명합니다.</p>
-        </article>
-        <article class="card">
-          <h3>키</h3>
-          <ul>
-            <li>App Store Connect API 키를 팀별로 여러 개 — 저장할 때 팀을 자동으로 읽습니다</li>
-            <li>서명 인증서(.p12) · Google Play 서비스 계정 키 · Android 서명 키(keystore)</li>
-            <li>워크플로의 명령에서 쓸 <strong>직접 넣은 키 · 토큰</strong> — 암호를 건 파일로 내보내기 · 불러오기</li>
-            <li>두 플랫폼의 키를 한 화면에서 종류 · 이름으로 찾기</li>
-          </ul>
-          <p class="card-note">키와 토큰은 macOS 키체인에 보관합니다.</p>
-        </article>
+      <div class="p-media reveal">
+<figure class="p-frame">
+<img src="assets/screenshots/ko/profiles.png" alt="도구 › 프로파일 화면: 프로파일 목록과 남은 날, 거르기, 상세" width="2880" height="1800" loading="lazy">
+</figure>
+<p class="p-caption">도구 › 프로파일 — 남은 날 · 거르기 · 상세</p>
+      </div>
+      <div class="p-tiles">
+        <article class="p-tile reveal">
+<h3>설치된 프로파일</h3>
+<p>남은 날을 보고, 거르고, 찾고, 비교하고, 내보냅니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>목록마다 <strong>남은 날</strong> — 30일 안에 만료되는 것과 만료된 것을 따로 표시</li>
+<li>거르기: <strong>전체 · 곧 만료 · 유효 · 만료됨 · 신규 · 중복</strong>, 팀 · 종류(Developer · Ad Hoc · Distribution · Enterprise) · 키체인의 인증서별</li>
+<li>상세: 기기 UDID · 들어 있는 인증서(SHA-1 · SHA-256) · Entitlements, 항목별 복사</li>
+<li>이름 · 번들 ID · 팀 · UUID · <strong>기기 UDID</strong> 로 검색</li>
+<li>두 프로파일을 골라 나란히 <strong>비교</strong> — 기기 · 인증서 · Entitlements 차이</li>
+<li><strong>내보내기</strong>: 하나는 파일 그대로, 여러 개 · 팀 단위는 zip 으로</li>
+<li>팀에 <strong>닉네임</strong>을 붙여 알아보기 쉽게</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>App Store Connect API</h3>
+<p>내려받기 · 새로 만들기 · 기기 등록을 앱 안에서 끝냅니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>팀의 프로파일 목록을 받아 <strong>없는 것만 골라 설치</strong></li>
+<li>등록된 기기 목록과 <strong>새 기기 등록</strong> — 종류별 남은 자리 표시</li>
+<li><strong>새 프로파일 만들기</strong>: 종류 · 플랫폼 · 번들 ID · 인증서 · 기기</li>
+<li>기기가 바뀌었거나 만료가 가까우면 <strong>다시 만들기</strong></li>
+<li>빌드할 때 맞는 프로파일이 없으면 <strong>자동으로 만들기</strong>(끌 수 있습니다)</li>
+<li>다운로드 · 생성 · 기기 등록 · 삭제를 날짜별 <strong>기록</strong>으로</li>
+</ul>
+<p class="card-note">Issuer ID · Key ID · <code>.p8</code> 만 씁니다. 키 파일은 Mac 에 그대로 두고, 요청 토큰은 로컬에서 서명합니다.</p>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>키</h3>
+<p>API 키 · 서명 인증서 · 서비스 계정 키를 한 화면에서 찾습니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>App Store Connect API 키를 팀별로 여러 개 — 저장할 때 팀을 자동으로 읽습니다</li>
+<li>서명 인증서(.p12) · Google Play 서비스 계정 키 · Android 서명 키(keystore)</li>
+<li>워크플로의 명령에서 쓸 <strong>직접 넣은 키 · 토큰</strong> — 암호를 건 파일로 내보내기 · 불러오기</li>
+<li>두 플랫폼의 키를 한 화면에서 종류 · 이름으로 찾기</li>
+</ul>
+<p class="card-note">키와 토큰은 macOS 키체인에 보관합니다.</p>
+</details>
+</article>
       </div>
     </div>
   </section>
-
-  <section class="section" id="inspect">
+  <section class="p-chapter is-stage c-magenta" id="inspect">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow magenta">산출물 검사</p>
-        <h2>IPA · APK · AAB, 올리기 전에 열어 보기</h2>
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">산출물 검사</p>
+        <h2>올리기 전에<br>열어 봅니다.</h2>
         <p class="lead">파일을 끌어다 놓으면 외부 도구 없이 바로 분석합니다. 스토어에 보일 정보부터 서명 · 권한 · 보안 설정까지, 항목마다 설명이 붙어 있어 처음 보는 값도 그 자리에서 이해할 수 있습니다.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>스토어 표시 정보</h3>
-          <p>제품 페이지에 보일 값 중 산출물에서 읽을 수 있는 것을 미리 보여 줍니다.</p>
-          <ul>
-            <li>아이콘 · 이름 · 제공자 · 크기 · 지원 언어</li>
-            <li><strong>iOS</strong>: 카테고리 · 호환성 · ATT(추적 허용 요청) 여부 · 개인정보 매니페스트 요약</li>
-            <li><strong>Android</strong>: 다운로드 크기 · 필요한 Android 버전 · 권한 수 · 인앱 결제 · 광고 ID · 지원 기기</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>iOS · Mac 서명 · 권한</h3>
-          <ul>
-            <li>서명 · 프로비저닝 프로파일 · Entitlements</li>
-            <li>권한 요청 문구(…UsageDescription) — 비어 있으면 경고</li>
-            <li>프레임워크 · 앱 확장 · Entitlements 목록은 줄이지 않고 전부</li>
-            <li>Mac 배포 파일(<strong>DMG · zip · app</strong>)의 서명 · 공증도 확인</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Android 서명 · 보안 · 16 KB</h3>
-          <ul>
-            <li>인증서 지문 SHA-256 · SHA-1 · MD5, 카카오 · 페이스북용 키 해시</li>
-            <li>권한 분류 · 기기 기능</li>
-            <li>매니페스트 보안 설정: allowBackup · 평문 HTTP · 외부 공개 컴포넌트 · 딥링크</li>
-            <li>네이티브 라이브러리 <strong>16 KB 페이지 정렬</strong> 검사</li>
-            <li>빌드 · 구성 · 크기 구성 (DEX · 리소스 · ABI별 네이티브)</li>
-          </ul>
-          <p class="card-note">읽기 전용입니다. 파일을 바꾸지 않고, 어디에도 올리지 않습니다. 검사한 결과는 기록으로 남아 파일이 없어도 다시 볼 수 있습니다.</p>
-        </article>
+      <div class="p-media reveal">
+<figure class="p-frame">
+<video muted loop playsinline preload="metadata" width="1440" height="900" poster="assets/screenshots/ko/inspect.png" aria-label="검사 화면: IPA 의 스토어 표시 정보, 서명, 권한 요청 문구를 차례로 보는 모습"><source src="assets/screenshots/ko/inspect.mp4" type="video/mp4"></video>
+<button class="p-toggle" type="button" hidden aria-label="영상 멈춤 · 재생"><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.3v11.4a.6.6 0 0 0 .9.5l9-5.7a.6.6 0 0 0 0-1L4.9 1.8a.6.6 0 0 0-.9.5z"/></svg></button>
+</figure>
+<p class="p-caption">검사 — IPA 의 스토어 표시 정보 · 서명 · 권한</p>
+      </div>
+      <div class="p-tiles">
+        <article class="p-tile reveal">
+<h3>스토어 표시 정보</h3>
+<p>제품 페이지에 보일 값 중 산출물에서 읽을 수 있는 것을 미리 보여 줍니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>아이콘 · 이름 · 제공자 · 크기 · 지원 언어</li>
+<li><strong>iOS</strong>: 카테고리 · 호환성 · ATT(추적 허용 요청) 여부 · 개인정보 매니페스트 요약</li>
+<li><strong>Android</strong>: 다운로드 크기 · 필요한 Android 버전 · 권한 수 · 인앱 결제 · 광고 ID · 지원 기기</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>iOS · Mac 서명 · 권한</h3>
+<p>서명 · 프로비저닝 프로파일 · Entitlements · 권한 요청 문구.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>서명 · 프로비저닝 프로파일 · Entitlements</li>
+<li>권한 요청 문구(…UsageDescription) — 비어 있으면 경고</li>
+<li>프레임워크 · 앱 확장 · Entitlements 목록은 줄이지 않고 전부</li>
+<li>Mac 배포 파일(<strong>DMG · zip · app</strong>)의 서명 · 공증도 확인</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>Android 서명 · 보안 · 16 KB</h3>
+<p>인증서 지문 · 권한 · 매니페스트 보안 설정 · 16 KB 정렬.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>인증서 지문 SHA-256 · SHA-1 · MD5, 카카오 · 페이스북용 키 해시</li>
+<li>권한 분류 · 기기 기능</li>
+<li>매니페스트 보안 설정: allowBackup · 평문 HTTP · 외부 공개 컴포넌트 · 딥링크</li>
+<li>네이티브 라이브러리 <strong>16 KB 페이지 정렬</strong> 검사</li>
+<li>빌드 · 구성 · 크기 구성 (DEX · 리소스 · ABI별 네이티브)</li>
+</ul>
+<p class="card-note">읽기 전용입니다. 파일을 바꾸지 않고, 어디에도 올리지 않습니다. 검사한 결과는 기록으로 남아 파일이 없어도 다시 볼 수 있습니다.</p>
+</details>
+</article>
       </div>
     </div>
   </section>
-
-  <section class="section alt" id="plans">
+  <section class="p-chapter  c-violet" id="plans">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow violet">계획 · 대시보드 · 소식</p>
-        <h2>오늘 볼 것, 이번 주 할 것</h2>
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">계획 · 대시보드 · 소식</p>
+        <h2>오늘 볼 것,<br>이번 주 할 것.</h2>
         <p class="lead">빌드와 스토어 일 사이에 놓치기 쉬운 것 — 만료일 · 심사 기한 · 정책 변경 — 을 앱이 먼저 보여 줍니다.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>대시보드</h3>
-          <ul>
-            <li>앱을 켜면 처음 보이는 화면 — <strong>알아야 할 것</strong>을 급한 순으로</li>
-            <li>곧 만료되는 프로파일 · 실패한 빌드 · 도는 워크플로 · 다가오는 일정</li>
-            <li>등록한 프로젝트와 스토어 상태를 한눈에</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>계획</h3>
-          <ul>
-            <li><strong>일정</strong>(일간 · 주간 · 월간 · 년간)과 <strong>칸반보드</strong></li>
-            <li>기능 개발 · 수정 · 테스트 배포 · 심사 · 출시를 <strong>개발 노트</strong>로 — 상태 · 브랜치 · 수정할 부분</li>
-            <li>빌드 · 스토어 심사 · 프로파일 만료 · 소식이 같은 타임라인에 자동으로 기록됩니다</li>
-            <li>노트에 워크플로를 이어 두고 그 날짜에 실행</li>
-            <li>전체 계획과 프로젝트마다의 계획</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>소식</h3>
-          <ul>
-            <li>Apple · Google 의 개발자 소식 — 정책 · 기한 · 새 요구 사항</li>
-            <li>기한이 있는 소식은 대시보드와 일정에 같이 보입니다</li>
-            <li>ShouArchive 업데이트 내역</li>
-          </ul>
-        </article>
+      <div class="p-media reveal">
+<figure class="p-frame">
+<video muted loop playsinline preload="metadata" width="1440" height="900" poster="assets/screenshots/ko/plans.png" aria-label="대시보드와 계획 화면: 알아야 할 것, 일정, 칸반보드를 차례로 보는 모습"><source src="assets/screenshots/ko/plans.mp4" type="video/mp4"></video>
+<button class="p-toggle" type="button" hidden aria-label="영상 멈춤 · 재생"><svg class="i-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.3v11.4a.6.6 0 0 0 .9.5l9-5.7a.6.6 0 0 0 0-1L4.9 1.8a.6.6 0 0 0-.9.5z"/></svg></button>
+</figure>
+<p class="p-caption">대시보드 · 일정 · 칸반보드</p>
+      </div>
+      <div class="p-tiles">
+        <article class="p-tile reveal">
+<h3>대시보드</h3>
+<p>앱을 켜면 알아야 할 것을 급한 순으로 보여 줍니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>앱을 켜면 처음 보이는 화면 — <strong>알아야 할 것</strong>을 급한 순으로</li>
+<li>곧 만료되는 프로파일 · 실패한 빌드 · 도는 워크플로 · 다가오는 일정</li>
+<li>등록한 프로젝트와 스토어 상태를 한눈에</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>계획</h3>
+<p>일정과 칸반보드, 그리고 개발 노트.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li><strong>일정</strong>(일간 · 주간 · 월간 · 년간)과 <strong>칸반보드</strong></li>
+<li>기능 개발 · 수정 · 테스트 배포 · 심사 · 출시를 <strong>개발 노트</strong>로 — 상태 · 브랜치 · 수정할 부분</li>
+<li>빌드 · 스토어 심사 · 프로파일 만료 · 소식이 같은 타임라인에 자동으로 기록됩니다</li>
+<li>노트에 워크플로를 이어 두고 그 날짜에 실행</li>
+<li>전체 계획과 프로젝트마다의 계획</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>소식</h3>
+<p>Apple · Google 의 개발자 소식과 기한.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>Apple · Google 의 개발자 소식 — 정책 · 기한 · 새 요구 사항</li>
+<li>기한이 있는 소식은 대시보드와 일정에 같이 보입니다</li>
+<li>ShouArchive 업데이트 내역</li>
+</ul>
+</details>
+</article>
       </div>
     </div>
   </section>
-
-  <section class="section" id="ai">
+  <section class="p-chapter is-paper c-lime" id="ai">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow lime">AI 연동</p>
-        <h2>AI 도구에게 묻고, 승인한 일만 맡기기</h2>
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">AI 연동</p>
+        <h2>AI 에게 묻고,<br>승인한 일만 맡깁니다.</h2>
         <p class="lead">Claude Code · Claude 데스크톱 · Cursor · Codex 처럼 MCP 를 지원하는 AI 도구에 ShouArchive 를 연결하면, 빌드 · 프로파일 · 스토어 일을 말로 물어보고 맡길 수 있습니다. 밖으로 나가는 일은 요청마다 승인을 받습니다.</p>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>물어보기</h3>
-          <ul>
-            <li>설치된 프로파일 · 만료일, Apple Developer 의 팀 프로파일 · 기기</li>
-            <li>IPA · APK · AAB 검사 결과 — 서명 · 권한 문구 · 경고</li>
-            <li>App Store 버전 · 심사 상태 · TestFlight · 고객 리뷰, Google Play 트랙 · 리뷰</li>
-            <li>프로젝트 · 워크플로 · 실행 상태 · 빌드 기록 · 개발 노트 · 할 일</li>
-            <li>App Store · Google Play 등록에 빠진 것 점검</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>맡기기</h3>
-          <ul>
-            <li>프로젝트 등록 · <strong>워크플로 만들기 · 고치기 · 실행 · 멈추기</strong></li>
-            <li>프로파일 설치 · 다시 만들기, 만료가 다가온 프로파일 한꺼번에 다시 만들기</li>
-            <li>App Store 새 버전 · 문구 · 스크린샷 · 심사 정보 · 빌드 연결 · 심사 제출 · 출시 · 리뷰 답변</li>
-            <li>TestFlight 테스트할 내용 · 그룹 · 베타 심사</li>
-            <li>Google Play 문구 · 이미지 · 연락처 · 데이터 보안 · 트랙 출시</li>
-            <li>할 일 · 개발 노트 쓰기, OTA 배포 파일 만들기, 만든 파일 올리기</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>승인 · 기록</h3>
-          <ul>
-            <li>승인 창에 <strong>실행 직전에 다시 읽은 지금 값과 바뀔 값</strong>을 함께 보여 줍니다</li>
-            <li>자리에 없을 때는 <strong>Slack · Discord · Telegram</strong> 의 승인자에게도 버튼을 보냅니다</li>
-            <li>거부하거나 5분 안에 고르지 않으면 실행하지 않습니다</li>
-            <li>도구마다 「승인 후 실행」 · 「승인 없이 실행」 · 「쓰지 않음」, 실행한 요청은 기록에 남습니다</li>
-            <li>키 · 토큰은 이 Mac 에 그대로 있습니다 — AI 도구는 값을 읽거나 넣거나 지울 수 없고 결과만 받습니다</li>
-          </ul>
-          <p class="card-note">도구 › MCP 화면에서 연결과 실행 요청을 각각 켭니다(기본 꺼짐).</p>
-        </article>
+      <div class="p-media reveal">
+<figure class="p-frame">
+<img src="assets/screenshots/ko/ai.png" alt="도구 › MCP 화면: AI 도구 연결과 도구마다의 승인 설정" width="2880" height="1800" loading="lazy">
+</figure>
+<p class="p-caption">도구 › MCP — 연결 · 도구마다의 승인 설정</p>
+      </div>
+      <div class="p-tiles">
+        <article class="p-tile reveal">
+<h3>물어보기</h3>
+<p>프로파일 · 검사 결과 · 스토어 상태 · 빌드 기록을 말로 물어봅니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>설치된 프로파일 · 만료일, Apple Developer 의 팀 프로파일 · 기기</li>
+<li>IPA · APK · AAB 검사 결과 — 서명 · 권한 문구 · 경고</li>
+<li>App Store 버전 · 심사 상태 · TestFlight · 고객 리뷰, Google Play 트랙 · 리뷰</li>
+<li>프로젝트 · 워크플로 · 실행 상태 · 빌드 기록 · 개발 노트 · 할 일</li>
+<li>App Store · Google Play 등록에 빠진 것 점검</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>맡기기</h3>
+<p>워크플로 만들기 · 실행부터 스토어 심사 제출까지.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>프로젝트 등록 · <strong>워크플로 만들기 · 고치기 · 실행 · 멈추기</strong></li>
+<li>프로파일 설치 · 다시 만들기, 만료가 다가온 프로파일 한꺼번에 다시 만들기</li>
+<li>App Store 새 버전 · 문구 · 스크린샷 · 심사 정보 · 빌드 연결 · 심사 제출 · 출시 · 리뷰 답변</li>
+<li>TestFlight 테스트할 내용 · 그룹 · 베타 심사</li>
+<li>Google Play 문구 · 이미지 · 연락처 · 데이터 보안 · 트랙 출시</li>
+<li>할 일 · 개발 노트 쓰기, OTA 배포 파일 만들기, 만든 파일 올리기</li>
+</ul>
+</details>
+</article>
+        <article class="p-tile reveal">
+<h3>승인 · 기록</h3>
+<p>밖으로 나가는 일은 요청마다 승인을 받습니다.</p>
+<details>
+<summary>자세히</summary>
+<ul>
+<li>승인 창에 <strong>실행 직전에 다시 읽은 지금 값과 바뀔 값</strong>을 함께 보여 줍니다</li>
+<li>자리에 없을 때는 <strong>Slack · Discord · Telegram</strong> 의 승인자에게도 버튼을 보냅니다</li>
+<li>거부하거나 5분 안에 고르지 않으면 실행하지 않습니다</li>
+<li>도구마다 「승인 후 실행」 · 「승인 없이 실행」 · 「쓰지 않음」, 실행한 요청은 기록에 남습니다</li>
+<li>키 · 토큰은 이 Mac 에 그대로 있습니다 — AI 도구는 값을 읽거나 넣거나 지울 수 없고 결과만 받습니다</li>
+</ul>
+<p class="card-note">도구 › MCP 화면에서 연결과 실행 요청을 각각 켭니다(기본 꺼짐).</p>
+</details>
+</article>
       </div>
     </div>
   </section>
-  <section class="section alt" id="screens">
+  <section class="p-chapter is-stage c-violet p-themes" id="screens">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow violet">화면</p>
-        <h2>화면 둘러보기</h2>
+      <div class="p-intro reveal">
+        <p class="p-eyebrow">화면</p>
+        <h2>세 가지 테마,<br>라이트와 다크.</h2>
         <p class="lead">라이트 · 다크 · 시스템 설정과 세 가지 색 테마(포스터 · Black &amp; White · ShouArchive), 텍스트 크기 85 – 150 %. 위쪽의 번호 달린 메뉴 줄 — 대시보드 · 프로젝트 · 검사 · 계획 · 도구 · 소식 · 설정 — 과 ⌘K 로 화면을 오갑니다.</p>
       </div>
-      <div class="gallery">
-        <figure>
-          <img src="assets/screenshots/ko/01.png" alt="플랫폼 선택 화면: iOS 와 Android 카드" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">01</span>플랫폼 선택: iOS 와 Android</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/02.png" alt="프로파일 목록과 만료 배지, 필터, 상세" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">02</span>프로파일 목록 · 만료 · 필터 · 상세</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/03.png" alt="App Store Connect 에서 불러온 프로파일 목록과 상세" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">03</span>프로파일 다운로드: App Store Connect 의 프로파일</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/04.png" alt="API 키 화면: 저장된 키 목록, 고른 키의 정보, 키 만드는 방법" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">04</span>API 키: 저장된 키 · 키 정보 · 만드는 방법</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/05.png" alt="IPA 검사: App Store 표시 정보" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">05</span>IPA 검사: App Store 표시 정보</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/06.png" alt="IPA 검사: 서명 인증서, 프로비저닝 프로파일, Entitlements" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">06</span>IPA 검사: 서명 · 프로파일 · Entitlements</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/07.png" alt="IPA 검사: 권한 요청 문구와 개인정보 항목" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">07</span>IPA 검사: 권한 요청 · 개인정보</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/08.png" alt="APK · AAB 검사: 서명 스킴, 인증서 지문, 키 해시" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">08</span>APK · AAB 검사: 서명 · 인증서 지문 · 키 해시</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/09.png" alt="APK 검사: 권한 분류와 매니페스트 보안 설정" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">09</span>APK · AAB 검사: 권한 · 매니페스트 보안</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/screenshots/ko/10.png" alt="다크 테마로 본 APK 검사 화면" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">10</span>다크 테마</figcaption>
-        </figure>
+      <div class="p-media reveal">
+        <div class="p-tabs" hidden><button type="button">포스터</button><button type="button">Black &amp; White</button><button type="button">ShouArchive</button><button type="button">다크</button></div>
+        <div class="p-panels">
+<figure class="p-frame">
+<img src="assets/screenshots/ko/theme-poster.png" alt="포스터 테마로 본 프로젝트 개요" width="2880" height="1800" loading="lazy">
+</figure>
+<figure class="p-frame">
+<img src="assets/screenshots/ko/theme-bw.png" alt="Black &amp; White 테마로 본 프로젝트 개요" width="2880" height="1800" loading="lazy">
+</figure>
+<figure class="p-frame">
+<img src="assets/screenshots/ko/theme-shou.png" alt="ShouArchive 테마로 본 프로젝트 개요" width="2880" height="1800" loading="lazy">
+</figure>
+<figure class="p-frame">
+<img src="assets/screenshots/ko/theme-dark.png" alt="다크 모드로 본 프로젝트 개요" width="2880" height="1800" loading="lazy">
+</figure>
+        </div>
       </div>
     </div>
   </section>
@@ -426,12 +562,14 @@
     </div>
   </section>
 
-  <section class="cta">
+  <section class="p-cta">
     <div class="wrap">
-      <h2>지금 받기</h2>
+      <img src="assets/icon.png" alt="" width="512" height="512" loading="lazy">
+      <h2>지금 받기.</h2>
       <p>빌드 · 서명 · 검사 · 스토어 배포. 내 Mac 에서, ShouArchive 로.</p>
       <a class="btn mac-only" href="download"><span data-if="!free_period.until" hidden>다운로드 · <span data-price="trial_days">14</span>일 체험</span><span data-if="free_period.until">무료 다운로드</span></a>
       <p class="mac-note" data-if="commercial.download">ShouArchive 는 Mac 용 앱입니다. Mac 에서 이 페이지를 열어 내려받으세요.</p>
+      <p class="p-caption">이 페이지의 영상과 화면은 가상의 시연 데이터로 찍은 앱 화면을 이어 붙인 것입니다.</p>
     </div>
   </section>
 </main>
@@ -456,6 +594,7 @@
 </footer>
 
 <script src="assets/nav.js"></script>
+<script src="assets/home.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

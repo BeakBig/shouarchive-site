@@ -4,8 +4,39 @@
  * 인라인 <script> 를 두지 않는 이유: 루트 `_headers` 의 Content-Security-Policy 가 script-src 'self' 라서
  * 인라인 스크립트는 막힌다. 언어 중립 — 문구는 없다.
  */
+/*
+ * 들어온 곳 표시 (2026-11-30) — 주소에 ?ref=hn 처럼 붙어 들어오면 그 값을 이 사이트 안의 링크 · 언어 전환과
+ * 내려받기 단추(license.beakbig.com/download/latest)에 이어 붙여, 다른 페이지를 거쳐 내려받아도 표시가 남게 한다.
+ * 쿠키 · 브라우저 저장소에 두지 않고 주소로만 넘긴다. 라이선스 서버는 정해 둔 값(hn · ph · producthunt · reddit · x,
+ * 그 밖은 other)만 날짜별로 센다 (shouarchive-license src/lib/usage.ts downloadRefFrom).
+ */
+var siteRef = (function () {
+  var m = /[?&]ref=([A-Za-z0-9_-]{1,40})(?:&|$)/.exec(location.search);
+  return m ? m[1] : '';
+})();
+function withRef(href) {
+  if (!siteRef) return href;
+  try {
+    var url = new URL(href, location.href);
+    var download = url.origin === 'https://license.beakbig.com' && /^\/download\/latest\/?$/.test(url.pathname);
+    if ((url.origin !== location.origin && !download) || url.searchParams.has('ref')) return href;
+    url.searchParams.set('ref', siteRef);
+    return url.href;
+  } catch (e) {
+    return href;
+  }
+}
+if (siteRef) {
+  document.querySelectorAll('a[href]').forEach(function (a) {
+    var raw = a.getAttribute('href');
+    if (!raw || raw.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(raw)) return;
+    var next = withRef(raw);
+    if (next !== raw) a.setAttribute('href', next);
+  });
+}
+
 document.querySelectorAll('.lang-select').forEach(function (select) {
-  select.addEventListener('change', function () { location.href = select.value; });
+  select.addEventListener('change', function () { location.href = withRef(select.value); });
 });
 
 /*

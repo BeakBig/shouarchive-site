@@ -2,6 +2,94 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-03-app-store-award-winners-2026",
+      "platforms": [
+        "ios"
+      ],
+      "category": "story",
+      "published": "2026-12-03",
+      "deadline": null,
+      "source": "Apple",
+      "url": "https://developer.apple.com/news/?id=asa-winners-2026",
+      "title": {
+        "ko": "2026 App Store Award 수상작 발표",
+        "en": "2026 App Store Award winners announced",
+        "ja": "2026 App Store Award の受賞作発表",
+        "zh-Hans": "2026 App Store Award 获奖作品公布",
+        "zh-Hant": "2026 App Store Award 得獎作品公布",
+        "es": "Ganadores de los App Store Award 2026"
+      },
+      "summary": {
+        "ko": "Apple 이 올해 App Store Award 수상작을 발표했습니다(iPhone · iPad · Mac · Apple Vision Pro · Apple Watch · Apple TV 올해의 앱, iPhone · iPad · Mac · Apple Vision Pro · Apple Arcade 올해의 게임, 문화적 영향력 부문). 부문별 수상작과 결선 후보는 원문의 「Meet the winners」 페이지에서 볼 수 있습니다.",
+        "en": "Apple announced this year's App Store Award winners, covering App of the Year for iPhone, iPad, Mac, Apple Vision Pro, Apple Watch and Apple TV, Game of the Year for iPhone, iPad, Mac, Apple Vision Pro and Apple Arcade, and Cultural Impact. The winners and finalists for each category are listed on the \"Meet the winners\" page linked from the article.",
+        "ja": "Apple は今年の App Store Award の受賞作を発表しました(iPhone・iPad・Mac・Apple Vision Pro・Apple Watch・Apple TV の App of the Year、iPhone・iPad・Mac・Apple Vision Pro・Apple Arcade の Game of the Year、Cultural Impact)。部門ごとの受賞作とファイナリストは、記事からリンクされた「Meet the winners」ページで確認できます。",
+        "zh-Hans": "Apple 公布了今年 App Store Award 的获奖作品（包括 iPhone、iPad、Mac、Apple Vision Pro、Apple Watch 和 Apple TV 年度 App，iPhone、iPad、Mac、Apple Vision Pro 和 Apple Arcade 年度游戏，以及文化影响力奖）。各类别的获奖作品和入围作品可在原文链接的“Meet the winners”页面查看。",
+        "zh-Hant": "Apple 公布了今年 App Store Award 的得獎作品（包括 iPhone、iPad、Mac、Apple Vision Pro、Apple Watch 和 Apple TV 年度 App，iPhone、iPad、Mac、Apple Vision Pro 和 Apple Arcade 年度遊戲，以及文化影響力獎）。各類別的得獎作品與入圍作品可在原文連結的「Meet the winners」頁面查看。",
+        "es": "Apple anunció los ganadores de los App Store Award de este año: App del año para iPhone, iPad, Mac, Apple Vision Pro, Apple Watch y Apple TV, Juego del año para iPhone, iPad, Mac, Apple Vision Pro y Apple Arcade, e Impacto cultural. Los ganadores y finalistas de cada categoría aparecen en la página \"Meet the winners\" enlazada desde el artículo."
+      }
+    },
+    {
+      "id": "2026-12-03-android-17-qpr2-aosp",
+      "platforms": [
+        "android"
+      ],
+      "category": "platform",
+      "published": "2026-12-03",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/android-17-qpr-2-is-live-in-aosp?hl=es"
+      },
+      "title": {
+        "ko": "Android 17 QPR2(SDK 37.2) AOSP 공개 — 모든 앱에 적용되는 런타임 변경 3가지",
+        "en": "Android 17 QPR2 (SDK 37.2) in AOSP — three runtime changes that apply to all apps",
+        "ja": "Android 17 QPR2(SDK 37.2)が AOSP で公開 — すべてのアプリに適用されるランタイム変更 3 点",
+        "zh-Hans": "Android 17 QPR2（SDK 37.2）已在 AOSP 发布 — 适用于所有应用的 3 项运行时变更",
+        "zh-Hant": "Android 17 QPR2（SDK 37.2）已在 AOSP 發布 — 適用於所有應用程式的 3 項執行階段變更",
+        "es": "Android 17 QPR2 (SDK 37.2) en AOSP: tres cambios de tiempo de ejecución para todas las apps"
+      },
+      "summary": {
+        "ko": "Android 17 QPR2(SDK 37.2)가 AOSP 와 지원 Pixel 기기 · 에뮬레이터 이미지로 나왔습니다 — targetSdk 동작 변경은 없지만 자기 프로세스로 보내는 브로드캐스트 전달 · 착신 전환 USSD 요청(이제 CALL_PHONE 권한만으로는 거절) · 빠른 설정 밝기 재정의는 모든 앱에 적용되고, 앱 메모리 예산(MemoryBudgetManager) · PiP 상시 오버레이 동작 같은 새 API 가 더해졌습니다. 이 세 가지 변경이 앱에 영향을 주는지 확인하고, 새 API 를 쓰려면 compileSdk 를 37 의 마이너 API 레벨 2 로 올리되(targetSdk 37 유지) SDK_INT_FULL 을 보기 전에 SDK_INT >= BAKLAVA 를 먼저 확인하세요.",
+        "en": "Android 17 QPR2 (SDK 37.2) is out in AOSP and on supported Pixel devices and emulator images; it has no target-SDK behavior changes, but self-broadcast delivery, call-forwarding USSD requests (CALL_PHONE alone is no longer enough) and Quick Settings brightness overrides apply to all apps, and it adds APIs such as App Memory Budgets (MemoryBudgetManager) and always-on Picture-in-Picture overlay actions. Check whether those three runtime changes affect your app, and to use the new APIs set compileSdk to 37 with minor API level 2 (keep targetSdk 37), checking SDK_INT >= BAKLAVA before reading SDK_INT_FULL.",
+        "ja": "Android 17 QPR2(SDK 37.2)が AOSP と対応 Pixel 端末・エミュレータ イメージで公開されました。targetSdk の動作変更はありませんが、自プロセス宛てブロードキャストの配信・着信転送 USSD リクエスト(CALL_PHONE 権限だけでは拒否)・クイック設定の明るさオーバーライドはすべてのアプリに適用され、アプリのメモリ予算(MemoryBudgetManager)や PiP の常時オーバーレイ アクションなどの新 API が追加されました。この 3 つの変更がアプリに影響するか確認し、新 API を使うには compileSdk を 37 のマイナー API レベル 2 にし(targetSdk は 37 のまま)、SDK_INT_FULL を見る前に SDK_INT >= BAKLAVA を確認してください。",
+        "zh-Hans": "Android 17 QPR2（SDK 37.2）已在 AOSP 以及受支持的 Pixel 设备和模拟器映像上推出；没有 targetSdk 行为变更，但发给自身进程的广播投递、呼叫转移 USSD 请求（仅有 CALL_PHONE 权限已不够）和快捷设置亮度覆盖适用于所有应用，并新增了应用内存预算（MemoryBudgetManager）、画中画常驻叠加操作等 API。请检查这三项运行时变更是否影响你的应用；如需使用新 API，请将 compileSdk 设为 37 的次要 API 级别 2（targetSdk 保持 37），并在读取 SDK_INT_FULL 之前先检查 SDK_INT >= BAKLAVA。",
+        "zh-Hant": "Android 17 QPR2（SDK 37.2）已在 AOSP 以及支援的 Pixel 裝置和模擬器映像檔上推出；沒有 targetSdk 行為變更，但傳給自身程序的廣播傳遞、來電轉接 USSD 要求（僅有 CALL_PHONE 權限已不足夠）和快速設定亮度覆寫適用於所有應用程式，並新增了應用程式記憶體預算（MemoryBudgetManager）、子母畫面常駐疊加動作等 API。請確認這三項執行階段變更是否影響你的應用程式；如需使用新 API，請將 compileSdk 設為 37 的次要 API 級別 2（targetSdk 維持 37），並在讀取 SDK_INT_FULL 之前先檢查 SDK_INT >= BAKLAVA。",
+        "es": "Android 17 QPR2 (SDK 37.2) ya está en AOSP y en dispositivos Pixel y emuladores compatibles; no trae cambios de comportamiento por target SDK, pero la entrega de autodifusiones, las solicitudes USSD de desvío de llamadas (CALL_PHONE ya no basta) y las anulaciones de brillo de Configuración rápida afectan a todas las apps, y añade APIs como los presupuestos de memoria (MemoryBudgetManager) y acciones superpuestas siempre visibles en PiP. Comprueba si esos tres cambios afectan a tu app y, para usar las nuevas APIs, pon compileSdk en 37 con nivel de API menor 2 (mantén targetSdk 37) y comprueba SDK_INT >= BAKLAVA antes de leer SDK_INT_FULL."
+      }
+    },
+    {
+      "id": "2026-12-02-vulkan-android-games",
+      "platforms": [
+        "android"
+      ],
+      "category": "platform",
+      "published": "2026-12-02",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/vulkan-high-performance-android-gaming",
+      "title": {
+        "ko": "Vulkan — Android 고성능 게임의 표준 (Unity · Unreal 전환 안내)",
+        "en": "Vulkan — the standard for high-performance Android games (Unity and Unreal migration tips)",
+        "ja": "Vulkan — 高性能 Android ゲームの標準(Unity・Unreal への移行案内)",
+        "zh-Hans": "Vulkan — 高性能 Android 游戏的标准（Unity、Unreal 迁移指南）",
+        "zh-Hant": "Vulkan — 高效能 Android 遊戲的標準（Unity、Unreal 移轉指南）",
+        "es": "Vulkan: el estándar para juegos Android de alto rendimiento (consejos para Unity y Unreal)"
+      },
+      "summary": {
+        "ko": "Google 이 Android 게임에 Vulkan 을 권하며, Unity(2023+) · Unreal Engine(4.25+)은 빌드 설정에서 그래픽 API 를 Vulkan 으로 바꾸면 되고 Unity 는 vkQuality 플러그인으로 문제가 있는 기기만 OpenGL ES 로 돌릴 수 있으며, 자체 엔진은 매니페스트 메타데이터 한 줄로 ANGLE 을 켜 기존 OpenGL ES 호출을 Vulkan 위에서 임시로 돌릴 수 있다고 안내했습니다(Square Enix · Vertigo Games 사례 포함). 게임을 만든다면 엔진 설정에서 Vulkan 을 켜고 자동 테스트를 돌린 뒤, 셰이더를 로딩 때 미리 컴파일해 새 효과가 처음 나올 때의 끊김을 줄이세요.",
+        "en": "Google recommends Vulkan for Android games: in Unity (2023+) and Unreal Engine (4.25+) you switch the graphics API to Vulkan in build settings, Unity's vkQuality plugin keeps problem devices on OpenGL ES, and custom engines can enable ANGLE with one manifest metadata tag to run existing OpenGL ES calls on Vulkan as an interim step (with Square Enix and Vertigo Games case studies). If you make games, enable Vulkan in your engine settings and run your automated tests, then pre-compile shaders at load time to avoid hitches when a new effect first appears.",
+        "ja": "Google は Android ゲームに Vulkan を推奨し、Unity(2023 以降)・Unreal Engine(4.25 以降)ではビルド設定でグラフィックス API を Vulkan に切り替えればよく、Unity は vkQuality プラグインで問題のある端末だけ OpenGL ES に残せ、独自エンジンはマニフェストのメタデータ 1 行で ANGLE を有効にして既存の OpenGL ES 呼び出しを暫定的に Vulkan 上で動かせると案内しました(Square Enix・Vertigo Games の事例付き)。ゲームを作っているならエンジン設定で Vulkan を有効にして自動テストを実行し、シェーダーをロード時に事前コンパイルして新しいエフェクトの初回表示時のカクつきを減らしてください。",
+        "zh-Hans": "Google 推荐 Android 游戏使用 Vulkan：Unity（2023 及以上）和 Unreal Engine（4.25 及以上）只需在构建设置中将图形 API 切换为 Vulkan，Unity 可用 vkQuality 插件让有问题的设备继续使用 OpenGL ES，自研引擎可通过清单中的一行元数据启用 ANGLE，暂时在 Vulkan 上运行现有 OpenGL ES 调用（附 Square Enix、Vertigo Games 案例）。如果你开发游戏，请在引擎设置中启用 Vulkan 并运行自动化测试，然后在加载时预编译着色器，减少新效果首次出现时的卡顿。",
+        "zh-Hant": "Google 建議 Android 遊戲使用 Vulkan：Unity（2023 以上）和 Unreal Engine（4.25 以上）只需在建構設定中將圖形 API 切換為 Vulkan，Unity 可用 vkQuality 外掛程式讓有問題的裝置繼續使用 OpenGL ES，自製引擎可透過資訊清單中的一行中繼資料啟用 ANGLE，暫時在 Vulkan 上執行現有的 OpenGL ES 呼叫（附 Square Enix、Vertigo Games 案例）。如果你開發遊戲，請在引擎設定中啟用 Vulkan 並執行自動化測試，接著在載入時預先編譯著色器，減少新效果首次出現時的卡頓。",
+        "es": "Google recomienda Vulkan para juegos Android: en Unity (2023+) y Unreal Engine (4.25+) basta con cambiar la API gráfica a Vulkan en la configuración de compilación, el plugin vkQuality de Unity mantiene en OpenGL ES los dispositivos con problemas, y los motores propios pueden activar ANGLE con una etiqueta de metadatos en el manifiesto para ejecutar sus llamadas OpenGL ES sobre Vulkan de forma provisional (con casos de Square Enix y Vertigo Games). Si haces juegos, activa Vulkan en la configuración del motor y ejecuta tus pruebas automáticas, y precompila los shaders al cargar para evitar tirones cuando aparece un efecto nuevo."
+      }
+    },
+    {
       "id": "2026-11-19-android-developer-verification-2027",
       "platforms": [
         "android"

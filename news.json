@@ -2,6 +2,40 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-04-android-18-beta-1",
+      "platforms": [
+        "android"
+      ],
+      "category": "platform",
+      "published": "2026-12-04",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/the-first-beta-of-android-18",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/the-first-beta-of-android-18?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/the-first-beta-of-android-18?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/the-first-beta-of-android-18?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/the-first-beta-of-android-18?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/the-first-beta-of-android-18?hl=es"
+      },
+      "title": {
+        "ko": "Android 18 첫 베타 공개 — API 레벨 38, 2주마다 새 빌드 · 2월 플랫폼 안정화 목표",
+        "en": "First beta of Android 18 — API level 38, biweekly builds, Platform Stability targeted for February",
+        "ja": "Android 18 最初のベータ公開 — API レベル 38、2 週間ごとの新ビルド・2 月にプラットフォーム安定版の予定",
+        "zh-Hans": "Android 18 首个 Beta 版发布 — API 级别 38，每两周一次新版本，平台稳定版目标为 2 月",
+        "zh-Hant": "Android 18 首個 Beta 版發布 — API 級別 38，每兩週一次新版本，平台穩定版目標為 2 月",
+        "es": "Primera beta de Android 18: nivel de API 38, compilaciones cada dos semanas y estabilidad de plataforma prevista para febrero"
+      },
+      "summary": {
+        "ko": "Android 18(API 레벨 38) 첫 베타가 지원 Pixel 기기와 64비트 에뮬레이터 이미지로 나와 2주마다 OTA 로 갱신되며(플랫폼 안정화는 2월 목표), 화면 없이 서비스만 도는 프로세스의 메모리 소프트 한도, targetSdk 와 관계없이 모든 앱에 적용되는 잠금 없는 MessageQueue(비공개 필드를 리플렉션으로 읽으면 null), ART 의 sealed 클래스 검증, targetSdk 38 앱의 공유 · 촬영 인텐트 URI 자동 권한 제거(Beta 1 에서는 아직 강제하지 않음)가 들어갔습니다. Android 18 Beta 1 기기나 에뮬레이터에서 지금 앱을 실행해 백그라운드 서비스 메모리(adb shell am memory-limiter status) · MessageQueue · sealed 클래스 동작을 확인하고, ACTION_SEND 인텐트에는 FLAG_GRANT_READ_URI_PERMISSION 을, 촬영 인텐트에는 READ · WRITE 권한 플래그를 직접 붙이세요.",
+        "en": "The first beta of Android 18 (API level 38) is out for supported Pixel devices and 64-bit emulator images, with OTA updates every two weeks (Platform Stability targeted for February); it adds soft memory limits for processes running a service with no visible UI, a lock-free MessageQueue for every app regardless of targetSdk (reflecting on its private fields now returns null), sealed-class verification in ART, and, for apps targeting API 38, no more automatic URI grants on share and capture intents (not enforced yet in Beta 1). Run your current app on an Android 18 Beta 1 device or emulator to check background-service memory (adb shell am memory-limiter status), MessageQueue and sealed-class behavior, and add FLAG_GRANT_READ_URI_PERMISSION to ACTION_SEND intents and both read and write grant flags to capture intents yourself.",
+        "ja": "Android 18(API レベル 38)の最初のベータが対応 Pixel 端末と 64 ビット エミュレータ イメージ向けに公開され、2 週間ごとに OTA で更新されます(プラットフォーム安定版は 2 月の予定)。画面を出さずにサービスだけが動くプロセスのメモリ ソフト上限、targetSdk に関係なくすべてのアプリに適用されるロックフリー MessageQueue(非公開フィールドをリフレクションで読むと null)、ART の sealed クラス検証、targetSdk 38 アプリの共有・撮影インテントでの URI 自動権限付与の廃止(Beta 1 ではまだ強制されない)が入りました。Android 18 Beta 1 の端末かエミュレータで現在のアプリを動かしてバックグラウンド サービスのメモリ(adb shell am memory-limiter status)・MessageQueue・sealed クラスの動作を確認し、ACTION_SEND インテントには FLAG_GRANT_READ_URI_PERMISSION を、撮影インテントには読み取り・書き込みの権限フラグを明示的に付けてください。",
+        "zh-Hans": "Android 18（API 级别 38）首个 Beta 版已面向受支持的 Pixel 设备和 64 位模拟器映像推出，每两周通过 OTA 更新一次（平台稳定版目标为 2 月）；新增了无可见界面、只运行服务的进程的内存软限制，不论 targetSdk 对所有应用生效的无锁 MessageQueue（通过反射读取其私有字段现在返回 null），ART 的 sealed 类校验，以及以 API 38 为目标的应用在分享和拍摄 intent 中不再自动授予 URI 权限（Beta 1 尚未强制执行）。请在 Android 18 Beta 1 设备或模拟器上运行当前应用，检查后台服务内存（adb shell am memory-limiter status）、MessageQueue 和 sealed 类行为，并自行为 ACTION_SEND intent 添加 FLAG_GRANT_READ_URI_PERMISSION，为拍摄 intent 添加读写两种授权标志。",
+        "zh-Hant": "Android 18（API 級別 38）首個 Beta 版已針對支援的 Pixel 裝置和 64 位元模擬器映像檔推出，每兩週透過 OTA 更新一次（平台穩定版目標為 2 月）；新增了沒有可見介面、只執行服務的程序的記憶體軟限制，不論 targetSdk 對所有應用程式生效的無鎖 MessageQueue（透過反射讀取其私有欄位現在會傳回 null），ART 的 sealed 類別驗證，以及以 API 38 為目標的應用程式在分享和拍攝 intent 中不再自動授予 URI 權限（Beta 1 尚未強制執行）。請在 Android 18 Beta 1 裝置或模擬器上執行目前的應用程式，確認背景服務記憶體（adb shell am memory-limiter status）、MessageQueue 和 sealed 類別行為，並自行為 ACTION_SEND intent 加上 FLAG_GRANT_READ_URI_PERMISSION，為拍攝 intent 加上讀寫兩種授權旗標。",
+        "es": "La primera beta de Android 18 (nivel de API 38) ya está disponible para dispositivos Pixel compatibles e imágenes de emulador de 64 bits, con actualizaciones OTA cada dos semanas (estabilidad de plataforma prevista para febrero); añade límites blandos de memoria para procesos que ejecutan un servicio sin interfaz visible, una MessageQueue sin bloqueos para todas las apps sea cual sea su targetSdk (leer sus campos privados por reflexión ahora devuelve null), la verificación de clases sealed en ART y, para apps que apuntan a API 38, el fin de los permisos de URI automáticos en intents de compartir y de captura (aún no se aplica en la Beta 1). Ejecuta tu app actual en un dispositivo o emulador con Android 18 Beta 1 para comprobar la memoria de los servicios en segundo plano (adb shell am memory-limiter status), la MessageQueue y las clases sealed, y añade tú mismo FLAG_GRANT_READ_URI_PERMISSION a los intents ACTION_SEND y las marcas de lectura y escritura a los intents de captura."
+      }
+    },
+    {
       "id": "2026-12-03-app-store-award-winners-2026",
       "platforms": [
         "ios"

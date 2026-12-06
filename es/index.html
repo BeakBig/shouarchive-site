@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShouArchive — Perfiles de aprovisionamiento e inspección de IPA/APK para Mac</title>
-  <meta name="description" content="Gestiona perfiles de aprovisionamiento e inspecciona archivos IPA, APK y AAB en una sola app. Tus archivos se leen solo en tu Mac. macOS 15 o posterior · compra única · todas las funciones gratis hasta el 31 de diciembre de 2026.">
-  <meta name="theme-color" content="#1B1B3A">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ShouArchive: publica apps de iOS y Android desde el Mac</title>
+  <meta name="description" content="Encadena compilación, firma, envío a las tiendas y subida de archivos en un flujo de trabajo. Las claves se quedan en el llavero de este Mac. Requiere macOS 15 o posterior · todas las funciones gratis hasta el 31 de diciembre de 2026.">
+  <meta name="theme-color" content="#F3EFE6">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ShouArchive — Perfiles de aprovisionamiento e inspección de IPA/APK">
-  <meta property="og:description" content="Gestiona perfiles de aprovisionamiento e inspecciona archivos IPA, APK y AAB, todo en una app para Mac. macOS 15 o posterior.">
+  <meta property="og:title" content="ShouArchive: publica apps de iOS y Android desde el Mac">
+  <meta property="og:description" content="Encadena compilación, firma, envío a las tiendas y subida de archivos en un flujo de trabajo. Las claves se quedan en el llavero de este Mac. Requiere macOS 15 o posterior.">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="es_ES">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -21,13 +23,25 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://shouarchive.beakbig.com/zh-Hant/">
   <link rel="alternate" hreflang="es" href="https://shouarchive.beakbig.com/es/">
   <link rel="alternate" hreflang="x-default" href="https://shouarchive.beakbig.com/en/">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/taste/system.css">
+  <link rel="stylesheet" href="../assets/taste/ui/cards.css">
+  <link rel="stylesheet" href="../assets/taste/motion/motion.css">
+  <link rel="stylesheet" href="../assets/taste/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="../assets/taste/layout/layout.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <script src="../assets/home-head.js"></script>
+  <script src="../assets/taste/backgrounds/backgrounds.js"></script>
+  <link rel="modulepreload" href="../assets/taste/moments/moments.js">
+  <link rel="modulepreload" href="../assets/taste/moments/lib.js">
+  <link rel="modulepreload" href="../assets/taste/moments/pinned-chapters/moment.js">
+  <link rel="modulepreload" href="../assets/taste/moments/liquid-type/moment.js">
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/icon-64.png" alt="" width="30" height="30">ShouArchive</a>
+<!-- type: software. Same markup as the Korean home (index.html); only the text differs. Header nav and footer links are rewritten by tools/localize-nav.py. -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="./"><img src="../assets/icon-64.png" alt="" width="24" height="24">ShouArchive</a>
     <nav class="nav" aria-label="Principal">
       <a href="#features" aria-current="page">Funciones</a>
       <a href="pricing">Precios</a>
@@ -36,235 +50,239 @@
       <a href="privacy">Privacidad</a>
       <label class="lang-switch"><span class="visually-hidden">Idioma</span><select class="lang-select" aria-label="Idioma"><option value="../">한국어</option><option value="../en/">English</option><option value="../ja/">日本語</option><option value="../zh-Hans/">简体中文</option><option value="../zh-Hant/">繁體中文</option><option value="../es/" selected>Español</option></select></label>
     </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <img class="hero-icon" src="../assets/icon.png" alt="Icono de la app ShouArchive" width="512" height="512">
-      <div>
-        <h1>ShouArchive</h1>
-        <p class="tagline">Perfiles e inspección de artefactos: las últimas comprobaciones antes de publicar, en una sola app.</p>
-        <p class="sub">Abre un IPA, APK o AAB y comprueba al momento qué mostrará la tienda, cómo está firmado y qué permisos pide, y gestiona tus perfiles de aprovisionamiento junto con sus fechas de caducidad. Tus archivos se leen solo en tu Mac. La compilación, la subida de apps, la instalación en dispositivos y la publicación en tiendas continúan en la misma app. Es una herramienta para desarrolladores con la que compilas, firmas y distribuyes tus propias apps con tus propias cuentas de desarrollador y certificados de Apple y Google.</p>
-        <div class="palette" aria-hidden="true">
-          <span style="background:#3EC0F0"></span><span style="background:#E6007E"></span><span style="background:#FF6B1A"></span><span style="background:#6B3FE0"></span><span style="background:#8BE000"></span>
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="pricing"><span data-if="free_period.until">Todas las funciones gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span></span><span data-if="!free_period.until" hidden>Prueba de <span data-price="trial_days">14</span> días sin método de pago</span><span class="muted pill__more">Ver precios</span></a>
+        <h1 id="hero-h">Publica apps de iOS y Android desde el Mac</h1>
+        <p class="hero__lead">Encadena compilación, firma, envío a las tiendas y subida de archivos en un flujo de trabajo. Las claves se quedan en el llavero de este Mac. Funciona en macOS 15 o posterior.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span></a>
+          <a class="btn btn--secondary" href="#features">Ver el flujo de trabajo</a>
         </div>
-        <div class="hero-actions">
-          <a class="btn mac-only" href="download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-            <span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span>
-          </a>
-          <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
-          <a class="btn ghost" href="#features">Ver qué hace</a>
+        <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
+      </div>
+      <div class="hero__window" data-video-box>
+        <div class="ly-piece hero-shot">
+          <video data-home-video data-toggle="toggle-hero" muted loop playsinline preload="none" width="1440" height="900" poster="../assets/screenshots/es/web/hero-1600.webp" aria-label="Pantalla de ShouArchive: el panel, el resumen de un proyecto y un flujo de trabajo, uno tras otro"><source src="../assets/screenshots/es/hero.mp4" type="video/mp4"></video>
+          <button class="video-toggle video-play" id="toggle-hero" type="button" hidden aria-label="Reproducir vídeo" data-label-play="Reproducir vídeo" data-label-pause="Pausar vídeo"></button>
         </div>
-        <p class="hero-note">macOS 15 Sequoia o posterior · Apple Silicon · Intel · <a href="pricing">compra única por <span data-price="commercial.price">US$29</span></a><span data-if="!free_period.until" hidden> · prueba de <span data-price="trial_days">14</span> días sin método de pago</span></p>
-        <p class="hero-note" data-if="free_period.until"><strong>Todas las funciones gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span></strong>: compilación de apps, distribución OTA y publicación en tiendas, sin licencia.</p>
-        <p class="hero-note" data-if="early_bird.percent commercial.checkout"><strong>Oferta de lanzamiento: <span data-price="early_bird.percent">30%</span> de descuento</strong> — en la primera compra hasta el <span data-price="early_bird.until">31 de diciembre de 2026</span> · la renovación no cambia</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="features-h">Un flujo de trabajo que montas conectando nodos, de principio a fin</h2>
+        <div class="span-6 start-7 stack-4">
+          <ol class="chain" aria-label="Orden de los nodos"><li>Proyecto</li><li>Pruebas</li><li>Compilar</li><li>Firma</li><li>Archivo de distribución</li><li>Inspeccionar</li><li>Subir</li></ol>
+          <p class="feature-lede">Coloca nodos de comando antes o después de la compilación para intercalar tus propios scripts. Los archivos que crea un comando pasan al siguiente nodo.</p>
+          <p>Con CI/CD activado, el flujo se ejecuta según un horario, con cada commit nuevo o con etiquetas, y solo mientras el Mac está activo. Los resultados y los botones de aprobación llegan a Slack, Discord o Telegram.</p>
+        </div>
+      </div>
+      <div class="app-shot fill" data-video-box>
+        <video data-home-video data-toggle="toggle-flow" muted loop playsinline preload="none" width="1440" height="900" poster="../assets/screenshots/es/web/flow-1600.webp" aria-label="Pantalla del flujo de trabajo: los nodos Compilar, Firma, Archivo de distribución, Inspeccionar y Subir se ejecutan uno tras otro"><source src="../assets/screenshots/es/flow.mp4" type="video/mp4"></video>
+        <button class="video-toggle video-play" id="toggle-flow" type="button" hidden aria-label="Reproducir vídeo" data-label-play="Reproducir vídeo" data-label-pause="Pausar vídeo"></button>
       </div>
     </div>
   </section>
 
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow cyan">Perfiles</p>
-        <h2>Perfiles de aprovisionamiento: de las fechas de caducidad al registro de dispositivos</h2>
-        <p class="lead">Consulta de un vistazo todos los perfiles que Xcode tiene instalados. Añade una clave de API de App Store Connect y podrás descargar, crear y renovar perfiles sin salir de la app.</p>
+  <section class="section steps-3" id="workflow" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="workflow-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="workflow-h">En iOS, de la firma de App Store al lanzamiento</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Firma con el perfil que hayas elegido</h3>
+            <p>Fija el equipo, el certificado y el perfil de cada esquema y el nodo de firma los hereda. Si no hay un perfil que encaje, se crea con la clave de la API de App Store Connect. Los perfiles se pueden comparar entre sí y exportar.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><img src="../assets/screenshots/es/web/profiles-1200.webp" srcset="../assets/screenshots/es/web/profiles-640.webp 640w, ../assets/screenshots/es/web/profiles-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="Pantalla Herramientas › Perfil: lista de perfiles con los días restantes, filtros y detalle" width="2880" height="1800" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Inspecciona el IPA antes de subirlo</h3>
+            <p>Revisa la firma del IPA y los textos de solicitud de permisos sin herramientas externas. No modifica el archivo.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><img src="../assets/screenshots/es/web/inspect-1200.webp" srcset="../assets/screenshots/es/web/inspect-640.webp 640w, ../assets/screenshots/es/web/inspect-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="Pantalla Inspeccionar: la información de tienda del IPA, la firma y los textos de permisos" width="2880" height="1800" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>De TestFlight al lanzamiento en App Store</h3>
+            <p>Sube la build a App Store Connect, añádela a un grupo de TestFlight, completa la información de la versión y las capturas, envíala a revisión y publícala. Las reseñas se pueden responder.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><img src="../assets/screenshots/es/web/store-1200.webp" srcset="../assets/screenshots/es/web/store-640.webp 640w, ../assets/screenshots/es/web/store-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="Pantalla Proyecto › Tienda: la versión de App Store y los textos por idioma" width="2880" height="1800" loading="lazy"></figure>
+          </li>
+        </ol>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>Perfiles instalados</h3>
-          <ul>
-            <li><strong>Insignias de caducidad D-N</strong> en cada fila: naranja a menos de 30 días, rojo una vez caducado</li>
-            <li>Filtros: <strong>Todo · Nuevo · Duplicado</strong> / <strong>Válido · Vence pronto · Caducado</strong>, además de por equipo y tipo de certificado (Developer · Distribution · Ad Hoc · Enterprise)</li>
-            <li>Vista de detalle: UDID de los dispositivos, certificados incrustados (SHA-1 · SHA-256) y entitlements, todos copiables</li>
-            <li>Al abrir la lista, los detalles <strong>se leen automáticamente en segundo plano</strong>, así que puedes buscar por nombre, ID de paquete, UUID e incluso <strong>UDID del dispositivo</strong> al instante</li>
-            <li>Elige dos perfiles y <strong>compáralos lado a lado</strong> desde la barra de comparación superior: dispositivos, certificados y entitlements que difieren</li>
-            <li>Arrastra archivos <code>.mobileprovision</code> para añadirlos; selección múltiple para eliminar</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>App Store Connect API</h3>
-          <ul>
-            <li>Guarda y gestiona varias claves por equipo en la <strong>pestaña Clave de API</strong>: el equipo se lee automáticamente al guardar</li>
-            <li>Obtén los perfiles de tu equipo e <strong>instala solo los que faltan</strong></li>
-            <li>Lista los dispositivos registrados y <strong>registra otros nuevos</strong>, con el límite por tipo a la vista (p. ej. iPhone 3 / 100)</li>
-            <li><strong>Crea un perfil</strong>: tipo, plataforma, ID de paquete, certificados, dispositivos</li>
-            <li><strong>Recrea o renueva</strong> cuando cambien los dispositivos o se acerque la caducidad</li>
-          </ul>
-          <p class="card-note">Solo se usan el Issuer ID, el Key ID y el archivo <code>.p8</code>. La clave se queda en tu Mac; los tokens de las solicitudes se firman en local.</p>
-        </article>
-        <article class="card">
-          <h3>Historial</h3>
-          <ul>
-            <li>Descargas, creaciones, recreaciones, registros de dispositivos, adiciones y eliminaciones, <strong>agrupados por fecha</strong></li>
-            <li>Busca por nombre, ID de paquete, UUID o UDID</li>
-            <li>Útil cuando necesitas rastrear qué cambió y cuándo</li>
-          </ul>
-        </article>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="android" aria-labelledby="android-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="android-h">En Android, de Gradle a una pista de Google Play</h2>
+          </div>
+          <p>Genera el APK o el AAB con Gradle y fírmalo con un keystore guardado en el llavero. La contraseña del keystore no queda en la línea de comandos.</p>
+          <p>En Google Play eliges la pista interna, cerrada o de producción, y también puedes fijar un lanzamiento escalonado.</p>
+        </div>
+        <ol class="flow-card span-6 start-7">
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>Generar el APK o el AAB</b><span>Encuentra el proyecto de Gradle y lo compila.</span><span class="tool-ic"><img src="../assets/icons/tools/gradle.svg" alt="Gradle" width="28" height="20" loading="lazy" decoding="async"></span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>Firmar con el keystore</b><span>Usa el keystore y la contraseña guardados en el llavero.</span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>Comprobación de alineación de páginas de 16 KB</b><span>Abre el resultado de la compilación antes de subirlo. No modifica el archivo.</span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>Subir a una pista de Play</b><span>Interna, cerrada, producción y lanzamiento escalonado.</span><span class="tool-ic"><img src="../assets/icons/tools/google-play-icon.svg" alt="Google Play" width="25" height="28" loading="lazy" decoding="async"></span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>Textos, imágenes y seguridad de los datos</b><span>También gestiona los formularios de la ficha de Google Play.</span></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section" id="server" aria-labelledby="server-h">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow magenta">Inspección de artefactos</p>
-        <h2>Abre el IPA, APK o AAB antes de subirlo</h2>
-        <p class="lead">Suelta un archivo y se analiza al instante, sin herramientas externas. Desde los datos de la ficha de la tienda hasta la firma, los permisos y la configuración de seguridad, cada elemento viene con una explicación en lenguaje claro.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <h3>Ficha de la tienda</h3>
-          <p>Los valores de tu página de producto que pueden leerse directamente del artefacto.</p>
-          <ul>
-            <li>Icono, nombre, proveedor, tamaño, idiomas compatibles</li>
-            <li><strong>iOS</strong>: categoría, compatibilidad, solicitud de App Tracking Transparency, resumen del manifiesto de privacidad</li>
-            <li><strong>Android</strong>: tamaño de descarga, versión de Android requerida, número de permisos, facturación integrada, ID de publicidad, dispositivos compatibles</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Firma y permisos en iOS</h3>
-          <ul>
-            <li>Firma, perfil de aprovisionamiento y entitlements</li>
-            <li>Descripciones de uso de permisos (<code>…UsageDescription</code>): avisa cuando alguna está vacía</li>
-            <li>Frameworks, extensiones de app y listas de entitlements completas, nunca truncadas</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Firma, seguridad y 16 KB en Android</h3>
-          <ul>
-            <li>Huellas del certificado <strong>SHA-256 · SHA-1 · MD5</strong> y <strong>hashes de clave</strong> para Kakao y Facebook</li>
-            <li>Clasificación de permisos y funciones del dispositivo</li>
-            <li>Configuración de seguridad del manifiesto: allowBackup, HTTP en texto claro, componentes exportados, deep links</li>
-            <li>Comprobación de la <strong>alineación al tamaño de página de 16 KB</strong> en las bibliotecas nativas</li>
-            <li>Desglose de compilación, configuración y tamaño (DEX, recursos, bibliotecas nativas por ABI)</li>
-          </ul>
-        </article>
-      </div>
-      <p class="footnote">Solo lectura. El archivo nunca se modifica, no se escribe nada junto a él y no se sube nada a ningún sitio.</p>
-    </div>
-  </section>
-
-  <section class="section" id="ai">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow lime">Integración con IA</p>
-        <h2>Pregunta a tu herramienta de IA y encárgale solo lo que apruebes</h2>
-        <p class="lead">Conecta ShouArchive a una herramienta de IA compatible con MCP, como Claude Code, Claude Desktop, Cursor o Codex, y podrás preguntar y encargar en lenguaje natural tareas de perfiles, artefactos y tiendas. Lo que cambia algo solo se ejecuta si apruebas tú mismo cada solicitud en la ventana de aprobación de ShouArchive. Desde «IA», arriba a la izquierda de la ventana principal, instalas ShouArchive en una herramienta de IA con un solo botón.</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <h3>Preguntar</h3>
-          <ul>
-            <li>Perfiles instalados y sus fechas de caducidad, y los perfiles del equipo en Apple Developer</li>
-            <li>Resultados de la inspección de IPA, APK y AAB: firma, descripciones de permisos, avisos</li>
-            <li>Versiones y estado de revisión en App Store, compilaciones de TestFlight, reseñas de clientes</li>
-            <li>Revisión de lo que falta en tus fichas de App Store y Google Play</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Encargar</h3>
-          <ul>
-            <li>Instalar y volver a crear perfiles, y recrear de una vez los perfiles a punto de caducar</li>
-            <li>Nuevas versiones de App Store, textos, capturas, información de revisión, asociar compilaciones, enviar a revisión, publicar y responder reseñas</li>
-            <li>Textos, imágenes, contacto, seguridad de los datos y publicación por pistas en Google Play</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Ventana de aprobación e historial</h3>
-          <ul>
-            <li>La ventana de aprobación muestra los valores actuales, releídos justo antes de ejecutar, junto con lo que va a cambiar</li>
-            <li>Si la rechazas o no eliges nada en 5 minutos, no se ejecuta nada</li>
-            <li>Por herramienta: «Ejecutar tras aprobar», «Ejecutar sin aprobar» o «No usar»; las solicitudes ejecutadas quedan en el historial</li>
-            <li>Tus claves de API se quedan en este Mac y la herramienta de IA solo recibe los resultados</li>
-          </ul>
-        </article>
-      </div>
-      <p class="footnote">Desde la 1.1.0. En la pantalla «IA» de arriba a la izquierda, activa por separado la conexión y las solicitudes de acciones (desactivadas por defecto).</p>
-    </div>
-  </section>
-
-  <section class="section alt" id="screens">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow violet">Pantallas</p>
-        <h2>Un vistazo a la app</h2>
-        <p class="lead">Claro, Oscuro o Configuración del sistema, con dos temas de color (Black &amp; White · ShouArchive) y tamaño de texto del 85 al 150 %. Las pestañas se cambian desde el menú de la parte inferior de la ventana; en la pestaña Perfil, el submenú que hay encima alterna entre Gestionar y Descargar.</p>
-      </div>
-      <div class="gallery">
-        <figure>
-          <img src="../assets/screenshots/es/01.png" alt="Selector de plataforma con tarjetas de iOS y Android" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">01</span>Selector de plataforma: iOS y Android</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/02.png" alt="Lista de perfiles con insignias de caducidad, filtros y detalle" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">02</span>Lista de perfiles · caducidad · filtros · detalle</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/03.png" alt="Perfiles obtenidos de App Store Connect con su detalle" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">03</span>Descargar perfil: perfiles de App Store Connect</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/04.png" alt="Pantalla Clave de API: claves guardadas, datos de la clave elegida y cómo crear una" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">04</span>Clave de API: claves guardadas · datos · cómo crearla</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/05.png" alt="Inspección de IPA: información de la ficha de App Store" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">05</span>Inspección de IPA: información de App Store</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/06.png" alt="Inspección de IPA: certificado de firma, perfil de aprovisionamiento, entitlements" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">06</span>Inspección de IPA: firma · perfil · entitlements</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/07.png" alt="Inspección de IPA: textos de solicitud de permisos y privacidad" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">07</span>Inspección de IPA: permisos · privacidad</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/08.png" alt="Inspección de APK · AAB: esquemas de firma, huellas del certificado, hash de clave" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">08</span>Inspección de APK · AAB: firma · huellas · hash de clave</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/09.png" alt="Inspección de APK: grupos de permisos y ajustes de seguridad del manifiesto" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">09</span>Inspección de APK · AAB: permisos · seguridad del manifiesto</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/es/10.png" alt="Inspección de APK con el tema oscuro" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">10</span>Tema oscuro</figcaption>
-        </figure>
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="server-h">Despliega en tu propio servidor</h2>
+          </div>
+          <p>Envía el archivo ya compilado al nodo «Subir a otro sitio». Si ya existe un archivo con el mismo nombre, se detiene. En almacenamiento compatible con S3 puedes fijar Cache-Control.</p>
+          <div class="mini-grid">
+            <div><h3>Distribución de apps para Mac</h3><p>Se distribuye con un DMG notarizado y un appcast de Sparkle.</p></div>
+            <div><h3>Página de instalación OTA</h3><p>Para los IPA Ad Hoc, Enterprise y Development, los APK y los DMG de Mac, crea una página de instalación y un código QR.</p></div>
+          </div>
+        </div>
+        <dl class="target-list span-6 start-7" aria-label="Destinos de subida">
+          <div><dt>Compatible con S3</dt><dd>AWS S3 · Cloudflare R2 · Backblaze B2</dd><span class="tool-ics"><span class="tool-ic"><img src="../assets/icons/tools/aws.svg" alt="AWS" width="32" height="19" loading="lazy" decoding="async"></span><span class="tool-ic"><img src="../assets/icons/tools/cloudflare.svg" alt="Cloudflare" width="32" height="15" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>GitHub Releases</dt><span class="tool-ics"><span class="tool-ic"><img src="../assets/icons/tools/github.svg" alt="GitHub" width="28" height="28" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>Firebase App Distribution</dt><span class="tool-ics"><span class="tool-ic"><img src="../assets/icons/tools/firebase.svg" alt="Firebase" width="22" height="28" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>SFTP</dt></div>
+          <div><dt>HTTP</dt></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="section" id="requirements">
+  <section class="section" id="local" aria-labelledby="local-h">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow lime">Requisitos</p>
-        <h2>Requisitos</h2>
+      <div data-moment="liquid-type">
+        <h2 class="mo-lt__type" id="local-h">Las claves se quedan en el llavero de este Mac</h2>
       </div>
-      <dl class="reqs">
-        <div class="req"><dt>macOS</dt><dd>15 Sequoia o posterior<small>Apple Silicon e Intel (universal)</small></dd></div>
-        <div class="req"><dt>Idiomas</dt><dd>6 idiomas<small>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español</small></dd></div>
-        <div class="req"><dt>Apariencia</dt><dd>Claro · Oscuro · Configuración del sistema<small>2 temas de color · Tamaño del texto 85 – 150 %</small></dd></div>
-        <div class="req"><dt>Opcional</dt><dd>Clave de API de App Store Connect<small>Necesaria para descargar y crear perfiles, registrar dispositivos y publicar en tiendas</small></dd></div>
-      </dl>
+      <p class="local-lead">El archivo del flujo de trabajo solo contiene una referencia a cada clave. El valor se lee del llavero al ejecutarlo.</p>
+      <div class="grid pledge">
+        <p class="span-4">Lo que se guarda en el llavero: claves de App Store Connect (.p8) · JSON de la cuenta de servicio de Play · keystores de Android y sus contraseñas · certificados de iOS (.p12) · claves que añades tú · tokens (R2, AWS y otros).</p>
+        <p class="span-4">Para copiar un valor hay que confirmar tu identidad con Touch ID o con la contraseña del Mac, y el valor copiado se borra del portapapeles a los 90 segundos.</p>
+        <p class="span-4">Para llevarlas a otro Mac se usa un archivo protegido con contraseña.</p>
+      </div>
     </div>
   </section>
 
-  <section class="cta">
+  <section class="section" id="ai" aria-labelledby="ai-h">
     <div class="wrap">
-      <h2>Consigue ShouArchive</h2>
-      <p>Perfiles e inspección de artefactos. Las comprobaciones de última hora antes de publicar, con ShouArchive.</p>
-      <a class="btn mac-only" href="download"><span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span></a>
-      <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="ai-h">Deja el trabajo de publicación en manos de la IA con MCP</h2>
+          </div>
+          <p>Desde una herramienta con soporte de MCP, como Claude Code, Cursor o Codex, puedes pedir el envío a las tiendas, TestFlight, las pistas de Play, la renovación de perfiles, crear y ejecutar flujos de trabajo y subir archivos.</p>
+          <ul class="point-list">
+            <li>La IA no recibe nunca el valor de las claves. De una clave solo ve el nombre, el equipo y el Key ID; de un destino de subida, solo el nombre, el tipo y el bucket.</li>
+            <li>La IA no puede cambiar los tokens de mensajería, los webhooks ni los aprobadores.</li>
+            <li>Solo se ejecuta lo que apruebas en la ventana de aprobación o con un botón del mensajero, y si no hay respuesta en 5 minutos, no se ejecuta nada.</li>
+          </ul>
+        </div>
+        <div class="panel span-6 start-7">
+          <img class="frame__img" src="../assets/screenshots/es/web/ai-1200.webp" srcset="../assets/screenshots/es/web/ai-640.webp 640w, ../assets/screenshots/es/web/ai-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="Pantalla Herramientas › MCP: conexión de herramientas de IA y ajuste de aprobación de cada una" width="2880" height="1800" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="more-h">Planes y noticias en un solo lugar</h2>
+          </div>
+          <p>Las compilaciones, las revisiones de las tiendas y la caducidad de los perfiles se anotan solos en la línea de tiempo de Planes, y se ven como calendario o como tablero Kanban.</p>
+          <p>En la pestaña «Noticias» recibes las novedades para desarrolladores de Apple y Google.</p>
+        </div>
+        <div class="frame frame--fill frame--lit theme-frame span-6 start-7">
+          <img class="frame__img" src="../assets/screenshots/es/web/plans-1200.webp" srcset="../assets/screenshots/es/web/plans-640.webp 640w, ../assets/screenshots/es/web/plans-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="Pantallas Panel y Planes: lo que requiere atención, el calendario y el tablero Kanban" width="2880" height="1800" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens" aria-labelledby="screens-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="screens-h">Tres temas y modo oscuro</h2>
+            <p>Claro, oscuro o el ajuste del sistema, con tres temas de color y un tamaño de texto del 85 al 150&nbsp;%. Te mueves entre pantallas con la fila de menú y ⌘K.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Tema">
+            <button class="tab" type="button" role="tab" id="tab-poster" aria-selected="true" aria-controls="screen-poster">Póster</button>
+            <button class="tab" type="button" role="tab" id="tab-bw" aria-selected="false" aria-controls="screen-bw">Black &amp; White</button>
+            <button class="tab" type="button" role="tab" id="tab-shou" aria-selected="false" aria-controls="screen-shou">ShouArchive</button>
+            <button class="tab" type="button" role="tab" id="tab-dark" aria-selected="false" aria-controls="screen-dark">Oscuro</button>
+          </div>
+        </div>
+        <div class="frame frame--fill frame--lit theme-frame span-6 start-7">
+          <img class="frame__img" role="tabpanel" id="screen-poster" aria-labelledby="tab-poster" src="../assets/screenshots/es/web/theme-poster-1200.webp" srcset="../assets/screenshots/es/web/theme-poster-640.webp 640w, ../assets/screenshots/es/web/theme-poster-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="Resumen de un proyecto con el tema Póster" width="2880" height="1800" loading="lazy">
+          <img class="frame__img" role="tabpanel" id="screen-bw" aria-labelledby="tab-bw" src="../assets/screenshots/es/web/theme-bw-1200.webp" srcset="../assets/screenshots/es/web/theme-bw-640.webp 640w, ../assets/screenshots/es/web/theme-bw-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="Resumen de un proyecto con el tema Black &amp; White" width="2880" height="1800" loading="lazy" hidden>
+          <img class="frame__img" role="tabpanel" id="screen-shou" aria-labelledby="tab-shou" src="../assets/screenshots/es/web/theme-shou-1200.webp" srcset="../assets/screenshots/es/web/theme-shou-640.webp 640w, ../assets/screenshots/es/web/theme-shou-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="Resumen de un proyecto con el tema ShouArchive" width="2880" height="1800" loading="lazy" hidden>
+          <img class="frame__img" role="tabpanel" id="screen-dark" aria-labelledby="tab-dark" src="../assets/screenshots/es/web/theme-dark-1200.webp" srcset="../assets/screenshots/es/web/theme-dark-640.webp 640w, ../assets/screenshots/es/web/theme-dark-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="Resumen de un proyecto en modo oscuro" width="2880" height="1800" loading="lazy" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="faq-h">Preguntas frecuentes</h2>
+          <a class="link" href="pricing">Comparar precios</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>¿En qué Mac funciona?</h3><p>macOS 15 Sequoia o posterior. Es una app universal que funciona tanto en Apple Silicon como en Intel.</p></div>
+          <div class="faq__item"><h3>¿Cuánto cuesta?</h3><p>Compra única de <span data-price="commercial.price">US$29</span>.<span data-if="free_period.until"> Hasta el <span data-price="free_period.until">31 de diciembre de 2026</span> puedes usar todas las funciones sin licencia, desde la compilación de apps hasta la distribución OTA y en tiendas.</span><span data-if="!free_period.until" hidden> Puedes probarla <span data-price="trial_days">14</span> días sin método de pago.</span><span data-if="early_bird.percent commercial.checkout"> El descuento de lanzamiento del <span data-price="early_bird.percent">30%</span> se aplica a la primera compra hasta el <span data-price="early_bird.until">31 de diciembre de 2026</span>; la renovación no cambia.</span></p></div>
+          <div class="faq__item"><h3>¿Es imprescindible una clave de la API de App Store Connect?</h3><p>No, es opcional. Hace falta para descargar o crear perfiles, registrar dispositivos y distribuir en la tienda.</p></div>
+          <div class="faq__item"><h3>¿Dónde se guardan las claves y los tokens?</h3><p>En el llavero de macOS. Las herramientas de IA no pueden leer, añadir ni borrar los valores de las claves; solo reciben los resultados.</p></div>
+          <div class="faq__item faq__item--desk"><h3>¿En qué idiomas está disponible?</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español: seis idiomas.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="get" aria-labelledby="get-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+      <div class="closing__cta close--type span-5">
+        <div class="section-head">
+          <h2 id="get-h">Descarga ShouArchive gratis</h2>
+          <p class="t-small muted">macOS 15 Sequoia o posterior · Apple Silicon · Intel · 6 idiomas<span data-if="free_period.until"> · Todas las funciones gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span></span></p>
+        </div>
+        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span></a>
+        <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
+      </div>
+      <div class="get-art span-6 start-7"><img class="get-icon" src="../assets/icon-512.webp" alt="Icono de la app ShouArchive" width="512" height="512" loading="lazy" decoding="async"></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-lede"><span class="footer-name">ShouArchive</span>Publica apps de iOS y Android desde el Mac</p>
     <nav aria-label="Pie de página">
       <a href="./" aria-current="page">Inicio</a>
       <a href="pricing">Precios</a>
@@ -276,13 +294,22 @@
       <a href="changelog">Historial de cambios</a>
       <span class="footer-langs"><a href="../" lang="ko" hreflang="ko">한국어</a> <a href="../en/" lang="en" hreflang="en">English</a> <a href="../ja/" lang="ja" hreflang="ja">日本語</a> <a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a> <a href="../es/" lang="es" hreflang="es" aria-current="page">Español</a></span>
     </nav>
+    </div>
+    <p class="footer-word" aria-hidden="true">ShouArchive</p>
+    <div class="footer-legal">
     <div>© 2026 BeakBig</div>
+    <p class="demo-note">Los vídeos y las pantallas de esta página son pantallas de la app grabadas con datos de demostración inventados y unidas en secuencia.</p>
     <p class="biz">Beakbig<br>Titular: <span data-price="seller.owner">Hyunjin Kang</span><br>Registro empresarial (Corea del Sur): <span data-price="seller.reg_no">613-40-01820</span><br><span data-price="seller.address">31 Dongtansunhwan-daero 20-gil, Hwaseong-si, Gyeonggi-do, República de Corea</span><br>Registro de venta a distancia: <span data-price="seller.mail_order">Exento</span><br>Atención al cliente: <span data-price="seller.phone">+82-502-6682-9359</span> · <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-HOME%5D%20Consulta&amp;body=%0A%0A%0A---%0AEnviado%20desde%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fes%2F%20%28W-HOME%29">support@shouarchive.beakbig.com</a></p>
     <p class="biz-links"><a href="terms">Términos del servicio</a> <span aria-hidden="true">|</span> <a href="privacy">Política de privacidad</a></p>
+    </div>
   </div>
 </footer>
 
+<script type="module" src="../assets/taste/system.js"></script>
+<script type="module" src="../assets/taste/motion/motion.js"></script>
+<script type="module" src="../assets/taste/layout/layout.js"></script>
 <script src="../assets/nav.js"></script>
+<script src="../assets/home.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

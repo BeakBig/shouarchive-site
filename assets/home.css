@@ -35,6 +35,19 @@
   --font-display: "Host Grotesk", "Apple SD Gothic Neo", system-ui, sans-serif;
   --font-text: "Host Grotesk", "Apple SD Gothic Neo", system-ui, sans-serif;
 }
+/* 일본어 · 중국어도 글자는 시스템 글꼴 (CJK 웹 글꼴은 받지 않는다) */
+:root:lang(ja) {
+  --font-display: "Host Grotesk", "Hiragino Sans", system-ui, sans-serif;
+  --font-text: "Host Grotesk", "Hiragino Sans", system-ui, sans-serif;
+}
+:root:lang(zh-Hans) {
+  --font-display: "Host Grotesk", "PingFang SC", system-ui, sans-serif;
+  --font-text: "Host Grotesk", "PingFang SC", system-ui, sans-serif;
+}
+:root:lang(zh-Hant) {
+  --font-display: "Host Grotesk", "PingFang TC", system-ui, sans-serif;
+  --font-text: "Host Grotesk", "PingFang TC", system-ui, sans-serif;
+}
 /* 한국어는 낱말 안에서 줄을 바꾸지 않는다 */
 :lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 /* 어두운 모드 — 예전 home.css 의 값(종이 #131329 · 잉크 #F1F0F8 · 칸 #1B1B3A)을 잇는다 */

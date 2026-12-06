@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-type="software" data-radius="soft" data-ground="sand" data-buttons="solid" data-motion>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ShouArchive — iOS 描述檔管理 · IPA/APK 檢查（Mac）</title>
-  <meta name="description" content="描述檔（provisioning profile）管理與 IPA、APK、AAB 產物檢查，集中在一款 App。檔案只在您的 Mac 上讀取。macOS 15 或以上版本 · 一次購買 · 至 2026年12月31日，所有功能免費。">
-  <meta name="theme-color" content="#1B1B3A">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ShouArchive：協助上架 iOS · Android App 的 Mac 應用程式</title>
+  <meta name="description" content="將建置 · 簽署 · 提交商店 · 上傳檔案串成工作流程，金鑰存放在這台 Mac 的鑰匙圈中。需要 macOS 15 或以上版本 · 至 2026年12月31日，所有功能免費。">
+  <meta name="theme-color" content="#F3EFE6">
+  <meta name="site-kind" content="software">
+  <meta name="page-type" content="software">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ShouArchive — iOS 描述檔管理 · IPA/APK 檢查">
-  <meta property="og:description" content="描述檔（provisioning profile）管理與 IPA、APK、AAB 產物檢查，集中在一款 App。macOS 15 或以上版本。">
+  <meta property="og:title" content="ShouArchive：協助上架 iOS · Android App 的 Mac 應用程式">
+  <meta property="og:description" content="將建置 · 簽署 · 提交商店 · 上傳檔案串成工作流程，金鑰存放在這台 Mac 的鑰匙圈中。需要 macOS 15 或以上版本。">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="zh_TW">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -21,13 +23,25 @@
   <link rel="alternate" hreflang="zh-Hant" href="https://shouarchive.beakbig.com/zh-Hant/">
   <link rel="alternate" hreflang="es" href="https://shouarchive.beakbig.com/es/">
   <link rel="alternate" hreflang="x-default" href="https://shouarchive.beakbig.com/en/">
-  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/taste/system.css">
+  <link rel="stylesheet" href="../assets/taste/ui/cards.css">
+  <link rel="stylesheet" href="../assets/taste/motion/motion.css">
+  <link rel="stylesheet" href="../assets/taste/backgrounds/backgrounds.css">
+  <link rel="stylesheet" href="../assets/taste/layout/layout.css">
+  <link rel="stylesheet" href="../assets/home.css">
+  <script src="../assets/home-head.js"></script>
+  <script src="../assets/taste/backgrounds/backgrounds.js"></script>
+  <link rel="modulepreload" href="../assets/taste/moments/moments.js">
+  <link rel="modulepreload" href="../assets/taste/moments/lib.js">
+  <link rel="modulepreload" href="../assets/taste/moments/pinned-chapters/moment.js">
+  <link rel="modulepreload" href="../assets/taste/moments/liquid-type/moment.js">
 </head>
 <body>
-
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/icon-64.png" alt="" width="30" height="30">ShouArchive</a>
+<!-- type: software. Same markup as the Korean home (index.html); only the text differs. Header nav and footer links are rewritten by tools/localize-nav.py. -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到內文</a>
+    <a class="nav__logo" href="./"><img src="../assets/icon-64.png" alt="" width="24" height="24">ShouArchive</a>
     <nav class="nav" aria-label="主要導覽">
       <a href="#features" aria-current="page">功能</a>
       <a href="pricing">價格</a>
@@ -36,235 +50,239 @@
       <a href="privacy">隱私權</a>
       <label class="lang-switch"><span class="visually-hidden">語言</span><select class="lang-select" aria-label="語言"><option value="../">한국어</option><option value="../en/">English</option><option value="../ja/">日本語</option><option value="../zh-Hans/">简体中文</option><option value="../zh-Hant/" selected>繁體中文</option><option value="../es/">Español</option></select></label>
     </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>下載 · <span data-price="trial_days">14</span> 天試用</span><span data-if="free_period.until">免費下載</span></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <img class="hero-icon" src="../assets/icon.png" alt="ShouArchive App 圖示" width="512" height="512">
-      <div>
-        <h1>ShouArchive</h1>
-        <p class="tagline">描述檔與產物檢查 — 出貨前的最後幾道確認，集中在一款 App。</p>
-        <p class="sub">打開 IPA、APK 或 AAB，即可看到商店會顯示的資訊、簽署方式與所要求的權限。連同到期日一起，把描述檔（provisioning profile）整理得井然有序。檔案只在您的 Mac 上讀取。建置、上傳 App、安裝到裝置，以及商店發佈，也都能在同一款 App 中接續完成。這是一套開發者工具，以您本人的 Apple · Google 開發者帳號與憑證，建置、簽署並發佈您自己開發的 App。</p>
-        <div class="palette" aria-hidden="true">
-          <span style="background:#3EC0F0"></span><span style="background:#E6007E"></span><span style="background:#FF6B1A"></span><span style="background:#6B3FE0"></span><span style="background:#8BE000"></span>
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="pricing"><span data-if="free_period.until">至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免費</span><span data-if="!free_period.until" hidden>無需付款方式，試用 <span data-price="trial_days">14</span> 天</span><span class="muted pill__more">查看價格</span></a>
+        <h1 id="hero-h">協助上架 iOS · Android App 的 Mac 應用程式</h1>
+        <p class="hero__lead">將建置 · 簽署 · 提交商店 · 上傳檔案串成工作流程，金鑰存放在這台 Mac 的鑰匙圈中。適用於 macOS 15 以上版本。</p>
+        <div class="btn-row">
+          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>下載 · <span data-price="trial_days">14</span> 天試用</span><span data-if="free_period.until">免費下載</span></a>
+          <a class="btn btn--secondary" href="#features">查看工作流程</a>
         </div>
-        <div class="hero-actions">
-          <a class="btn mac-only" href="download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
-            <span data-if="!free_period.until" hidden>下載 · <span data-price="trial_days">14</span> 天試用</span><span data-if="free_period.until">免費下載</span>
-          </a>
-          <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 應用程式。請在 Mac 上開啟本頁面下載。</p>
-          <a class="btn ghost" href="#features">看看它能做什麼</a>
+        <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 應用程式。請在 Mac 上開啟本頁面下載。</p>
+      </div>
+      <div class="hero__window" data-video-box>
+        <div class="ly-piece hero-shot">
+          <video data-home-video data-toggle="toggle-hero" muted loop playsinline preload="none" width="1440" height="900" poster="../assets/screenshots/zh-Hant/web/hero-1600.webp" aria-label="ShouArchive 畫面：依序顯示儀表板、專案概覽和工作流程"><source src="../assets/screenshots/zh-Hant/hero.mp4" type="video/mp4"></video>
+          <button class="video-toggle video-play" id="toggle-hero" type="button" hidden aria-label="播放影片" data-label-play="播放影片" data-label-pause="暫停影片"></button>
         </div>
-        <p class="hero-note">macOS 15 Sequoia 或以上版本 · Apple Silicon · Intel · <a href="pricing">一次購買 <span data-price="commercial.price">US$29</span></a><span data-if="!free_period.until" hidden> · 無需付款方式即可試用 <span data-price="trial_days">14</span> 天</span></p>
-        <p class="hero-note" data-if="free_period.until"><strong>至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免費</strong> — 無需授權即可使用 App 建置、OTA 發佈與商店發佈。</p>
-        <p class="hero-note" data-if="early_bird.percent commercial.checkout"><strong>早鳥優惠 省 <span data-price="early_bird.percent">30%</span></strong> — 至 <span data-price="early_bird.until">2026年12月31日</span>的首次購買適用 · 續訂價格不變</p>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="features-h">把節點連起來，從頭跑到尾的工作流程</h2>
+        <div class="span-6 start-7 stack-4">
+          <ol class="chain" aria-label="節點順序"><li>專案</li><li>測試</li><li>編譯</li><li>簽署</li><li>發布檔案</li><li>檢查</li><li>上傳</li></ol>
+          <p class="feature-lede">把命令節點放在建置前後，就能插入自己寫的指令碼；命令產生的檔案會交給下一個節點。</p>
+          <p>開啟 CI/CD 後，工作流程會依排程、新提交或標籤執行，且只在 Mac 處於喚醒狀態時執行。結果和核准按鈕會傳送到 Slack · Discord · Telegram。</p>
+        </div>
+      </div>
+      <div class="app-shot fill" data-video-box>
+        <video data-home-video data-toggle="toggle-flow" muted loop playsinline preload="none" width="1440" height="900" poster="../assets/screenshots/zh-Hant/web/flow-1600.webp" aria-label="工作流程畫面：編譯 · 簽署 · 產生發布檔案 · 檢查 · 上傳節點依序執行"><source src="../assets/screenshots/zh-Hant/flow.mp4" type="video/mp4"></video>
+        <button class="video-toggle video-play" id="toggle-flow" type="button" hidden aria-label="播放影片" data-label-play="播放影片" data-label-pause="暫停影片"></button>
       </div>
     </div>
   </section>
 
-  <section class="section" id="features">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow cyan">描述檔</p>
-        <h2>描述檔：從到期日到裝置註冊</h2>
-        <p class="lead">一眼看遍 Xcode 已安裝的所有描述檔。加入 App Store Connect API 金鑰後，不必離開 App 就能下載、建立與續期描述檔。</p>
+  <section class="section steps-3" id="workflow" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="workflow-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="workflow-h">iOS 從 App Store 簽署到上架</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>使用設定好的描述檔簽署</h3>
+            <p>為每個 scheme 指定團隊 · 憑證 · 描述檔，簽署節點就會沿用。沒有相符的描述檔時，以 App Store Connect API 金鑰建立；描述檔之間可以互相比較，也可以匯出。</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><img src="../assets/screenshots/zh-Hant/web/profiles-1200.webp" srcset="../assets/screenshots/zh-Hant/web/profiles-640.webp 640w, ../assets/screenshots/zh-Hant/web/profiles-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="工具 › 描述檔畫面：描述檔列表、剩餘天數、篩選、詳情" width="2880" height="1800" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>上傳前檢查 IPA</h3>
+            <p>無需外部工具，直接檢查 IPA 的簽署和權限請求文字。不會修改檔案。</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><img src="../assets/screenshots/zh-Hant/web/inspect-1200.webp" srcset="../assets/screenshots/zh-Hant/web/inspect-640.webp 640w, ../assets/screenshots/zh-Hant/web/inspect-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="檢查畫面：IPA 的商店顯示資訊、簽署、權限請求文字" width="2880" height="1800" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>從 TestFlight 到 App Store 上架</h3>
+            <p>上傳到 App Store Connect 後加入 TestFlight 群組，填寫版本資訊和截圖，提交審查並上架。評價可以直接回覆。</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit"><img src="../assets/screenshots/zh-Hant/web/store-1200.webp" srcset="../assets/screenshots/zh-Hant/web/store-640.webp 640w, ../assets/screenshots/zh-Hant/web/store-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="專案 › 商店畫面：App Store 版本和各語言文案" width="2880" height="1800" loading="lazy"></figure>
+          </li>
+        </ol>
       </div>
-      <div class="cards">
-        <article class="card">
-          <h3>已安裝的描述檔</h3>
-          <ul>
-            <li>每一列都有 <strong>D-N 到期標記</strong> — 30 天內轉為橘色，過期後轉為紅色</li>
-            <li>篩選：<strong>全部 · 新增 · 重複</strong> / <strong>有效 · 即將過期 · 到期</strong>，也可依團隊與憑證類型（Developer · Distribution · Ad Hoc · Enterprise）篩選</li>
-            <li>詳細資料：裝置 UDID、內嵌憑證（SHA-1 · SHA-256）與 Entitlements，皆可一鍵複製</li>
-            <li>進入列表後會<strong>在背景自動讀取詳細資料</strong>，除名稱、Bundle ID、UUID 之外，也能直接用<strong>裝置 UDID</strong> 搜尋</li>
-            <li>選取兩個描述檔，在上方的<strong>比較列</strong>並排比較，列出不同的裝置、憑證與 Entitlements</li>
-            <li>拖入 <code>.mobileprovision</code> 檔案即可新增；多選後可一併刪除</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>App Store Connect API</h3>
-          <ul>
-            <li>在<strong>「API 金鑰」分頁</strong>依團隊儲存、管理多把金鑰 — 儲存時自動讀取團隊</li>
-            <li>取得團隊的描述檔，<strong>只安裝缺少的項目</strong></li>
-            <li>列出已註冊的裝置並<strong>註冊新裝置</strong>，同時顯示各類型的額度（例如 iPhone 3 / 100）</li>
-            <li><strong>建立描述檔</strong>：類型、平台、Bundle ID、憑證、裝置</li>
-            <li>裝置有變動或即將到期時，<strong>重新建立或續期</strong></li>
-          </ul>
-          <p class="card-note">只會用到 Issuer ID、Key ID 與 <code>.p8</code> 檔案。金鑰留在您的 Mac 上，請求權杖皆於本機簽署。</p>
-        </article>
-        <article class="card">
-          <h3>記錄</h3>
-          <ul>
-            <li>下載、建立、重新建立、裝置註冊、新增與刪除，<strong>依日期分組</strong></li>
-            <li>可依名稱、Bundle ID、UUID 或 UDID 搜尋</li>
-            <li>想追查什麼時候改了什麼時，特別方便</li>
-          </ul>
-        </article>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="android" aria-labelledby="android-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="android-h">Android App 從 Gradle 到 Google Play 軌道</h2>
+          </div>
+          <p>用 Gradle 建置 APK · AAB，並用鑰匙圈中的 keystore 簽署。keystore 密碼不會留在命令列中。</p>
+          <p>在 Google Play 上可以選擇內部 · 封閉式 · 正式版軌道，也可以設定分階段發布。</p>
+        </div>
+        <ol class="flow-card span-6 start-7">
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>產生 APK · AAB</b><span>找到 Gradle 專案並建置。</span><span class="tool-ic"><img src="../assets/icons/tools/gradle.svg" alt="Gradle" width="28" height="20" loading="lazy" decoding="async"></span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>用 keystore 簽署</b><span>使用鑰匙圈中的 keystore 和密碼。</span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>16 KB 頁面對齊檢查</b><span>上傳前打開產出檔進行檢查。不會修改檔案。</span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>上傳到 Play 軌道</b><span>內部 · 封閉式 · 正式版，分階段發布。</span><span class="tool-ic"><img src="../assets/icons/tools/google-play-icon.svg" alt="Google Play" width="25" height="28" loading="lazy" decoding="async"></span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>商店文案 · 圖片 · 資料安全</b><span>也一併處理 Google Play 的商店資訊表單。</span></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section" id="server" aria-labelledby="server-h">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow magenta">產物檢查</p>
-        <h2>上傳前先打開 IPA、APK 或 AAB</h2>
-        <p class="lead">拖入檔案，當場解析 — 不需要外部工具。從商店資訊到簽署、權限與安全設定，每個項目都附有淺白易懂的說明。</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <h3>商店資訊</h3>
-          <p>可直接從產物讀出的產品頁面資訊。</p>
-          <ul>
-            <li>圖示、名稱、提供者、大小、支援的語言</li>
-            <li><strong>iOS</strong>：類別、相容性、App Tracking Transparency 提示、隱私權資訊清單摘要</li>
-            <li><strong>Android</strong>：下載大小、所需 Android 版本、權限數量、App 內購買、廣告 ID、支援的裝置</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>iOS 簽署與權限</h3>
-          <ul>
-            <li>簽署、描述檔與 Entitlements</li>
-            <li>權限用途說明（<code>…UsageDescription</code>）— 留空時會提出警告</li>
-            <li>框架、應用程式擴充功能與 Entitlements 清單完整顯示，絕不截斷</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>Android 簽署、安全與 16 KB</h3>
-          <ul>
-            <li>憑證指紋 <strong>SHA-256 · SHA-1 · MD5</strong>，以及 Kakao 與 Facebook 用的<strong>金鑰雜湊</strong></li>
-            <li>權限分類與裝置功能</li>
-            <li>資訊清單安全設定：allowBackup、明文 HTTP、exported 元件、深層連結</li>
-            <li>原生函式庫的 <strong>16 KB 頁面大小對齊</strong>檢查</li>
-            <li>建置、配置與大小明細（DEX、資源、各 ABI 的原生函式庫）</li>
-          </ul>
-        </article>
-      </div>
-      <p class="footnote">唯讀。絕不修改檔案，不會在檔案旁寫入任何內容，也不會上傳到任何地方。</p>
-    </div>
-  </section>
-
-  <section class="section" id="ai">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow lime">AI 整合</p>
-        <h2>向 AI 工具提問，只交辦您核准的事</h2>
-        <p class="lead">將 ShouArchive 連接到 Claude Code、Claude 桌面版、Cursor、Codex 等支援 MCP 的 AI 工具後，就能用自然語言詢問、交辦描述檔、產物與商店方面的事務。會造成變更的操作，只有您在 ShouArchive 核准視窗中逐筆要求親自核准後才會執行。在主視窗左上角的「AI」中，一個按鈕即可安裝到 AI 工具。</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <h3>詢問</h3>
-          <ul>
-            <li>已安裝的描述檔與到期日，Apple Developer 中的團隊描述檔</li>
-            <li>IPA、APK、AAB 檢查結果 — 簽署、權限說明、警告</li>
-            <li>App Store 版本與審查狀態、TestFlight 建置版本、顧客評論</li>
-            <li>檢查 App Store 與 Google Play 上架資訊中缺少的內容</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>交辦</h3>
-          <ul>
-            <li>安裝、重新建立描述檔，一次重新建立即將到期的描述檔</li>
-            <li>App Store 新版本、文案、截圖、審查資訊、連結建置版本、提交審查、發佈、回覆評論</li>
-            <li>Google Play 文案、圖片、聯絡方式、資料安全、軌道發佈</li>
-          </ul>
-        </article>
-        <article class="card">
-          <h3>核准視窗與記錄</h3>
-          <ul>
-            <li>核准視窗會同時顯示執行前重新讀取的目前值與將要變更的值</li>
-            <li>若拒絕，或 5 分鐘內未選擇，則不會執行</li>
-            <li>每個工具可選「核准後執行」「無需核准即執行」「不使用」，已執行的要求會留在記錄中</li>
-            <li>API 金鑰仍留在這台 Mac 上，只會把結果交給 AI 工具</li>
-          </ul>
-        </article>
-      </div>
-      <p class="footnote">自 1.1.0 起提供。在左上角的「AI」畫面中分別開啟連線與執行要求（預設為關閉）。</p>
-    </div>
-  </section>
-
-  <section class="section alt" id="screens">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow violet">畫面</p>
-        <h2>四處看看</h2>
-        <p class="lead">淺色、深色或系統設定，以及兩種色彩主題（Black &amp; White · ShouArchive），文字大小 85 到 150 %。分頁位於視窗底部的選單；在描述檔分頁中，可用上方的子選單切換管理與下載。</p>
-      </div>
-      <div class="gallery">
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/01.png" alt="平台選擇畫面：iOS 與 Android 卡片" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">01</span>平台選擇：iOS 與 Android</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/02.png" alt="描述檔列表、到期標記、篩選與詳細資料" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">02</span>描述檔列表 · 到期 · 篩選 · 詳細資料</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/03.png" alt="從 App Store Connect 取得的描述檔列表與詳細資料" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">03</span>下載描述檔：App Store Connect 的描述檔</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/04.png" alt="API 金鑰畫面：已儲存的金鑰、所選金鑰的資訊、建立金鑰的方法" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">04</span>API 金鑰：已儲存的金鑰 · 金鑰資訊 · 建立方法</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/05.png" alt="IPA 檢查：App Store 顯示資訊" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">05</span>IPA 檢查：App Store 顯示資訊</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/06.png" alt="IPA 檢查：簽署憑證、描述檔、Entitlements" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">06</span>IPA 檢查：簽署 · 描述檔 · Entitlements</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/07.png" alt="IPA 檢查：權限請求文字與隱私項目" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">07</span>IPA 檢查：權限請求 · 隱私</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/08.png" alt="APK · AAB 檢查：簽署方案、憑證指紋、金鑰雜湊" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">08</span>APK · AAB 檢查：簽署 · 憑證指紋 · 金鑰雜湊</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/09.png" alt="APK 檢查：權限分類與資訊清單安全設定" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">09</span>APK · AAB 檢查：權限 · 資訊清單安全</figcaption>
-        </figure>
-        <figure>
-          <img src="../assets/screenshots/zh-Hant/10.png" alt="深色主題下的 APK 檢查畫面" width="2880" height="1800" loading="lazy">
-          <figcaption><span class="num">10</span>深色主題</figcaption>
-        </figure>
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="server-h">部署到自己的伺服器</h2>
+          </div>
+          <p>建置完成的檔案會交給「上傳到其他位置」節點。如果已有同名檔案就會停下；相容 S3 的儲存空間還可以設定 Cache-Control。</p>
+          <div class="mini-grid">
+            <div><h3>Mac 應用程式發布</h3><p>用公證過的 DMG 和 Sparkle appcast 發布。</p></div>
+            <div><h3>OTA 安裝頁面</h3><p>Ad Hoc · Enterprise · Development 的 IPA、APK 和 Mac DMG，會產生安裝頁面和 QR Code。</p></div>
+          </div>
+        </div>
+        <dl class="target-list span-6 start-7" aria-label="上傳目標">
+          <div><dt>相容 S3</dt><dd>AWS S3 · Cloudflare R2 · Backblaze B2</dd><span class="tool-ics"><span class="tool-ic"><img src="../assets/icons/tools/aws.svg" alt="AWS" width="32" height="19" loading="lazy" decoding="async"></span><span class="tool-ic"><img src="../assets/icons/tools/cloudflare.svg" alt="Cloudflare" width="32" height="15" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>GitHub Releases</dt><span class="tool-ics"><span class="tool-ic"><img src="../assets/icons/tools/github.svg" alt="GitHub" width="28" height="28" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>Firebase App Distribution</dt><span class="tool-ics"><span class="tool-ic"><img src="../assets/icons/tools/firebase.svg" alt="Firebase" width="22" height="28" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>SFTP</dt></div>
+          <div><dt>HTTP</dt></div>
+        </dl>
       </div>
     </div>
   </section>
 
-  <section class="section" id="requirements">
+  <section class="section" id="local" aria-labelledby="local-h">
     <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow lime">系統需求</p>
-        <h2>系統需求</h2>
+      <div data-moment="liquid-type">
+        <h2 class="mo-lt__type" id="local-h">金鑰存放在這台 Mac 的鑰匙圈</h2>
       </div>
-      <dl class="reqs">
-        <div class="req"><dt>macOS</dt><dd>15 Sequoia 或以上版本<small>Apple Silicon 與 Intel（通用版）</small></dd></div>
-        <div class="req"><dt>語言</dt><dd>6 種語言<small>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español</small></dd></div>
-        <div class="req"><dt>外觀</dt><dd>淺色 · 深色 · 系統<small>2 種色彩主題 · 文字大小 85 – 150 %</small></dd></div>
-        <div class="req"><dt>選用</dt><dd>App Store Connect API 金鑰<small>下載與建立描述檔、註冊裝置及商店發佈時需要</small></dd></div>
-      </dl>
+      <p class="local-lead">工作流程檔案裡只寫指向金鑰的參照，值在執行時從鑰匙圈讀取。</p>
+      <div class="grid pledge">
+        <p class="span-4">放進鑰匙圈的內容：App Store Connect 金鑰(.p8) · Play 服務帳戶 JSON · Android keystore 和密碼 · iOS 憑證(.p12) · 自行加入的金鑰 · 權杖(R2 · AWS 等)。</p>
+        <p class="span-4">複製值需要用 Touch ID 或 Mac 密碼驗證本人，複製出的值會在 90 秒後從剪貼簿清除。</p>
+        <p class="span-4">移轉到另一台 Mac 時，使用以密碼鎖定的檔案。</p>
+      </div>
     </div>
   </section>
 
-  <section class="cta">
+  <section class="section" id="ai" aria-labelledby="ai-h">
     <div class="wrap">
-      <h2>立即取得</h2>
-      <p>描述檔與產物檢查。出貨前的確認，就交給 ShouArchive。</p>
-      <a class="btn mac-only" href="download"><span data-if="!free_period.until" hidden>下載 · <span data-price="trial_days">14</span> 天試用</span><span data-if="free_period.until">免費下載</span></a>
-      <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 應用程式。請在 Mac 上開啟本頁面下載。</p>
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="ai-h">透過 AI 整合(MCP)交給 AI 處理上架工作</h2>
+          </div>
+          <p>在 Claude Code · Cursor · Codex 這類支援 MCP 的工具裡，可以請它提交商店 · 管理 TestFlight · 操作 Play 軌道 · 更新描述檔 · 建立和執行工作流程 · 上傳檔案。</p>
+          <ul class="point-list">
+            <li>AI 拿不到金鑰的值。金鑰只能看到名稱 · 團隊 · Key ID，上傳目標只能看到名稱 · 類型 · 儲存貯體。</li>
+            <li>AI 無法修改通訊軟體的權杖 · Webhook · 核准者。</li>
+            <li>只有在核准視窗或通訊軟體按鈕中核准的操作才會執行，5 分鐘內沒有回覆就不會執行。</li>
+          </ul>
+        </div>
+        <div class="panel span-6 start-7">
+          <img class="frame__img" src="../assets/screenshots/zh-Hant/web/ai-1200.webp" srcset="../assets/screenshots/zh-Hant/web/ai-640.webp 640w, ../assets/screenshots/zh-Hant/web/ai-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="工具 › MCP 畫面：AI 工具連線，以及每個工具的核准設定" width="2880" height="1800" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="more-h">計畫和資訊，集中在一處</h2>
+          </div>
+          <p>建置 · 商店審查 · 描述檔到期會自動記錄在計畫的時間軸上，可以分成排程和看板兩種檢視。</p>
+          <p>在「資訊」分頁可以閱讀 Apple · Google 的開發者資訊。</p>
+        </div>
+        <div class="frame frame--fill frame--lit theme-frame span-6 start-7">
+          <img class="frame__img" src="../assets/screenshots/zh-Hant/web/plans-1200.webp" srcset="../assets/screenshots/zh-Hant/web/plans-640.webp 640w, ../assets/screenshots/zh-Hant/web/plans-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="儀表板和計畫畫面：需要注意的事項、排程、看板" width="2880" height="1800" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="screens" aria-labelledby="screens-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="screens-h">三種主題和深色模式</h2>
+            <p>淺色 · 深色 · 跟隨系統設定，另有三種配色主題，文字大小為 85–150&nbsp;%。透過選單列和 ⌘K 切換畫面。</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="主題">
+            <button class="tab" type="button" role="tab" id="tab-poster" aria-selected="true" aria-controls="screen-poster">海報</button>
+            <button class="tab" type="button" role="tab" id="tab-bw" aria-selected="false" aria-controls="screen-bw">Black &amp; White</button>
+            <button class="tab" type="button" role="tab" id="tab-shou" aria-selected="false" aria-controls="screen-shou">ShouArchive</button>
+            <button class="tab" type="button" role="tab" id="tab-dark" aria-selected="false" aria-controls="screen-dark">深色</button>
+          </div>
+        </div>
+        <div class="frame frame--fill frame--lit theme-frame span-6 start-7">
+          <img class="frame__img" role="tabpanel" id="screen-poster" aria-labelledby="tab-poster" src="../assets/screenshots/zh-Hant/web/theme-poster-1200.webp" srcset="../assets/screenshots/zh-Hant/web/theme-poster-640.webp 640w, ../assets/screenshots/zh-Hant/web/theme-poster-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="海報主題下的專案概覽" width="2880" height="1800" loading="lazy">
+          <img class="frame__img" role="tabpanel" id="screen-bw" aria-labelledby="tab-bw" src="../assets/screenshots/zh-Hant/web/theme-bw-1200.webp" srcset="../assets/screenshots/zh-Hant/web/theme-bw-640.webp 640w, ../assets/screenshots/zh-Hant/web/theme-bw-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="Black &amp; White 主題下的專案概覽" width="2880" height="1800" loading="lazy" hidden>
+          <img class="frame__img" role="tabpanel" id="screen-shou" aria-labelledby="tab-shou" src="../assets/screenshots/zh-Hant/web/theme-shou-1200.webp" srcset="../assets/screenshots/zh-Hant/web/theme-shou-640.webp 640w, ../assets/screenshots/zh-Hant/web/theme-shou-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="ShouArchive 主題下的專案概覽" width="2880" height="1800" loading="lazy" hidden>
+          <img class="frame__img" role="tabpanel" id="screen-dark" aria-labelledby="tab-dark" src="../assets/screenshots/zh-Hant/web/theme-dark-1200.webp" srcset="../assets/screenshots/zh-Hant/web/theme-dark-640.webp 640w, ../assets/screenshots/zh-Hant/web/theme-dark-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="深色模式下的專案概覽" width="2880" height="1800" loading="lazy" hidden>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 section-head">
+          <h2 id="faq-h">常見問題</h2>
+          <a class="link" href="pricing">比較價格</a>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>可以在哪些 Mac 上使用？</h3><p>需要 macOS 15 Sequoia 或以上版本。這是同時支援 Apple Silicon 和 Intel 的通用 App。</p></div>
+          <div class="faq__item"><h3>多少錢？</h3><p>一次購買 <span data-price="commercial.price">US$29</span>。<span data-if="free_period.until"> 至 <span data-price="free_period.until">2026年12月31日</span>，無需授權即可使用 App 建置、OTA 發佈與商店發佈在內的所有功能。</span><span data-if="!free_period.until" hidden> 無需付款方式，可試用 <span data-price="trial_days">14</span> 天。</span><span data-if="early_bird.percent commercial.checkout"> 早鳥優惠 <span data-price="early_bird.percent">30%</span> 折扣適用於至 <span data-price="early_bird.until">2026年12月31日</span> 的首次購買，續訂價格不變。</span></p></div>
+          <div class="faq__item"><h3>一定要有 App Store Connect API 金鑰嗎？</h3><p>不是必須的。下載 · 建立描述檔、註冊裝置和商店發佈時才需要。</p></div>
+          <div class="faq__item"><h3>金鑰和權杖存放在哪裡？</h3><p>存放在 macOS 鑰匙圈中。AI 工具不能讀取、寫入或刪除金鑰的值，只能拿到結果。</p></div>
+          <div class="faq__item faq__item--desk"><h3>支援哪些語言？</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español，共 6 種語言。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="get" aria-labelledby="get-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+      <div class="closing__cta close--type span-5">
+        <div class="section-head">
+          <h2 id="get-h">免費下載 ShouArchive</h2>
+          <p class="t-small muted">macOS 15 Sequoia 或以上版本 · Apple Silicon · Intel · 共 6 種語言<span data-if="free_period.until"> · 至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免費</span></p>
+        </div>
+        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>下載 · <span data-price="trial_days">14</span> 天試用</span><span data-if="free_period.until">免費下載</span></a>
+        <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 應用程式。請在 Mac 上開啟本頁面下載。</p>
+      </div>
+      <div class="get-art span-6 start-7"><img class="get-icon" src="../assets/icon-512.webp" alt="ShouArchive 應用程式圖示" width="512" height="512" loading="lazy" decoding="async"></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
+    <div class="footer-top">
+      <p class="footer-lede"><span class="footer-name">ShouArchive</span>協助上架 iOS · Android App 的 Mac 應用程式</p>
     <nav aria-label="頁尾">
       <a href="./" aria-current="page">首頁</a>
       <a href="pricing">價格</a>
@@ -276,13 +294,22 @@
       <a href="changelog">更新紀錄</a>
       <span class="footer-langs"><a href="../" lang="ko" hreflang="ko">한국어</a> <a href="../en/" lang="en" hreflang="en">English</a> <a href="../ja/" lang="ja" hreflang="ja">日本語</a> <a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a> <a href="../es/" lang="es" hreflang="es">Español</a></span>
     </nav>
+    </div>
+    <p class="footer-word" aria-hidden="true">ShouArchive</p>
+    <div class="footer-legal">
     <div>© 2026 BeakBig</div>
+    <p class="demo-note">本頁面的影片和畫面，是用虛構的示範資料錄製的 App 畫面串接而成。</p>
     <p class="biz">Beakbig<br>代表人：<span data-price="seller.owner">Hyunjin Kang</span><br>事業者登記號碼：<span data-price="seller.reg_no">613-40-01820</span><br><span data-price="seller.address">31 Dongtansunhwan-daero 20-gil, Hwaseong-si, Gyeonggi-do, Republic of Korea</span><br>通訊交易業申報：<span data-price="seller.mail_order">免申報</span><br>客服：<span data-price="seller.phone">+82-502-6682-9359</span> · <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-HOME%5D%20%E8%AB%AE%E8%A9%A2&amp;body=%0A%0A%0A---%0A%E4%BE%86%E8%87%AA%E9%A0%81%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hant%2F%20%28W-HOME%29">support@shouarchive.beakbig.com</a></p>
     <p class="biz-links"><a href="terms">服務條款</a> <span aria-hidden="true">|</span> <a href="privacy">隱私權政策</a></p>
+    </div>
   </div>
 </footer>
 
+<script type="module" src="../assets/taste/system.js"></script>
+<script type="module" src="../assets/taste/motion/motion.js"></script>
+<script type="module" src="../assets/taste/layout/layout.js"></script>
 <script src="../assets/nav.js"></script>
+<script src="../assets/home.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

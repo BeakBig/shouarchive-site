@@ -11,8 +11,16 @@
     var box = video.closest('[data-video-box]') || video.parentNode;
     var button = (video.dataset.toggle && document.getElementById(video.dataset.toggle)) || box.querySelector('.video-toggle');
     if (!button) return;
+    var overlay = button.classList.contains('video-play');
     var lp = button.getAttribute('data-label-play'), lq = button.getAttribute('data-label-pause');
     function sync() {
+      if (overlay) {
+        var playing = !video.paused;
+        button.innerHTML = playing ? pause : play;
+        button.setAttribute('aria-label', (playing ? lq : lp) || '');
+        button.classList.toggle('is-playing', playing);
+        return;
+      }
       button.innerHTML = (video.paused ? play : pause) + (lp ? '<span class="video-toggle__label">' + (video.paused ? lp : lq) + '</span>' : '');
       button.setAttribute('aria-pressed', video.paused ? 'false' : 'true');
     }
@@ -23,6 +31,11 @@
     button.addEventListener('click', function () {
       if (video.paused) { var p = video.play(); if (p && p.catch) p.catch(function () {}); } else { video.pause(); }
     });
+    if (overlay) {
+      var surface = video.parentNode;
+      surface.classList.add('video-surface');
+      surface.addEventListener('click', function (e) { if (e.target === button || button.contains(e.target)) return; button.click(); });
+    }
     sync();
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {

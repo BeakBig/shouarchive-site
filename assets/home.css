@@ -319,3 +319,21 @@ footer.site-footer > .wrap { height: 100%; display: flex; flex-direction: column
   #server .mini-grid h3 { font-size: 16px; }
   #server .target-list { margin-bottom: var(--s-3); }
 }
+
+/* 영상 재생: 영상 가운데에 겹친 둥근 단추(영상 전체를 눌러도 재생 · 멈춤). 재생 중에는 숨기고 키보드 포커스에서만 보인다 */
+.video-surface { cursor: pointer; position: relative; }
+.video-toggle.video-play {
+  position: absolute; left: 50%; top: 50%; right: auto; transform: translate(-50%, -50%);
+  width: 72px; height: 72px; border-radius: 50%; padding: 0; z-index: 6;
+  background: rgb(11 16 64 / .66); color: #fff; border: 2px solid rgb(255 255 255 / .9);
+  box-shadow: 0 4px 24px rgb(0 0 0 / .35); transition: opacity .2s ease, background .2s ease;
+}
+.video-toggle.video-play svg { width: 28px; height: 28px; fill: #fff; }
+.video-toggle.video-play:hover { background: rgb(11 16 64 / .82); }
+.video-toggle.video-play.is-playing { opacity: 0; }
+.video-toggle.video-play.is-playing:focus-visible { opacity: 1; }
+.video-toggle.video-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px rgb(11 16 64 / .8); }
+@media (max-width: 639px) { .video-toggle.video-play { width: 56px; height: 56px; } .video-toggle.video-play svg { width: 22px; height: 22px; } }
+@media (prefers-reduced-motion: reduce) { .video-toggle.video-play { transition: none; } }
+/* 첫 화면 영상은 창 아래가 잘리므로 보이는 부분의 가운데에 */
+@media (min-width: 640px) { .hero-shot .video-toggle.video-play { top: clamp(90px, 14svh, 150px); } }

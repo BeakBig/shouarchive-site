@@ -218,3 +218,66 @@ footer.site-footer > .wrap { height: 100%; display: flex; flex-direction: column
   .footer-word { font-size: clamp(48px, 15vw, 64px); }
 }
 @media (hover: none) and (pointer: coarse) { p.mac-note { max-width: none; } }
+
+/* ---------- 1.3.0 한국어 홈 (2026-12-06): 영상 단추 · 워크플로 줄 · Android · 내 서버 · AI ---------- */
+/* 영상 재생 단추는 영상 아래 왼쪽 바깥(앱 화면 컨트롤과 겹치지 않게). 예전 판(다른 언어)의 .video-toggle 은 그대로 둔다 */
+.video-bar { display: flex; margin-top: var(--s-3); }
+.video-bar .video-toggle {
+  position: static; width: auto; height: 44px; border-radius: 22px; padding: 0 var(--s-4); gap: var(--s-2);
+  grid-auto-flow: column; font: inherit; font-size: 14px; font-weight: 500;
+}
+.video-bar .video-toggle .video-toggle__label { white-space: nowrap; }
+.video-bar--hero { flex: none; width: min(960px, calc(100% - 2 * var(--s-6))); margin: var(--s-3) auto 0; }
+@media (max-width: 639px) { .video-bar--hero { width: calc(100% - 2 * var(--s-4)); } }
+/* 폰 첫 화면: 영상이 창 끝까지 차서 아래가 비지 않게 */
+@media (max-width: 639px) {
+  .hero--centred .hero__window > .hero-shot { bottom: 0; height: auto; border-radius: var(--r-md) var(--r-md) 0 0; }
+  .hero--centred .hero__window .hero-shot > video { height: 100%; aspect-ratio: auto; object-position: 0 0; }
+}
+
+/* 노드 순서 */
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); counter-reset: n; }
+.chain li { counter-increment: n; display: inline-flex; align-items: center; gap: var(--s-2); height: 36px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--p-surface); }
+.chain li::before { content: counter(n); font-size: 12px; color: var(--muted); }
+
+/* Android 흐름 카드 · 내 서버 올릴 곳 */
+.flow-card { counter-reset: fc; list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--p-surface); overflow: hidden; align-content: start; }
+.flow-card li { counter-increment: fc; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; column-gap: var(--s-4); row-gap: 2px; padding: var(--s-6) var(--s-5); border-top: 1px solid var(--line); }
+.flow-card li:first-child { border-top: 0; }
+.flow-card__n::before { content: counter(fc); }
+.flow-card__n { grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; background: var(--p-ink); color: var(--p-bg); }
+.flow-card b { font-size: var(--t-lead); font-weight: 500; line-height: 1.3; }
+.flow-card span:not(.flow-card__n) { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.target-list { margin: 0; display: grid; align-content: start; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--p-surface); overflow: hidden; }
+.target-list > div { padding: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.target-list > div:first-child { border-top: 0; }
+.target-list dt { font-size: var(--t-lead); font-weight: 500; line-height: 1.3; }
+.target-list dd { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+/* AI 연동 목록 */
+.point-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.point-list li { padding-top: var(--s-3); border-top: 1px solid var(--line); line-height: 1.5; }
+@media (max-width: 1023px) { #ai .theme-frame, #more .theme-frame { --ratio: 62.5%; } }
+
+.tool-ic { grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+.tool-ic img { max-width: 28px; max-height: 28px; width: auto; height: auto; }
+.tool-ics { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: var(--s-2); align-items: center; }
+.target-list > div { grid-template-columns: 1fr auto; column-gap: var(--s-4); align-items: center; }
+.target-list dt, .target-list dd { grid-column: 1; }
+.target-list .tool-ics { grid-column: 2; }
+.target-list .tool-ic { width: 44px; }
+#ai .panel { --p-h: 560px; }
+#ai .panel > .frame__img { object-position: 0 0; }
+@media (min-width: 640px) and (max-width: 1023px) { #ai .panel { --p-h: 440px; } main > section#workflow.steps-3[data-moment]:not(.is-live) { height: auto; min-height: 0; } }
+@media (max-width: 639px) {
+  #ai .panel { --p-h: 150px; }
+  .point-list { gap: var(--s-2); }
+  .target-list { overflow: visible; }
+  main > section#workflow.steps-3[data-moment]:not(.is-live) { min-height: calc(1.45 * 100lvh); }
+  .video-bar--hero { width: 100%; }
+  .hero--centred .hero__window { min-height: 180px; }
+  .flow-card li { padding: var(--s-4); }
+  .flow-card li > span:not(.flow-card__n):not(.tool-ic) { display: none; }
+  .flow-card__n { grid-row: auto; }
+  .target-list > div { padding: var(--s-4); }
+}

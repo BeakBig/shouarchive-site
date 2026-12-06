@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive: iOS · Android 앱 출시를 돕는 Mac 앱</title>
-  <meta name="description" content="빌드 · 서명 · 검사 · 스토어 업로드를 워크플로로 이어 Mac 한 대에서 돌립니다. 코드와 키는 Mac 안에 있습니다. macOS 15 이상 · 2026년 12월 31일까지 모든 기능 무료.">
+  <meta name="description" content="빌드 · 서명 · 스토어 제출 · 파일 올리기를 워크플로로 잇고, 키는 이 Mac 키체인에 둡니다. macOS 15 이상 · 2026년 12월 31일까지 모든 기능 무료.">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ShouArchive: iOS · Android 앱 출시를 돕는 Mac 앱">
-  <meta property="og:description" content="빌드 · 서명 · 검사 · 스토어 업로드를 워크플로로 이어 Mac 한 대에서. macOS 15 이상.">
+  <meta property="og:description" content="빌드 · 서명 · 스토어 제출 · 파일 올리기를 워크플로로 잇고, 키는 이 Mac 키체인에 둡니다. macOS 15 이상.">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="ko_KR">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
@@ -40,7 +40,8 @@
 <!-- type: software (ShouArchive — iOS · Android 출시 일을 하는 Mac 앱, 주 행동 「무료 다운로드」)
      deal: hero centred, nav centre, close type, footer columns(사이트 공용 바닥 site-footer — tools/localize-nav.py 가 그 클래스로 찾아 고쳐 쓰므로 footer.closing 대신 site-footer 안에 받기 + 링크 두 줄), rhythm space, buttons solid, mark: 앱 아이콘(클라이언트 로고), ground sand, effect 없음
      palette: brand(포스터 테마 종이 #F3EFE6 · 잉크 #0B1040, 강조 = 잉크 — shouarchive-site-taste §1), type host(Host Grotesk, assets/fonts 에 직접 호스팅), 한국어는 시스템 글꼴
-     moments: pinned-chapters(#workflow — 서명 → 검사 → 업로드 → 알림 네 단계를 실제 화면으로), liquid-type(#local — 「코드와 키는 Mac 안에」)
+     moments: pinned-chapters(#workflow — iOS 서명 → 검사 → 스토어 세 단계를 실제 화면으로), liquid-type(#local — 「키는 이 Mac 키체인에」)
+     꼭지: 워크플로(영상) · iOS(고정 단계) · Android(흐름 카드) · 내 서버 배포(올릴 곳 목록) · 키 보관 · AI 연동(MCP) · 계획과 소식 · 테마 · FAQ · 받기
      헤더 안 <nav class="nav"> 와 바닥은 tools/localize-nav.py 가 링크를 다시 쓰는 자리라 그 모양(클래스 · aria-label)을 바꾸지 않는다. -->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
@@ -67,7 +68,7 @@
       <div class="hero__c">
         <a class="pill" href="pricing"><span data-if="free_period.until"><span data-price="free_period.until">2026년 12월 31일</span>까지 모든 기능 무료</span><span data-if="!free_period.until" hidden>결제 수단 없이 <span data-price="trial_days">14</span>일 체험</span><span class="muted pill__more">가격 보기</span></a>
         <h1 id="hero-h">iOS · Android 앱 출시를 돕는 Mac 앱</h1>
-        <p class="hero__lead">빌드 · 서명 · 검사 · 스토어 업로드를 워크플로로 이어 Mac 한 대에서 차례로 돌립니다. macOS 15 이상에서 씁니다.</p>
+        <p class="hero__lead">빌드 · 서명 · 스토어 제출 · 파일 올리기를 워크플로로 잇고, 키는 이 Mac 키체인에 둡니다. macOS 15 이상에서 씁니다.</p>
         <div class="btn-row">
           <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>다운로드 · <span data-price="trial_days">14</span>일 체험</span><span data-if="free_period.until">무료 다운로드</span></a>
           <a class="btn btn--secondary" href="#features">워크플로 보기</a>
@@ -76,53 +77,49 @@
       </div>
       <div class="hero__window" data-video-box>
         <div class="ly-piece hero-shot">
-          <video data-home-video muted loop playsinline preload="none" width="1440" height="900" poster="assets/screenshots/ko/web/hero-1600.webp" aria-label="ShouArchive 화면: 대시보드, 프로젝트 개요, 워크플로를 차례로 보는 모습"><source src="assets/screenshots/ko/hero.mp4" type="video/mp4"></video>
-          <button class="video-toggle" type="button" hidden aria-label="영상 재생 · 멈춤"></button>
+          <video data-home-video data-toggle="toggle-hero" muted loop playsinline preload="none" width="1440" height="900" poster="assets/screenshots/ko/web/hero-1600.webp" aria-label="ShouArchive 화면: 대시보드, 프로젝트 개요, 워크플로를 차례로 보는 모습"><source src="assets/screenshots/ko/hero.mp4" type="video/mp4"></video>
         </div>
       </div>
+      <div class="video-bar video-bar--hero"><button class="video-toggle" id="toggle-hero" type="button" hidden aria-label="영상 재생 · 멈춤" data-label-play="영상 재생" data-label-pause="영상 멈춤"></button></div>
     </div></div>
   </section>
 
   <section class="section" id="features" aria-labelledby="features-h">
     <div class="wrap">
       <div class="grid grid--top">
-        <h2 class="span-5" id="features-h">노드를 이어 빌드하는 워크플로</h2>
+        <h2 class="span-5" id="features-h">노드를 이어 처음부터 돌리는 워크플로</h2>
         <div class="span-6 start-7 stack-4">
-          <p class="feature-lede">폴더를 고르면 그 안의 Xcode · Gradle 프로젝트를 찾아 등록합니다. 컴파일 · 서명 · 배포 파일 만들기 · 검사 · 업로드 노드를 이어 두고 처음부터 실행합니다.</p>
-          <a class="link" href="#workflow">네 단계 보기</a>
+          <ol class="chain" aria-label="노드 순서"><li>프로젝트</li><li>테스트</li><li>컴파일</li><li>서명</li><li>배포 파일</li><li>검사</li><li>업로드</li></ol>
+          <p class="feature-lede">명령 노드를 빌드 앞뒤에 놓아 직접 만든 스크립트를 끼우고, 명령이 만든 파일은 다음 노드로 넘깁니다.</p>
+          <p>CI/CD 를 켜면 일정 · 새 커밋 · 태그로 돌고, Mac 이 깨어 있을 때만 돕니다. 결과와 승인 버튼은 Slack · Discord · Telegram 으로 갑니다.</p>
         </div>
       </div>
       <div class="app-shot fill" data-video-box>
-        <video data-home-video muted loop playsinline preload="none" width="1440" height="900" poster="assets/screenshots/ko/web/flow-1600.webp" aria-label="워크플로 화면: 컴파일 · 서명 · 배포 파일 만들기 · 검사 · 업로드 노드가 차례로 도는 모습"><source src="assets/screenshots/ko/flow.mp4" type="video/mp4"></video>
-        <button class="video-toggle" type="button" hidden aria-label="영상 재생 · 멈춤"></button>
+        <video data-home-video data-toggle="toggle-flow" muted loop playsinline preload="none" width="1440" height="900" poster="assets/screenshots/ko/web/flow-1600.webp" aria-label="워크플로 화면: 컴파일 · 서명 · 배포 파일 만들기 · 검사 · 업로드 노드가 차례로 도는 모습"><source src="assets/screenshots/ko/flow.mp4" type="video/mp4"></video>
       </div>
+      <div class="video-bar"><button class="video-toggle" id="toggle-flow" type="button" hidden aria-label="영상 재생 · 멈춤" data-label-play="영상 재생" data-label-pause="영상 멈춤"></button></div>
     </div>
   </section>
 
-  <section class="section" id="workflow" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="workflow-h">
+  <section class="section steps-3" id="workflow" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="workflow-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="workflow-h">서명부터 심사 제출까지 한 번에</h2>
+        <h2 id="workflow-h">iOS · App Store 서명부터 출시까지</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
             <h3>정해 둔 프로파일로 서명합니다</h3>
-            <p>스킴마다 팀 · 인증서 · 프로파일을 정해 두면 서명 노드가 물려받습니다. 맞는 프로파일이 없으면 App Store Connect API 키로 만듭니다.</p>
+            <p>스킴마다 팀 · 인증서 · 프로파일을 정해 두면 서명 노드가 물려받습니다. 맞는 프로파일이 없으면 App Store Connect API 키로 만들고, 프로파일은 서로 비교하고 내보낼 수 있습니다.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit"><img src="assets/screenshots/ko/web/profiles-1200.webp" srcset="assets/screenshots/ko/web/profiles-640.webp 640w, assets/screenshots/ko/web/profiles-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="도구 › 프로파일 화면: 프로파일 목록과 남은 날, 거르기, 상세" width="2880" height="1800" loading="lazy"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>올리기 전에 산출물을 엽니다</h3>
-            <p>IPA 의 서명 · 권한 요청 문구, APK · AAB 의 서명 · 16 KB 페이지 정렬을 외부 도구 없이 봅니다. 파일은 바꾸지 않습니다.</p>
+            <h3>IPA 서명 · 권한 문구 검사</h3>
+            <p>IPA 의 서명과 권한 요청 문구를 외부 도구 없이 검사합니다. 파일은 바꾸지 않습니다.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit"><img src="assets/screenshots/ko/web/inspect-1200.webp" srcset="assets/screenshots/ko/web/inspect-640.webp 640w, assets/screenshots/ko/web/inspect-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="검사 화면: IPA 의 스토어 표시 정보, 서명, 권한 요청 문구" width="2880" height="1800" loading="lazy"></figure>
           </li>
           <li class="mo-pc__step">
-            <h3>App Store · Google Play 에 올립니다</h3>
-            <p>App Store 업로드 뒤 TestFlight 그룹에 넣거나 심사 제출까지 잇습니다. Android 는 APK · AAB 를 만들어 Google Play 에 올립니다.</p>
+            <h3>TestFlight 에서 App Store 출시까지</h3>
+            <p>App Store Connect 에 올린 뒤 TestFlight 그룹에 넣고, 버전 정보와 스크린샷을 채워 심사에 제출하고 출시합니다. 리뷰에는 답글을 답니다.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit"><img src="assets/screenshots/ko/web/store-1200.webp" srcset="assets/screenshots/ko/web/store-640.webp 640w, assets/screenshots/ko/web/store-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="프로젝트 › 스토어 화면: App Store 버전과 언어별 문구" width="2880" height="1800" loading="lazy"></figure>
-          </li>
-          <li class="mo-pc__step">
-            <h3>결과와 승인 요청을 메신저로 받습니다</h3>
-            <p>CI/CD 를 켜면 일정 · 새 커밋 · 태그로 워크플로가 돕니다. 결과와 승인 버튼은 Slack · Discord · Telegram 으로 갑니다.</p>
-            <figure class="mo-pc__visual mo-pc__visual--lit"><img src="assets/screenshots/ko/web/cicd-1200.webp" srcset="assets/screenshots/ko/web/cicd-640.webp 640w, assets/screenshots/ko/web/cicd-1200.webp 1200w" sizes="(max-width: 639px) 310px, (max-width: 1023px) 45vw, 600px" decoding="async" alt="도구 › CI/CD 화면: 상주 실행 상태, 결과 알림, 메신저 승인 설정" width="2880" height="1800" loading="lazy"></figure>
           </li>
         </ol>
       </div>
@@ -130,36 +127,96 @@
     </div>
   </section>
 
+  <section class="section" id="android" aria-labelledby="android-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="android-h">Android 앱은 Gradle 에서 Google Play 트랙까지</h2>
+          </div>
+          <p>Gradle 로 APK · AAB 를 만들고, 키체인에 둔 keystore 로 서명합니다. keystore 비밀번호는 명령줄에 남지 않습니다.</p>
+          <p>Google Play 에서는 내부 · 비공개 · 프로덕션 트랙을 고르고, 단계적 출시도 정할 수 있습니다.</p>
+        </div>
+        <ol class="flow-card span-6 start-7">
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>APK · AAB 만들기</b><span>Gradle 프로젝트를 찾아 빌드합니다.</span><span class="tool-ic"><img src="assets/icons/tools/gradle.svg" alt="Gradle" width="28" height="20" loading="lazy" decoding="async"></span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>keystore 로 서명</b><span>키체인에 둔 keystore 와 비밀번호를 씁니다.</span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>16 KB 페이지 정렬 검사</b><span>올리기 전에 산출물을 열어 봅니다. 파일은 바꾸지 않습니다.</span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>Play 트랙에 올리기</b><span>내부 · 비공개 · 프로덕션, 단계적 출시.</span><span class="tool-ic"><img src="assets/icons/tools/google-play-icon.svg" alt="Google Play" width="25" height="28" loading="lazy" decoding="async"></span></li>
+          <li><span class="flow-card__n" aria-hidden="true"></span><b>스토어 문구 · 이미지 · 데이터 보안</b><span>Google Play 등록정보 양식을 같이 다룹니다.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="server" aria-labelledby="server-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="server-h">내 서버로 올리는 배포</h2>
+          </div>
+          <p>빌드가 끝난 파일을 「다른 곳에 올리기」 노드로 보냅니다. 같은 이름의 파일이 이미 있으면 멈추고, S3 호환 저장소에는 Cache-Control 을 정할 수 있습니다.</p>
+          <p>Mac 앱은 공증한 DMG 와 Sparkle appcast 로 배포합니다. Ad Hoc · Enterprise · Development IPA, APK, Mac DMG 는 OTA 설치 페이지와 QR 코드를 만듭니다.</p>
+        </div>
+        <dl class="target-list span-6 start-7" aria-label="올릴 곳">
+          <div><dt>S3 호환</dt><dd>AWS S3 · Cloudflare R2 · Backblaze B2</dd><span class="tool-ics"><span class="tool-ic"><img src="assets/icons/tools/aws.svg" alt="AWS" width="32" height="19" loading="lazy" decoding="async"></span><span class="tool-ic"><img src="assets/icons/tools/cloudflare.svg" alt="Cloudflare" width="32" height="15" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>GitHub Releases</dt><span class="tool-ics"><span class="tool-ic"><img src="assets/icons/tools/github.svg" alt="GitHub" width="28" height="28" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>Firebase App Distribution</dt><span class="tool-ics"><span class="tool-ic"><img src="assets/icons/tools/firebase.svg" alt="Firebase" width="22" height="28" loading="lazy" decoding="async"></span></span></div>
+          <div><dt>SFTP</dt></div>
+          <div><dt>HTTP</dt></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="local" aria-labelledby="local-h">
     <div class="wrap">
       <div data-moment="liquid-type">
-        <h2 class="mo-lt__type" id="local-h">코드와 키는 Mac 안에</h2>
+        <h2 class="mo-lt__type" id="local-h">키는 이 Mac 키체인에</h2>
       </div>
-      <p class="local-lead">코드 · 인증서 · 키는 이 Mac 에 두고, 요청 토큰은 로컬에서 서명합니다.</p>
+      <p class="local-lead">워크플로 파일에는 키를 가리키는 참조만 적고, 값은 실행할 때 키체인에서 읽습니다.</p>
       <div class="grid pledge">
-        <p class="span-4">산출물 검사는 파일을 바꾸지 않고, 어디에도 올리지 않습니다.</p>
-        <p class="span-4">업로드 · 심사 제출처럼 밖으로 나가는 일은 확인을 받은 뒤에 돕니다. 자리에 없으면 메신저로 묻습니다.</p>
-        <p class="span-4">본인의 Apple · Google 개발자 계정과 인증서로, 직접 만든 앱을 빌드 · 서명 · 배포합니다.</p>
+        <p class="span-4">키체인에 넣는 것: App Store Connect 키(.p8) · Play 서비스 계정 JSON · Android keystore 와 비밀번호 · iOS 인증서(.p12) · 직접 넣은 키 · 토큰(R2 · AWS 등).</p>
+        <p class="span-4">값을 복사하려면 Touch ID 나 Mac 암호로 본인을 확인해야 하고, 복사한 값은 90초 뒤 클립보드에서 지웁니다.</p>
+        <p class="span-4">다른 Mac 으로는 암호로 잠근 파일로 옮깁니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ai" aria-labelledby="ai-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="ai-h">AI 연동(MCP)으로 출시 일 맡기기</h2>
+          </div>
+          <p>Claude Code · Cursor · Codex 처럼 MCP 를 지원하는 도구에서 스토어 제출 · TestFlight · Play 트랙 · 프로파일 갱신 · 워크플로 만들기 · 실행 · 파일 올리기를 요청합니다.</p>
+          <ul class="point-list">
+            <li>AI 는 키 값을 받지 않습니다. 키는 이름 · 팀 · Key ID 까지, 올릴 곳은 이름 · 종류 · 버킷까지만 보입니다.</li>
+            <li>메신저 토큰 · 웹훅 · 승인자는 AI 가 바꿀 수 없습니다.</li>
+            <li>실행은 승인 창이나 메신저 버튼으로 승인한 것만 돌고, 5분 안에 답이 없으면 실행하지 않습니다.</li>
+          </ul>
+        </div>
+        <div class="panel span-6 start-7">
+          <img class="frame__img" src="assets/screenshots/ko/web/ai-1200.webp" srcset="assets/screenshots/ko/web/ai-640.webp 640w, assets/screenshots/ko/web/ai-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="도구 › MCP 화면: AI 도구 연결과 도구마다의 승인 설정" width="2880" height="1800" loading="lazy">
+        </div>
       </div>
     </div>
   </section>
 
   <section class="section" id="more" aria-labelledby="more-h">
     <div class="wrap">
-      <div class="section-head">
-        <h2 id="more-h">AI 연동과 계획, Mac 앱 하나에서</h2>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>AI 도구에 iOS · Android 출시 일을 맡깁니다</h3>
-          <p>Claude Code · Cursor · Codex 처럼 MCP 를 지원하는 도구에 연결합니다. 밖으로 나가는 일은 요청마다 승인을 받습니다.</p>
-          <div class="panel"><img class="frame__img" src="assets/screenshots/ko/web/ai-1200.webp" srcset="assets/screenshots/ko/web/ai-640.webp 640w, assets/screenshots/ko/web/ai-1200.webp 1200w" sizes="(max-width: 1023px) 92vw, 628px" decoding="async" alt="도구 › MCP 화면: AI 도구 연결과 도구마다의 승인 설정" width="2880" height="1800" loading="lazy"></div>
-        </article>
-        <article class="card card--row card--open span-6">
-          <h3>만료일과 심사 기한을 먼저 보여 줍니다</h3>
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <div class="section-head">
+            <h2 id="more-h">계획과 소식을 한 곳에서</h2>
+          </div>
           <p>빌드 · 스토어 심사 · 프로파일 만료가 계획의 타임라인에 자동으로 기록되고, 일정과 칸반보드로 나눠 봅니다.</p>
-          <div class="panel"><img class="frame__img" src="assets/screenshots/ko/web/plans-1200.webp" srcset="assets/screenshots/ko/web/plans-640.webp 640w, assets/screenshots/ko/web/plans-1200.webp 1200w" sizes="(max-width: 1023px) 92vw, 628px" decoding="async" alt="대시보드와 계획 화면: 알아야 할 것, 일정, 칸반보드" width="2880" height="1800" loading="lazy"></div>
-        </article>
+          <p>「소식」 탭에서는 Apple · Google 개발자 소식을 받아 봅니다.</p>
+        </div>
+        <div class="frame frame--fill frame--lit theme-frame span-6 start-7">
+          <img class="frame__img" src="assets/screenshots/ko/web/plans-1200.webp" srcset="assets/screenshots/ko/web/plans-640.webp 640w, assets/screenshots/ko/web/plans-1200.webp 1200w" sizes="(max-width: 639px) 1200px, (max-width: 1023px) 92vw, 1140px" decoding="async" alt="대시보드와 계획 화면: 알아야 할 것, 일정, 칸반보드" width="2880" height="1800" loading="lazy">
+        </div>
       </div>
     </div>
   </section>

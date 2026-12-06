@@ -9,10 +9,11 @@
   var play = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.3v11.4a.6.6 0 0 0 .9.5l9-5.7a.6.6 0 0 0 0-1L4.9 1.8a.6.6 0 0 0-.9.5z"/></svg>';
   document.querySelectorAll('video[data-home-video]').forEach(function (video) {
     var box = video.closest('[data-video-box]') || video.parentNode;
-    var button = box.querySelector('.video-toggle');
+    var button = (video.dataset.toggle && document.getElementById(video.dataset.toggle)) || box.querySelector('.video-toggle');
     if (!button) return;
+    var lp = button.getAttribute('data-label-play'), lq = button.getAttribute('data-label-pause');
     function sync() {
-      button.innerHTML = video.paused ? play : pause;
+      button.innerHTML = (video.paused ? play : pause) + (lp ? '<span class="video-toggle__label">' + (video.paused ? lp : lq) + '</span>' : '');
       button.setAttribute('aria-pressed', video.paused ? 'false' : 'true');
     }
     video.muted = true;

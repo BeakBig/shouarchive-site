@@ -49,6 +49,46 @@
 
   <section class="doc">
     <div class="wrap">
+      <h2 id="v1-3-0">1.3.0 — December 7, 2026</h2>
+      <h3>New</h3>
+      <ul>
+        <li><strong>Project-centered screens</strong> — The main menu is now Dashboard · Projects · Inspect · Plans · Tools · News · Settings. Register a project and pick it, and Overview · Workflows · Library · Distribution · Store · Profile · History all follow that project. The project decides the platform instead of an iOS | Android switch</li>
+        <li><strong>Project › Overview</strong> — App icon · version · bundle ID · build info per scheme · Git status · workflows · dev notes · recent builds on one screen. You can also set signing defaults for each scheme</li>
+        <li><strong>Workflow nodes</strong> — Test (xcodebuild test · Gradle unit tests) · TestFlight · App Store info entry · Submit for Review nodes, “Build from the same commit,” which builds each run in that commit's working folder, and a failure reason that gathers the error lines when a build fails</li>
+        <li><strong>Upload Elsewhere · Command · Sparkle appcast</strong> — Nodes that upload to S3-compatible storage (AWS · R2 · B2 · MinIO) · Firebase App Distribution · GitHub Releases · SFTP · HTTP, a node that runs a command in zsh, and a node that creates an appcast. The Project › Distribution screen can upload to the same destinations</li>
+        <li><strong>Folder workflows</strong> — Register just a folder, with no Xcode or Gradle project, and run commands in it (a website · a server repository). Files a command creates can be passed on to “Upload Elsewhere,” and S3 · R2 destinations now have a Cache-Control field</li>
+        <li><strong>Workflow canvas</strong> — Select several nodes with a box · undo · redo · zoom out · zoom in, connection lines that step aside when a node is in the way, connecting from the dots above and below a node, an “Add node…” popup, and a “+ Next” button beside the selected node that shows only the nodes that can follow it</li>
+        <li><strong>Templates · tags · run with values</strong> — Workflow templates (the default “TestFlight Beta Distribution” · My Templates), workflow tags (write @tag in a dev note or to-do memo and that workflow runs when it is completed), and “Run with Values…” to enter the version · build number · what to test · release notes for this run only</li>
+        <li><strong>CI/CD</strong> — A resident process that runs without a window handles the triggers (schedule · new commit on a branch · tag). Turn it on in Settings › CI/CD; it runs on one Mac per license. Results arrive as Mac notifications · Slack · Discord · Telegram</li>
+        <li><strong>Messenger approval · running from chat</strong> — When a step needs confirmation, the run continues once an approver you chose presses the button in Slack · Discord · Telegram (the first answer wins · who pressed it and when is recorded). You can pick a workflow and run it from chat, and each workflow picks the messenger it uses. A step-by-step “How to Get These” window walks you through getting the token and channel ID</li>
+        <li><strong>Godot</strong> — Register a Godot project folder, export it for iOS · Android, then build. If the export presets are empty or do not match each other, it tells you and stops</li>
+        <li><strong>Keys</strong> — Register an Android signing key (keystore) and a signing certificate (.p12), and “Custom Keys &amp; Tokens” (several items in one bundle · the values live only in the Keychain · identity check when you copy). Custom keys and tokens can be exported as a password-locked file and imported on another Mac, and used as secret values of an upload destination or as environment variables of a command. Tools › Keys filters by type and platform on one screen</li>
+        <li><strong>Artifact inspection</strong> — Inspect the signing · notarization · Hardened Runtime · sandbox · Sparkle settings of Mac distribution files (.dmg · .zip · .app), and a warning for SDKs without a privacy manifest. In the inspection history you can see the result from that time again even when the file is gone</li>
+        <li><strong>Distribution screen</strong> — Besides IPAs, it also takes a Mac DMG or ZIP and creates a download page · QR code</li>
+        <li><strong>Plans</strong> — Under “Plans” at the top are “Schedule” and “Kanban.” To-dos (start · end date · time · memo) share one board with dev notes; the schedule shows day · week · month · year, with horizontal scrolling and forward/back, and clicking a timeline cell opens a popup right there. You can attach photos and documents to a dev note, and once every item to fix is checked, you can send the Kanban card straight to “Done”</li>
+        <li><strong>AI integration (MCP)</strong> — New tools for projects · workflows (create · edit · duplicate · run) · dev notes · to-dos · inspection history · news · profiles · devices · TestFlight groups · testers · Google Play status · review replies · OTA pages · cache cleanup · uploading files to a destination · help with messenger setup. Approval of run tools can come from the approval window and from the messenger together. Key and token values are handled only on the Mac</li>
+        <li><strong>Team · certificate nicknames</strong> — Give each team ID or certificate a name that is used only on this Mac, and that name shows on the Profile · Signing · API key screens</li>
+        <li><strong>Profile</strong> — Bring an exported zip back with “Import Profiles…,” search by name · type · file name, and pick several types</li>
+        <li><strong>Library (iOS)</strong> — Swift Packages you added to the project directly (top level) are shown apart from the ones they pulled in (lower level)</li>
+        <li><strong>Failure messages</strong> — App Store Connect and Google Play upload failures are explained in plain words, and messenger and Mac failure notifications get one “Apple error code” line</li>
+      </ul>
+      <h3>Changes</h3>
+      <ul>
+        <li><strong>Every theme uses the Poster layout</strong> — The screen layout is the same in every theme and only colors and corners follow the theme. The Settings window also uses the numbered-tab structure in every theme. “News” is gone from the Poster header row; open it from the switch bar at the top or with ⌘K</li>
+        <li><strong>Window size</strong> — Minimum 1440×900 · maximum 1920×1200 (lowered to the screen size on a small screen), no full screen. Stuttering while you drag to resize the window is reduced</li>
+        <li><strong>History</strong> — Tools › History shows iOS and Android in one list, with a period filter (1 month · 3 months · 1 year · all). Project › Inspect has been merged into History</li>
+        <li><strong>Workflow trigger</strong> — It connects as a side branch from the project, and picking a destination is gone. The connected nodes run from first to last (“Verify only” goes as far as Test · Compile)</li>
+        <li><strong>Confirmation before a run</strong> — A node you turned on stops and asks when the run reaches it, whatever its type (before, only Upload · Upload Elsewhere · Command nodes did)</li>
+        <li><strong>CI/CD · MCP settings screens</strong> — They fill the width in a wide window instead of crowding toward the middle</li>
+        <li><strong>Translations</strong> — Words that used two terms for the same thing now use one in each language (Spanish · English · Chinese)</li>
+      </ul>
+      <h3>Fixes</h3>
+      <ul>
+        <li><strong>Branch names</strong> — A branch name containing a dot (such as feature/widget_2.4.0) was cut off at the first dot</li>
+        <li><strong>Large text · other languages</strong> — The top header and the bottom menu bar were clipped when you made text larger, and the schedule row names were clipped in Spanish</li>
+        <li><strong>AI approval window</strong> — The decline button showed “Rejected” in the English version</li>
+      </ul>
+
       <h2 id="v1-2-4">1.2.4 — November 14, 2026</h2>
       <h3>Changes</h3>
       <ul>

@@ -3,6 +3,22 @@
     <channel>
         <title>ShouArchive</title>
         <item>
+            <title>1.3.0</title>
+            <pubDate>Mon, 07 Dec 2026 00:57:39 +0900</pubDate>
+            <link>https://shouarchive.beakbig.com</link>
+            <sparkle:version>2026120701</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive-1.3.0-2026120701.dmg" length="37979571" type="application/octet-stream" sparkle:edSignature="rAXQY6soWX93njUTm9mi+Rtfy9D8ceL27PERHwFBq9Cbyw/5fyK4iA5oPphn7R4CGKECtG2/Lsks+3muQYR2Cw=="/>
+            <sparkle:deltas>
+                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026120701-2026111401.delta" sparkle:deltaFrom="2026111401" length="12643646" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="pfRecRZDl3a2z1PSBqSJNaH3qZMfS4VNFVFjpdjN5OAIOjGx3o1xEBo3SAS+lQN6JMqbCD5IFWYAC1dkm/mFDw=="/>
+                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026120701-2026111304.delta" sparkle:deltaFrom="2026111304" length="12707526" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="jKJM0lRQdodqp+8r0IvIhOudAl8j32gqggQtU+I0aDYme+BVqQ2kwCI+CQgeuHuw+D3R04aPsw5RgdxYOZPXAg=="/>
+                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026120701-2026111303.delta" sparkle:deltaFrom="2026111303" length="12707302" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="xXB9XpdRVvMgjEKxchm2PO36ywSmASNZOFjFoe5YqxtWeXyoF0ZmWx0yaSlWJzMWxQPCnMcX/mRZiY0fL3thDw=="/>
+                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026120701-2026111302.delta" sparkle:deltaFrom="2026111302" length="12803546" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="WIv2g1JuuQjvQTypfW8yC41JbCRSs36AYSO+YsgdIN0XLfVfMQIkMSA/8xlPoYiNsEk+PcKagSwQKZNSynWuAw=="/>
+                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026120701-2026111301.delta" sparkle:deltaFrom="2026111301" length="12799726" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="En22yqxNOa1kr7PvviKg2T+lU7h59jtyx2KWF2dG54RdYWRLPLxpHCnTG9toKB+pS/SffiYb9+3w3JnMsOGfDA=="/>
+            </sparkle:deltas>
+        </item>
+        <item>
             <title>1.2.4</title>
             <pubDate>Sat, 14 Nov 2026 00:37:42 +0900</pubDate>
             <link>https://shouarchive.beakbig.com</link>
@@ -32,22 +48,6 @@
                 <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111304-2026111301.delta" sparkle:deltaFrom="2026111301" length="3172902" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="hvNoPaZCxSwNCmlBmabCC4k0ftuEcesgRmHs+s8dj5YbxPbooiHHzLk+pWARd3/tSyjKArEAuR9vJr+7xe79Bg=="/>
                 <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111304-2026111002.delta" sparkle:deltaFrom="2026111002" length="9119930" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="JRL1nHa5tHN02eyn7LDpgSjTOD7M7vxka/2kjx/4s+jKvH6ZyZVOi9xg5fOVhdH497PhLGwRoicSo3pjBI8/Cw=="/>
                 <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111304-2026111001.delta" sparkle:deltaFrom="2026111001" length="9134362" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="um4pppcIGfoXAnVrnYcwDOhjgtGsoMMTh8I+4Kb8IhS5nZt2aq/0dZpN+u1rDauzR2tgQ9QVFgv9nLsIHoF8DA=="/>
-            </sparkle:deltas>
-        </item>
-        <item>
-            <title>1.2.2</title>
-            <pubDate>Fri, 13 Nov 2026 14:19:38 +0900</pubDate>
-            <link>https://shouarchive.beakbig.com</link>
-            <sparkle:version>2026111303</sparkle:version>
-            <sparkle:shortVersionString>1.2.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive-1.2.2-2026111303.dmg" length="29995013" type="application/octet-stream" sparkle:edSignature="0PxLAcEEboWhGoHke0ka7g0dZvhDYUbq2y1arPZaA9cg44wdE7pe5kKF6wY6PByoirMOM+kiFnY2XL4FCFDBDg=="/>
-            <sparkle:deltas>
-                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111303-2026111302.delta" sparkle:deltaFrom="2026111302" length="3207226" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="+C9Tm9QU87FedziX2kccG9PQ9vns1E8ysotGyGJ8fvVlWK5fKybuhPWTgqxXUU9zhCEDoDpU5dSXiZhY/E/lBw=="/>
-                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111303-2026111301.delta" sparkle:deltaFrom="2026111301" length="3204778" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="fHYkz2tDlBEENudfPjpMlODOQE94bgfJbRsskJk5hAr2DVbB2DrkXSYYojB6SHas4x214JdGB/OeSMDDsUjFBw=="/>
-                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111303-2026111002.delta" sparkle:deltaFrom="2026111002" length="9136290" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="gqxzGXnRQH9LBWxI1MaAvxC35mzJxmLUcepF6GD36hJsPjMsm8BGVxFZiZ64p/d8nRllKSTe2MuZjEs03hAwDA=="/>
-                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111303-2026111001.delta" sparkle:deltaFrom="2026111001" length="9140810" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="ArrvATUDHzooMJ67va9UIiHzW9BluysNsv1MKZZB6/PJeN8q/6JzlacoYZmTkKJwuCEHKhe4aznsy4hIQMS2Bg=="/>
-                <enclosure url="https://download.beakbig.com/shouarchive/ShouArchive2026111303-2026110320.delta" sparkle:deltaFrom="2026110320" length="9186582" type="application/octet-stream" sparkle:deltaFromSparkleExecutableSize="979088" sparkle:deltaFromSparkleLocales="de,he,ar,el,ja,fa,uk" sparkle:edSignature="WQdJykBnC5EeNEjSB7tBsdzJHhIt4UJqYDA7PHDAtB+mTPdOyB6APYQ/Q495UPHg+KrOSCccKVk5MRZRk86oAw=="/>
             </sparkle:deltas>
         </item>
     </channel>

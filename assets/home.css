@@ -1,0 +1,352 @@
+/*
+ * 홈(제품 소개) 페이지 전용 — 1.3.0 tasteskill 판 (2026-12-05).
+ * 틀 · 격자 · 단추 · 등장 움직임은 assets/taste/ 의 kit(tasteskill 2.5.1, 고치지 않고 복사)이 하고, 이 파일은
+ *   1) 색 · 글꼴 토큰(start.mjs brand 가 찍은 그대로 + 한국어 시스템 글꼴 + 어두운 모드)
+ *   2) 사이트 공용 도구가 쓰는 자리(언어 선택 · data-if 숨김 · mac-only/mac-note · 바닥)의 모양
+ *   3) 그림 안쪽(히어로 창 · 워크플로 화면 · 테마 화면)의 배치
+ * 만 둔다. style.css(다른 페이지 공용)는 이 페이지에서 읽지 않는다 — .wrap · .btn · .nav 가 kit 과 겹치기 때문.
+ */
+
+/* ---------- 1. 글꼴 (직접 호스팅 · OFL — assets/fonts/HostGrotesk-OFL.txt) ---------- */
+@font-face {
+  font-family: "Host Grotesk";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/host-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* start.mjs brand --page software --bg #F3EFE6 --ink #0B1040 --accent #0B1040 --surface #FFFDF8 --muted #4A4E78 --type host --radius soft */
+:root {
+  --p-bg: #f3efe6; --p-surface: #fffdf8; --p-ink: #0b1040; --p-muted: #4a4e78;
+  --p-accent: #0b1040; --p-accent-ink: #f3efe6; --p-action: #0b1040; --p-action-ink: #f3efe6;
+  --p-inv-bg: #0b1040; --p-inv-surface: #161f4b; --p-inv-ink: #f3efe6; --p-inv-muted: #8f95a6;
+  --p-inv-accent: #f3efe6; --p-inv-accent-ink: #0b1040; --p-inv-action: #f3efe6; --p-inv-action-ink: #0b1040;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+/* 한국어 글자는 시스템 글꼴(라틴 글자만 Host Grotesk) — shouarchive-site-taste §2 */
+:root:lang(ko) {
+  --font-display: "Host Grotesk", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-text: "Host Grotesk", "Apple SD Gothic Neo", system-ui, sans-serif;
+}
+/* 일본어 · 중국어도 글자는 시스템 글꼴 (CJK 웹 글꼴은 받지 않는다) */
+:root:lang(ja) {
+  --font-display: "Host Grotesk", "Hiragino Sans", system-ui, sans-serif;
+  --font-text: "Host Grotesk", "Hiragino Sans", system-ui, sans-serif;
+}
+:root:lang(zh-Hans) {
+  --font-display: "Host Grotesk", "PingFang SC", system-ui, sans-serif;
+  --font-text: "Host Grotesk", "PingFang SC", system-ui, sans-serif;
+}
+:root:lang(zh-Hant) {
+  --font-display: "Host Grotesk", "PingFang TC", system-ui, sans-serif;
+  --font-text: "Host Grotesk", "PingFang TC", system-ui, sans-serif;
+}
+/* 한국어는 낱말 안에서 줄을 바꾸지 않는다 */
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
+/* 어두운 모드 — 예전 home.css 의 값(종이 #131329 · 잉크 #F1F0F8 · 칸 #1B1B3A)을 잇는다 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --p-bg: #131329; --p-surface: #1b1b3a; --p-ink: #f1f0f8; --p-muted: #a9a9c6;
+    --p-accent: #f1f0f8; --p-accent-ink: #131329; --p-action: #f1f0f8; --p-action-ink: #131329;
+    --p-inv-bg: #f1f0f8; --p-inv-surface: #e4e2ef; --p-inv-ink: #131329; --p-inv-muted: #4a4e78;
+    --p-inv-accent: #131329; --p-inv-accent-ink: #f1f0f8; --p-inv-action: #131329; --p-inv-action-ink: #f1f0f8;
+  }
+}
+
+/* ---------- 2. 사이트 공용 도구의 자리 ---------- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* 머리 — 안쪽 <nav class="nav"> 는 tools/localize-nav.py 가 링크를 다시 쓰는 자리라 클래스를 바꿀 수 없다.
+   그래서 kit 의 .nav__links · .nav__link 모양을 요소 선택자로 준다(링크에 클래스를 달지 않아도 된다). */
+header.nav > .nav__bar > nav.nav {
+  position: static; inset: auto; z-index: auto; height: auto; border: 0; background: none;
+  display: flex; align-items: center; align-self: stretch; gap: var(--s-1); flex: 1; min-width: 0;
+}
+header.nav nav.nav > a {
+  position: relative; display: inline-flex; align-items: center; height: 36px; padding: 0 var(--s-3); border-radius: var(--r-sm);
+  font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap;
+}
+header.nav nav.nav > a::before {
+  content: ""; position: absolute; left: var(--s-3); right: var(--s-3); bottom: -2px; height: 2px; border-radius: 2px; background: currentColor;
+  transform: scaleX(0); transform-origin: right; transition: transform var(--dur) var(--ease); pointer-events: none;
+}
+header.nav nav.nav > a:hover::before, header.nav nav.nav > a:focus-visible::before { transform: scaleX(1); transform-origin: left; }
+.lang-switch { display: inline-flex; align-items: center; margin-left: var(--s-2); }
+.lang-select {
+  font: inherit; font-size: 14px; color: var(--ink); background: transparent; height: 36px;
+  border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0 28px 0 12px; cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat; background-position: right 10px center;
+}
+.nav__logo img { width: 24px; height: 24px; border-radius: 6px; }
+@media (min-width: 1024px) {
+  .nav--centre > .nav__bar > nav.nav { grid-column: 2; grid-row: 1; justify-content: center; flex: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  header.nav nav.nav > a { padding: 0 var(--s-2); }
+  header.nav nav.nav > a::before { left: var(--s-2); right: var(--s-2); }
+}
+@media (max-width: 1023px) {
+  header.nav > .nav__bar > nav.nav { display: none; }
+  header.nav.is-open > .nav__bar > nav.nav {
+    display: flex; flex-direction: column; align-items: stretch; position: fixed; top: var(--nav); left: 0; right: 0; bottom: 0;
+    padding: var(--s-4) var(--gut) calc(var(--btn-h) * 2 + 56px); background: var(--bg); overflow-y: auto; gap: 0;
+  }
+  header.nav.is-open nav.nav > a { height: 56px; padding: 0; font-size: 20px; border-bottom: 1px solid var(--line); border-radius: 0; }
+  header.nav.is-open nav.nav > a::before { display: none; }
+  header.nav.is-open .lang-switch { margin: var(--s-5) 0 0; }
+  header.nav.is-open .lang-select { height: 44px; font-size: 16px; }
+}
+@media (scripting: none) and (max-width: 1023px) {
+  header.nav > .nav__bar > nav.nav { display: flex; overflow-x: auto; scrollbar-width: none; }
+}
+
+/* Mac 앱 내려받기 단추(mac-only)는 터치가 주 입력인 기기에서 숨기고 바로 뒤의 안내(mac-note)를 보여 준다 (style.css 와 같은 규칙) */
+.mac-note { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .btn.mac-only { display: none; }
+  p.mac-note {
+    display: block; max-width: 34em; margin: 0; padding: 12px 16px; border-radius: var(--r-md);
+    border: 1px solid var(--line-strong); color: var(--ink); font-size: 16px; font-weight: 500; line-height: 1.5;
+  }
+}
+
+/* ---------- 3. 그림 안쪽 ---------- */
+/* 히어로 창: 실제 앱 화면 영상(포스터 그림이 먼저) */
+.hero--centred .hero__window > .hero-shot {
+  width: min(960px, calc(100% - 2 * var(--s-6)));
+  border-radius: var(--r-md); overflow: hidden; background: var(--p-surface);
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ground-ink) 10%, transparent), 0 24px 60px -24px rgb(11 16 64 / .45);
+}
+.hero-shot > video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+/* 영상 재생 · 멈춤 단추 (44px, 화면 위 오른쪽 — 히어로 창의 아래는 흐려지므로) */
+.video-toggle {
+  position: absolute; right: 12px; top: 12px; z-index: 6; display: grid; place-items: center;
+  width: 44px; height: 44px; margin: 0; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .12), 0 4px 12px -4px rgb(0 0 0 / .28);
+}
+.video-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+.hero-shot { position: relative; }
+@media (max-width: 639px) { .hero--centred .hero__window > .hero-shot { width: calc(100% - 2 * var(--s-4)); } }
+
+/* 워크플로 화면(프로젝트 › 워크플로): 꼭지의 남은 높이를 채우는 큰 창 하나 */
+#features .feature-lede { font-size: var(--t-lead); line-height: 1.5; }
+.app-shot {
+  position: relative; margin-top: var(--s-7); overflow: hidden; border-radius: var(--r-lg);
+  border: 1px solid var(--line); background: var(--p-surface);
+}
+.app-shot > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+@media (max-width: 1023px) { .app-shot { min-height: 0; aspect-ratio: 16 / 10; flex: none; } .app-shot > video { position: static; height: auto; } }
+
+/* 네 단계(pinned-chapters): 앱 화면은 잘리지 않게 통째로, 밝은 바탕 위에 */
+#workflow .mo-pc__visual > img { object-fit: contain; aspect-ratio: 16 / 10; height: auto; border-radius: var(--r-sm); box-shadow: 0 18px 40px -22px rgb(11 16 64 / .45); }
+#workflow.is-live .mo-pc__visual > img { height: auto; }
+/* 머리말은 다른 꼭지처럼 --padt 아래에서 시작한다(가운데 정렬하지 않는다) */
+main [data-moment="pinned-chapters"][data-moment].is-live > .mo-pc__grid { align-content: start; padding-top: var(--padt); }
+/* 쉬는 상태(태블릿 · 휴대폰)에서는 정확히 두 화면 */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > section#workflow[data-moment]:not(.is-live) { height: calc(2 * 100svh); min-height: 0; }
+  #workflow:not(.is-live) .mo-pc__visual > img { max-height: 34svh; }
+}
+@media (max-width: 639px) {
+  main > section#workflow[data-moment]:not(.is-live) { height: auto; min-height: calc(2 * 100lvh); }
+  #workflow:not(.is-live) .mo-pc__visual > img { max-height: 20svh; }
+  #workflow:not(.is-live) .mo-pc__visual--lit { aspect-ratio: auto; }
+}
+
+/* 「코드와 키는 Mac 안에」 아래 세 줄 */
+#local .mo-lt__type { font-size: clamp(52px, 10vw, 150px); max-width: 7em; }
+#local .local-lead { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.5; max-width: 40ch; }
+#local .pledge { margin-top: var(--s-8); }
+#local .pledge > p { font-size: var(--t-lead); line-height: 1.5; padding-top: var(--s-4); border-top: 1px solid var(--line); }
+@media (max-width: 639px) { #local .pledge { margin-top: var(--s-6); } }
+
+/* AI · 계획 두 장: 화면 위쪽부터 보이게 */
+#more .panel { --p-h: 380px; }
+#more .panel > .frame__img { object-position: 0 0; }
+@media (min-width: 640px) and (max-width: 1023px) { #more .panel { --p-h: 440px; } #local .mo-lt__type { font-size: 16vw; max-width: 5em; } #local .local-lead { margin-top: var(--s-7); } #local .pledge { margin-top: var(--s-9); } }
+@media (max-width: 639px) { #more .panel { --p-h: 200px; } }
+
+/* 테마 화면 */
+.theme-frame { padding: 0; }
+@media (min-width: 1024px) { .theme-frame { height: 100%; } }
+.theme-frame > .frame__img { object-fit: cover; object-position: 0 0; }
+@media (max-width: 1023px) { .theme-frame { --ratio: 62.5%; } }
+/* 휴대폰에서 히어로 알약은 한 줄로 */
+@media (max-width: 639px) { .pill .pill__more { display: none; } }
+
+
+/* ---------- 받기(main 의 마지막 꼭지) ---------- */
+#get .closing__cta { gap: var(--s-6); }
+#get .closing__cta > .btn--xl { align-self: start; width: 100%; }
+/* 받는 것 = 이 앱: 실제 앱 아이콘을 크게 */
+#get .get-icon { width: 100%; height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 32px 80px -32px rgb(11 16 64 / .55); }
+@media (max-width: 1023px) {
+  #get .get-art { display: grid; place-items: center; margin-top: var(--s-6); padding: var(--s-7) var(--s-5); border-radius: var(--r-lg); background: var(--ground-bg); }
+  #get .get-icon { width: min(100%, 360px); }
+}
+@media (max-width: 639px) { .faq__item--desk { display: none; } }
+#get .mac-note { margin-top: var(--s-2); }
+@media (max-width: 639px) { #get .get-icon { width: min(100%, 240px); } }
+
+/* ---------- 바닥 (사이트 공용 자리, 한 화면) ----------
+   tools/localize-nav.py 가 바닥을 <footer class="site-footer"> 로 찾아 링크를 고쳐 쓰므로 그 클래스를 그대로 두고,
+   kit 의 꼭지처럼 한 화면 높이로 둔다: 위에 이름 · 한 줄 · 링크, 가운데 큰 이름, 아래에 사업자 정보. */
+footer.site-footer {
+  position: relative; box-sizing: border-box; height: 100vh; height: 100svh;
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar)); color: var(--muted); font-size: 14px; border-top: 1px solid var(--line);
+}
+footer.site-footer > .wrap { height: 100%; display: flex; flex-direction: column; gap: var(--s-6); }
+.footer-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-5); align-items: start; }
+.footer-lede { grid-column: 1 / span 5; display: grid; gap: var(--s-2); font-size: var(--t-body); color: var(--ink); }
+.footer-name { font: var(--display-weight) 22px/1 var(--font-display); letter-spacing: -0.02em; }
+.site-footer nav { grid-column: 7 / span 6; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--gutter); }
+.site-footer nav a { color: var(--muted); }
+.site-footer nav a:hover { color: var(--ink); }
+.footer-langs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-top: var(--s-3); }
+.footer-langs a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+.footer-word { margin-top: auto; font: var(--display-weight) clamp(56px, 13.2vw, 190px)/1.05 var(--font-display); letter-spacing: -0.045em; color: var(--ink); white-space: nowrap; overflow-x: clip; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.site-footer :is(.biz, .biz-links, .demo-note) { flex-basis: 100%; margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.site-footer .biz a { text-decoration: underline; overflow-wrap: anywhere; }
+.site-footer .biz-links span { margin: 0 6px; opacity: .6; }
+@media (min-width: 640px) and (max-width: 1279px) { footer.site-footer { height: auto; min-height: 100vh; min-height: 100svh; } footer.site-footer > .wrap { min-height: calc(100svh - var(--padt) - var(--padb)); } }
+@media (max-width: 1023px) { .footer-lede, .site-footer nav { grid-column: 1 / -1; } }
+@media (max-width: 639px) {
+  footer.site-footer { height: auto; min-height: 100vh; min-height: 100lvh; }
+  footer.site-footer > .wrap { min-height: calc(100lvh - var(--padt) - var(--padb) - var(--bar)); }
+  .site-footer nav { gap: var(--s-2) var(--s-4); }
+  .site-footer nav a, .footer-langs a { display: inline-flex; min-height: 44px; align-items: center; }
+  .footer-langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-4); row-gap: var(--s-2); }
+  .footer-word { font-size: clamp(48px, 15vw, 64px); }
+}
+@media (hover: none) and (pointer: coarse) { p.mac-note { max-width: none; } }
+
+/* ---------- 1.3.0 한국어 홈 (2026-12-06): 영상 단추 · 워크플로 줄 · Android · 내 서버 · AI ---------- */
+/* 영상 재생 단추는 영상 아래 왼쪽 바깥(앱 화면 컨트롤과 겹치지 않게). 예전 판(다른 언어)의 .video-toggle 은 그대로 둔다 */
+.video-bar { display: flex; margin-top: var(--s-3); }
+.video-bar .video-toggle {
+  position: static; width: auto; height: 44px; border-radius: 22px; padding: 0 var(--s-4); gap: var(--s-2);
+  grid-auto-flow: column; font: inherit; font-size: 14px; font-weight: 500;
+}
+.video-bar .video-toggle .video-toggle__label { white-space: nowrap; }
+.video-bar--hero { flex: none; width: min(960px, calc(100% - 2 * var(--s-6))); margin: var(--s-3) auto 0; }
+@media (max-width: 639px) { .video-bar--hero { width: calc(100% - 2 * var(--s-4)); } }
+/* 폰 첫 화면: 영상이 창 끝까지 차서 아래가 비지 않게 */
+@media (max-width: 639px) {
+  .hero--centred .hero__window > .hero-shot { bottom: 0; height: auto; border-radius: var(--r-md) var(--r-md) 0 0; }
+  .hero--centred .hero__window .hero-shot > video { height: 100%; aspect-ratio: auto; object-position: 0 0; }
+}
+
+/* 노드 순서 */
+.chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); counter-reset: n; }
+.chain li { counter-increment: n; display: inline-flex; align-items: center; gap: var(--s-2); height: 36px; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--p-surface); }
+.chain li::before { content: counter(n); font-size: 12px; color: var(--muted); }
+
+/* Android 흐름 카드 · 내 서버 올릴 곳 */
+.flow-card { counter-reset: fc; list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--p-surface); overflow: hidden; align-content: start; }
+.flow-card li { counter-increment: fc; display: grid; grid-template-columns: 40px 1fr auto; align-items: center; column-gap: var(--s-4); row-gap: 2px; padding: var(--s-6) var(--s-5); border-top: 1px solid var(--line); }
+.flow-card li:first-child { border-top: 0; }
+.flow-card__n::before { content: counter(fc); }
+.flow-card__n { grid-row: span 2; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; font-weight: 600; background: var(--p-ink); color: var(--p-bg); }
+.flow-card b { font-size: var(--t-lead); font-weight: 500; line-height: 1.3; }
+.flow-card span:not(.flow-card__n) { color: var(--muted); font-size: 15px; line-height: 1.5; }
+.target-list { margin: 0; display: grid; align-content: start; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--p-surface); overflow: hidden; }
+.target-list > div { padding: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: 2px; }
+.target-list > div:first-child { border-top: 0; }
+.target-list dt { font-size: var(--t-lead); font-weight: 500; line-height: 1.3; }
+.target-list dd { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+
+/* AI 연동 목록 */
+.point-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.point-list li { padding-top: var(--s-3); border-top: 1px solid var(--line); line-height: 1.5; }
+@media (max-width: 1023px) { #ai .theme-frame, #more .theme-frame { --ratio: 62.5%; } }
+
+.tool-ic { grid-column: 3; grid-row: 1 / span 2; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+.tool-ic img { max-width: 28px; max-height: 28px; width: auto; height: auto; }
+.tool-ics { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: var(--s-2); align-items: center; }
+.target-list > div { grid-template-columns: 1fr auto; column-gap: var(--s-4); align-items: center; }
+.target-list dt, .target-list dd { grid-column: 1; }
+.target-list .tool-ics { grid-column: 2; }
+.target-list .tool-ic { width: 44px; }
+#ai .panel { --p-h: 560px; }
+#ai .panel > .frame__img { object-position: 0 0; }
+@media (min-width: 640px) and (max-width: 1023px) { #ai .panel { --p-h: 440px; } main > section#workflow.steps-3[data-moment]:not(.is-live) { height: auto; min-height: 0; } }
+@media (max-width: 639px) {
+  #ai .panel { --p-h: 150px; }
+  .point-list { gap: var(--s-2); }
+  .target-list { overflow: visible; }
+  main > section#workflow.steps-3[data-moment]:not(.is-live) { min-height: calc(2 * 100lvh); }
+  #workflow.steps-3 .mo-pc__text { display: flex; flex-direction: column; min-height: calc(2 * 100lvh - var(--padt) - var(--padb)); }
+  #workflow.steps-3 .mo-pc__steps { flex: 1; display: flex; flex-direction: column; justify-content: space-around; }
+  .video-bar--hero { width: 100%; }
+  .hero--centred .hero__window { min-height: 180px; }
+  .flow-card li { padding: var(--s-4); }
+  .flow-card li > span:not(.flow-card__n):not(.tool-ic) { display: none; }
+  .flow-card__n { grid-row: auto; }
+  .target-list > div { padding: var(--s-4); }
+}
+
+/* 내 서버: 올릴 곳 두 줄 격자 · 글 아래 두 칸 */
+.mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.mini-grid > div { padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--p-surface); display: grid; gap: var(--s-2); align-content: start; }
+.mini-grid h3 { font-size: var(--t-lead); font-weight: 500; line-height: 1.3; }
+.mini-grid p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+@media (min-width: 1024px) {
+  .target-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .target-list > div { border-top: 0; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 140px; align-content: center; padding: var(--s-6); }
+  .target-list > div:first-child { grid-column: 1 / -1; border-left: 0; }
+  .target-list > div:nth-child(2n+2) { border-left: 0; }
+  .target-list > div:nth-child(n+4):nth-child(odd) { border-left: 0; }
+  .target-list > div:last-child { border-bottom: 0; }
+}
+@media (max-width: 639px) { .mini-grid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) {
+  #server .target-list { margin-bottom: var(--s-6); }
+  #server .mini-grid { margin-bottom: var(--s-4); }
+}
+@media (max-width: 639px) {
+  #server .target-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #server .target-list > div { grid-template-columns: 1fr; padding: var(--s-3) var(--s-4); border-top: 0; border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); }
+  #server .target-list > div:first-child { grid-column: 1 / -1; border-left: 0; }
+  #server .target-list > div:nth-child(2n+2) { border-left: 0; }
+  #server .target-list > div:last-child { border-bottom: 0; }
+  #server .target-list .tool-ics { grid-column: 1; grid-row: auto; }
+  #server .target-list .tool-ic { width: 36px; height: 36px; }
+  #server .mini-grid > div { padding: var(--s-3); }
+}
+@media (max-width: 359px) {
+  #server .stack-5 { gap: var(--s-3); }
+  #server .mini-grid { gap: var(--s-2); }
+  #server .mini-grid p { font-size: 14px; line-height: 1.4; }
+  #server .mini-grid h3 { font-size: 16px; }
+  #server .target-list { margin-bottom: var(--s-3); }
+}
+
+/* 영상 재생: 영상 가운데에 겹친 둥근 단추(영상 전체를 눌러도 재생 · 멈춤). 재생 중에는 숨기고 키보드 포커스에서만 보인다 */
+.video-surface { cursor: pointer; position: relative; }
+.video-toggle.video-play {
+  position: absolute; left: 50%; top: 50%; right: auto; transform: translate(-50%, -50%);
+  width: 72px; height: 72px; border-radius: 50%; padding: 0; z-index: 6;
+  background: rgb(11 16 64 / .66); color: #fff; border: 2px solid rgb(255 255 255 / .9);
+  box-shadow: 0 4px 24px rgb(0 0 0 / .35); transition: opacity .2s ease, background .2s ease;
+}
+.video-toggle.video-play svg { width: 28px; height: 28px; fill: #fff; }
+.video-toggle.video-play:hover { background: rgb(11 16 64 / .82); }
+.video-toggle.video-play.is-playing { opacity: 0; }
+.video-toggle.video-play.is-playing:focus-visible { opacity: 1; }
+.video-toggle.video-play:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px rgb(11 16 64 / .8); }
+@media (max-width: 639px) { .video-toggle.video-play { width: 56px; height: 56px; } .video-toggle.video-play svg { width: 22px; height: 22px; } }
+@media (prefers-reduced-motion: reduce) { .video-toggle.video-play { transition: none; } }
+/* 첫 화면 영상은 창 아래가 잘리므로 보이는 부분의 가운데에 */
+@media (min-width: 640px) { .hero-shot .video-toggle.video-play { top: clamp(90px, 14svh, 150px); } }

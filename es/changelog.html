@@ -49,46 +49,6 @@
 
   <section class="doc">
     <div class="wrap">
-      <h2 id="v1-3-0">1.3.0 — 7 de diciembre de 2026</h2>
-      <h3>Novedades</h3>
-      <ul>
-        <li><strong>Pantallas centradas en el proyecto</strong> — El menú principal pasa a ser Panel · Proyectos · Inspeccionar · Planes · Herramientas · Noticias · Ajustes. Al registrar y elegir un proyecto, Resumen · Flujos de trabajo · Biblioteca · Distribución · Tienda · Perfil · Historial se muestran según ese proyecto. En lugar del interruptor iOS | Android, es el proyecto quien decide la plataforma</li>
-        <li><strong>Proyecto › Resumen</strong> — Icono de la app · versión · bundle ID · información de compilación por esquema · estado de Git · flujos de trabajo · notas de desarrollo · compilaciones recientes en una sola pantalla. También puedes fijar los valores de firma por defecto de cada esquema</li>
-        <li><strong>Nodos de flujo de trabajo</strong> — Nodos de Pruebas (xcodebuild test · pruebas unitarias de Gradle) · TestFlight · introducir la información de App Store · Enviar a revisión, «Compilar desde el mismo commit», que compila en cada ejecución en la carpeta de trabajo de ese commit, y un motivo del fallo que reúne las líneas de error cuando falla una compilación</li>
-        <li><strong>Subir a otro sitio · Ejecutar comando · Sparkle appcast</strong> — Nodos que suben a almacenamiento compatible con S3 (AWS · R2 · B2 · MinIO) · Firebase App Distribution · GitHub Releases · SFTP · HTTP, un nodo que ejecuta comandos en zsh y un nodo que crea el appcast. La pantalla Proyecto › Distribución también puede subir a los mismos destinos</li>
-        <li><strong>Flujos de trabajo de carpeta</strong> — Registra solo una carpeta, sin proyecto de Xcode ni de Gradle, y ejecuta comandos en ella (un sitio web · un repositorio de servidor). Los archivos que crea un comando se pueden pasar a «Subir a otro sitio», y los destinos S3 · R2 tienen ahora un campo Cache-Control</li>
-        <li><strong>Lienzo del flujo de trabajo</strong> — Selecciona varios nodos con un recuadro · deshacer · rehacer · alejar · acercar, líneas de conexión que se apartan cuando un nodo estorba, conectar también desde los puntos de arriba y de abajo de un nodo, la ventana «Añadir nodo…» y un botón «+ Siguiente» junto al nodo elegido que muestra solo los nodos que se pueden conectar detrás</li>
-        <li><strong>Plantillas · etiquetas · ejecutar con valores</strong> — Plantillas de flujos de trabajo (la predeterminada «Distribución beta en TestFlight» · Mis plantillas), etiquetas de flujos de trabajo (si escribes @etiqueta en una nota de desarrollo o en una nota de tarea, ese flujo se ejecuta al completarla) y «Ejecutar con valores…», para introducir la versión · el número de compilación · qué probar · las notas de la versión solo en esa ejecución</li>
-        <li><strong>CI/CD</strong> — Un proceso residente que funciona sin ventana atiende los disparadores (horario · commit nuevo en una rama · etiqueta). Se activa en Ajustes › CI/CD y se usa en un solo Mac por licencia. Los resultados llegan como notificaciones del Mac · Slack · Discord · Telegram</li>
-        <li><strong>Aprobación por mensajería · ejecutar desde el chat</strong> — Cuando un paso necesita confirmación, la ejecución continúa cuando el aprobador que elegiste pulsa el botón en Slack · Discord · Telegram (vale la primera respuesta · se registra quién pulsó y cuándo). Puedes elegir un flujo de trabajo y ejecutarlo desde el chat, y cada flujo elige qué mensajería usa. Una ventana «Cómo obtenerlos», paso a paso, te guía para obtener el token y el ID del canal</li>
-        <li><strong>Godot</strong> — Registra la carpeta de un proyecto de Godot, expórtalo a iOS · Android y luego compílalo. Si los ajustes preestablecidos de exportación están vacíos o no coinciden entre sí, te avisa y se detiene</li>
-        <li><strong>Claves</strong> — Registro de la clave de firma de Android (keystore) y del certificado de firma (.p12), y «Claves y tokens propios» (varios elementos en un solo grupo · los valores solo viven en el llavero · verificación de identidad al copiar). Las claves y los tokens propios se pueden exportar en un archivo protegido con contraseña e importar en otro Mac, y se usan como valores secretos de un destino de subida o como variables de entorno de un comando. Herramientas › Claves filtra por tipo y plataforma en una sola pantalla</li>
-        <li><strong>Inspección de resultados</strong> — Inspección de la firma · notarización · Hardened Runtime · sandbox · ajustes de Sparkle de los archivos de distribución de Mac (.dmg · .zip · .app), y una advertencia para los SDK sin manifiesto de privacidad. En el historial de inspecciones puedes volver a ver el resultado de aquel momento aunque el archivo ya no esté</li>
-        <li><strong>Pantalla de distribución</strong> — Además de IPA, también acepta DMG y ZIP de Mac y crea la página de descarga · el código QR</li>
-        <li><strong>Planes</strong> — Bajo «Planes», arriba del todo, están «Programado» y «Kanban». Las tareas (fechas de inicio y de fin · hora · nota) comparten un mismo tablero con las notas de desarrollo; el calendario se ve por día · semana · mes · año, con desplazamiento horizontal y avance y retroceso, y al pulsar una casilla de la línea de tiempo se abre una ventana en ese mismo sitio. Puedes adjuntar fotos y documentos a una nota de desarrollo y, cuando marcas todo lo que hay que corregir, puedes enviar la tarjeta de Kanban directamente a «Completado»</li>
-        <li><strong>Integración con IA (MCP)</strong> — Nuevas herramientas para proyectos · flujos de trabajo (crear · editar · duplicar · ejecutar) · notas de desarrollo · tareas · historial de inspecciones · noticias · perfiles · dispositivos · grupos de TestFlight · testers · estado de Google Play · respuestas a reseñas · páginas OTA · limpieza de cachés · subir archivos a un destino · ayuda para configurar la mensajería. La aprobación de las herramientas de ejecución puede llegar a la vez desde la ventana de aprobación y desde la mensajería. Los valores de claves y tokens solo se tratan en el Mac</li>
-        <li><strong>Apodos de equipos y certificados</strong> — Pon a cada ID de equipo o certificado un nombre que solo se usa en este Mac, y ese nombre aparece en las pantallas Perfil · Firma · claves de API</li>
-        <li><strong>Perfil</strong> — Vuelve a meter un zip exportado con «Importar perfiles…», busca por nombre · tipo · nombre de archivo y elige varios tipos</li>
-        <li><strong>Biblioteca (iOS)</strong> — Los Swift Package añadidos directamente al proyecto (nivel superior) se muestran aparte de los que estos arrastran (nivel inferior)</li>
-        <li><strong>Avisos de fallo</strong> — Los fallos al subir a App Store Connect y Google Play se explican con palabras sencillas, y las notificaciones de fallo de la mensajería y del Mac llevan una línea «código de error de Apple»</li>
-      </ul>
-      <h3>Cambios</h3>
-      <ul>
-        <li><strong>Todos los temas usan la disposición Póster</strong> — La disposición de las pantallas es la misma en todos los temas y solo los colores y las esquinas siguen al tema. La ventana de Ajustes también usa en todos los temas la estructura de pestañas numeradas. «Noticias» ya no está en la fila de encabezado del tema Póster; ábrelas desde la barra de cambio de arriba o con ⌘K</li>
-        <li><strong>Tamaño de la ventana</strong> — Mínimo 1440×900 · máximo 1920×1200 (se reduce al tamaño de la pantalla si esta es pequeña), sin pantalla completa. Se reducen los tirones al arrastrar para cambiar el tamaño de la ventana</li>
-        <li><strong>Historial</strong> — Herramientas › Historial muestra iOS y Android en una sola lista, con un periodo a elegir (1 mes · 3 meses · 1 año · todo). Proyecto › Inspeccionar se ha unido al historial</li>
-        <li><strong>Disparador del flujo de trabajo</strong> — Se conecta como una rama lateral que sale del proyecto y ya no se elige el punto de llegada. Los nodos conectados se ejecutan de principio a fin («Solo verificar» llega hasta Pruebas · Compilar)</li>
-        <li><strong>Confirmación antes de ejecutar</strong> — Un nodo que activaste se detiene y pregunta cuando la ejecución llega a él, sea cual sea su tipo (antes solo lo hacían los nodos Subir · Subir a otro sitio · Comando)</li>
-        <li><strong>Pantallas de ajustes de CI/CD y MCP</strong> — Ocupan todo el ancho en una ventana ancha en lugar de apretarse hacia el centro</li>
-        <li><strong>Traducciones</strong> — Las palabras que usaban dos términos para lo mismo ahora usan uno solo en cada idioma (español · inglés · chino)</li>
-      </ul>
-      <h3>Correcciones</h3>
-      <ul>
-        <li><strong>Nombres de rama</strong> — Una rama con un punto en el nombre (por ejemplo feature/widget_2.4.0) se mostraba cortada en el primer punto</li>
-        <li><strong>Texto grande · otros idiomas</strong> — Al agrandar el texto se cortaban el encabezado de arriba y la barra de menú de abajo, y en español se cortaban los nombres de las filas del calendario</li>
-        <li><strong>Ventana de aprobación de IA</strong> — En la versión en inglés, el botón de rechazar mostraba «Rejected»</li>
-      </ul>
-
       <h2 id="v1-2-4">1.2.4 — 14 de noviembre de 2026</h2>
       <h3>Cambios</h3>
       <ul>

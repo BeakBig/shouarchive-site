@@ -2,6 +2,39 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-07-porter-profilingmanager",
+      "platforms": [
+        "android"
+      ],
+      "category": "story",
+      "published": "2026-12-07",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/porter-cut-anrs-memory-use-profiling-manager?hl=zh-tw"
+      },
+      "title": {
+        "ko": "Porter, ProfilingManager 로 체감 ANR 56% · 메모리 35% 줄임",
+        "en": "How Porter cut user-perceived ANRs by 56% and memory use by 35% with ProfilingManager",
+        "ja": "Porter が ProfilingManager で体感 ANR を 56%・メモリ使用量を 35% 削減",
+        "zh-Hans": "Porter 借助 ProfilingManager 将用户感知的 ANR 减少 56%、内存占用减少 35%",
+        "zh-Hant": "Porter 透過 ProfilingManager 將使用者感受到的 ANR 減少 56%、記憶體用量減少 35%",
+        "es": "Porter redujo un 56 % los ANR percibidos y un 35 % el uso de memoria con ProfilingManager"
+      },
+      "summary": {
+        "ko": "인도 운송 앱 Porter 가 ProfilingManager 로 실제 사용자 기기에서 힙 덤프와 시스템 트레이스를 모아 메모리 누수를 찾았고, 체감 ANR 56% · P99 메모리 35.5% · 치명적 OOM 71.5% 를 줄였습니다. 로컬에서 재현하기 어려운 메모리 · ANR 문제는 ProfilingManager 로 현장 기기의 데이터를 모아 볼 수 있습니다.",
+        "en": "Porter, an Indian logistics app, used ProfilingManager to collect heap dumps and system traces from real user devices, found memory leaks, and cut user-perceived ANRs by 56%, P99 memory by 35.5% and fatal OOM crashes by 71.5%. For memory and ANR issues that are hard to reproduce locally, ProfilingManager lets you collect data from devices in the field.",
+        "ja": "インドの配送アプリ Porter は ProfilingManager で実際のユーザー端末からヒープダンプとシステムトレースを集めてメモリリークを特定し、体感 ANR を 56%、P99 メモリを 35.5%、致命的な OOM を 71.5% 減らしました。ローカルで再現しにくいメモリや ANR の問題は、ProfilingManager で現場の端末からデータを集められます。",
+        "zh-Hans": "印度物流应用 Porter 使用 ProfilingManager 从真实用户设备收集堆转储和系统跟踪，找到内存泄漏，使用户感知的 ANR 减少 56%、P99 内存减少 35.5%、致命 OOM 减少 71.5%。对于难以在本地复现的内存和 ANR 问题，可以用 ProfilingManager 从实际设备收集数据。",
+        "zh-Hant": "印度物流 App Porter 使用 ProfilingManager 從真實使用者裝置收集堆積傾印與系統追蹤，找出記憶體洩漏，使使用者感受到的 ANR 減少 56%、P99 記憶體減少 35.5%、致命 OOM 減少 71.5%。對於難以在本機重現的記憶體和 ANR 問題，可以用 ProfilingManager 從實際裝置收集資料。",
+        "es": "Porter, una app de logística de la India, usó ProfilingManager para recopilar volcados de memoria y trazas del sistema desde dispositivos reales, encontró fugas de memoria y redujo un 56 % los ANR percibidos, un 35,5 % la memoria P99 y un 71,5 % los fallos OOM fatales. Para problemas de memoria y ANR difíciles de reproducir en local, ProfilingManager permite recopilar datos de dispositivos en uso."
+      }
+    },
+    {
       "id": "2026-12-04-android-18-beta-1",
       "platforms": [
         "android"

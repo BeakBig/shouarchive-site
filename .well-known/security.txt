@@ -1,0 +1,7 @@
+# ShouArchive — 보안 취약점 신고 / Security vulnerability reports
+# 취약점을 찾으셨다면 아래 주소로 알려 주세요. 확인되기 전에는 공개하지 말아 주세요.
+# If you found a vulnerability, please report it to the address below and do not disclose it publicly until it is fixed.
+Contact: mailto:support@shouarchive.beakbig.com
+Expires: 2027-12-08T15:00:00.000Z
+Preferred-Languages: ko, en
+Canonical: https://shouarchive.beakbig.com/.well-known/security.txt

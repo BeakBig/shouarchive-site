@@ -77,6 +77,7 @@
           <tr><td>许可证激活 · 验证 · 解除，已注册 Mac 列表，重新获取密钥 · 更换密钥，开始支付 · 管理付款链接，免费期查询，使用汇总（1.2.0 起）</td><td>销售者的许可证服务器</td><td>第 5 项</td></tr>
           <tr><td>检查更新 · 下载安装文件</td><td>销售者发布的更新列表（<code>shouarchive.beakbig.com</code>） · 安装文件（<code>download.beakbig.com</code>，Cloudflare R2）</td><td>普通的网页请求（包含应用名称 · 版本的 User-Agent）。只接收更新列表，不发送其他值。下载安装文件时，IP 地址和 User-Agent 会为传送文件而由 Cloudflare 处理。应用会在第二次启动时询问是否开启自动检查；开启后会在启动应用时以及每天检查一次更新列表。可在 设置 › 通用 中关闭。</td></tr>
           <tr><td>获取资讯</td><td>销售者发布的资讯列表（<code>shouarchive.beakbig.com</code>）</td><td>普通的网页请求（包含应用名称 · 版本的 User-Agent）。只接收资讯列表，不发送其他值。在打开应用和打开“资讯”标签页时（每 6 小时最多一次）以及点按刷新时获取。可在 设置 › 通用 中关闭自动获取。</td></tr>
+          <tr><td>ShouBill（仅在从帮助 › “发送咨询 · 建议…”打开时）</td><td>销售者的网站（<code>shouarchive.beakbig.com</code>）· Cloudflare Turnstile（<code>challenges.cloudflare.com</code>）</td><td>问题 · 对话 · 界面语言 · 应用版本。与第 6 项的“提问”一样，会传送给 Anthropic 以生成回答。</td></tr>
         </tbody>
       </table>
       <ul>
@@ -148,7 +149,7 @@
         <li>此服务器上保存的值与第 5 项所列相同。付款方式信息、卡号、银行账户不会被保存。</li>
         <li>服务器使用 <strong>Cloudflare, Inc.</strong>（美国公司）的 Workers，在离用户较近的 Cloudflare 数据中心运行，数据库位于亚太地区（该地区内的实际位置由 Cloudflare 决定）。许可证服务器和本网站由 Cloudflare 出于传输 · 安全目的处理；销售者已关闭 Cloudflare 的请求日志，不保存 IP 地址。本网站使用 <strong>Cloudflare Web Analytics</strong> 进行访问统计——不使用 Cookie · 本地存储 · 设备标识值，只保留页面地址 · 来源 · 浏览器 · 国家等汇总数据，销售者无法查看每位访问者的记录。支付由 Paddle 作为记录商户处理（第 7 项）。</li>
         <li>销售者发送的邮件全部只发往购买邮箱，并通过邮件发送服务 <strong>Resend, Inc.</strong>（美国）发送。我们只向 Resend 提供收件邮箱地址和邮件正文；正文中可能包含许可证密钥、确认链接，或新注册 Mac 的型号与注册时间。发送的邮件种类：许可证密钥 · 重新获取密钥 · 更换密钥确认 · 新密钥 · 新 Mac 注册通知 · 续订付款通知 · 续订前 7 天提醒 · 续订费用调整预告 · 个人信息删除确认 · 购买邮箱更改通知（发往原地址）。不发送营销邮件。</li>
-        <li><strong>网站的“提问”（AI 助手 ShouBill）</strong> — 发送问题后，该问题以及同一对话中之前的问题和回答，会为生成答案而发送到 <strong>Anthropic, PBC</strong>（美国）的 Claude API。我们的服务器不保存对话内容，只统计每天的提问数量。对话只保存在此浏览器标签页的会话存储（sessionStorage）中，在同一标签页内切换页面时会延续，关闭标签页后即消失。Anthropic 不会将通过 API 收到的内容用于模型训练，保存期限遵循 Anthropic 的商业数据政策（若内容被列入滥用或安全审查，最长 2 年）。为防止滥用，点击提问框时 <strong>Cloudflare Turnstile</strong> 会根据浏览器信号（IP 地址、浏览器信息等）确认您是真人，Cloudflare 仅在 10 秒内统计同一连接的请求数。我们不保存 IP 地址。如果不使用“提问”，就不会发生这些传输。</li>
+        <li><strong>网站的“提问”（AI 助手 ShouBill）</strong> — 发送问题后，该问题以及同一对话中之前的问题和回答，会为生成答案而发送到 <strong>Anthropic, PBC</strong>（美国）的 Claude API。我们的服务器不保存对话内容，只统计每天的提问数量。对话只保存在此浏览器标签页的会话存储（sessionStorage）中，在同一标签页内切换页面时会延续，关闭标签页后即消失。从应用的“发送咨询 · 建议…”打开时，也会一并发送应用版本。Anthropic 不会将通过 API 收到的内容用于模型训练，保存期限遵循 Anthropic 的商业数据政策（若内容被列入滥用或安全审查，最长 2 年）。为防止滥用，点击提问框时 <strong>Cloudflare Turnstile</strong> 会根据浏览器信号（IP 地址、浏览器信息等）确认您是真人，Cloudflare 仅在 10 秒内统计同一连接的请求数。我们不保存 IP 地址。如果不使用“提问”，就不会发生这些传输。</li>
         <li>如需直接下载或请求删除保存在许可证服务器中的记录，请按第 11 项的方法联系我们。</li>
       </ul>
 

@@ -77,6 +77,7 @@
           <tr><td>授權啟用 · 驗證 · 解除，已註冊 Mac 列表，重新取得金鑰 · 更換金鑰，開始付款 · 付款管理連結，免費期查詢，使用彙總（1.2.0 起）</td><td>銷售者的授權伺服器</td><td>第 5 項</td></tr>
           <tr><td>檢查更新 · 下載安裝檔</td><td>銷售者提供的更新清單（<code>shouarchive.beakbig.com</code>） · 安裝檔（<code>download.beakbig.com</code>，Cloudflare R2）</td><td>一般的網頁請求（含 App 名稱 · 版本的 User-Agent）。只接收更新清單，不傳送其他值。下載安裝檔時，IP 位址與 User-Agent 會為了傳送檔案而由 Cloudflare 處理。App 會在第二次啟動時詢問是否開啟自動檢查；開啟後會在 App 啟動時以及每天檢查一次更新清單。可在 設定 › 一般 中關閉。</td></tr>
           <tr><td>取得資訊</td><td>銷售者提供的資訊清單（<code>shouarchive.beakbig.com</code>）</td><td>一般的網頁請求（含 App 名稱 · 版本的 User-Agent）。只接收資訊清單，不傳送其他值。在開啟 App 與開啟「資訊」分頁時（每 6 小時最多一次）以及按下重新整理時取得。可在 設定 › 一般 中關閉自動取得。</td></tr>
+          <tr><td>ShouBill（僅在從輔助說明 › 「傳送詢問 · 建議…」開啟時）</td><td>銷售者的網站（<code>shouarchive.beakbig.com</code>）· Cloudflare Turnstile（<code>challenges.cloudflare.com</code>）</td><td>問題 · 對話 · 介面語言 · App 版本。與第 6 項的「提問」相同，會傳送給 Anthropic 以產生回答。</td></tr>
         </tbody>
       </table>
       <ul>
@@ -148,7 +149,7 @@
         <li>儲存在這個伺服器上的數值與第 5 項所列相同。付款方式資訊、信用卡號、銀行帳戶不會被保存。</li>
         <li>伺服器以 <strong>Cloudflare, Inc.</strong>（美國公司）的 Workers 在離使用者較近的 Cloudflare 資料中心執行，資料庫則位於亞太地區（該地區內的實際位置由 Cloudflare 決定）。授權伺服器與本網站由 Cloudflare 基於傳輸 · 安全目的處理；銷售者已關閉 Cloudflare 的請求記錄，且不保存 IP 位址。本網站使用 <strong>Cloudflare Web Analytics</strong> 進行造訪統計——不使用 Cookie · 本機儲存空間 · 裝置識別值，只保留頁面網址 · 來源 · 瀏覽器 · 國家等彙總數據，銷售者無法查看每位造訪者的記錄。付款由 Paddle 以銷售代理身分處理（第 7 項）。</li>
         <li>銷售者寄出的郵件一律只寄到購買電子郵件地址，並透過電子郵件寄送服務 <strong>Resend, Inc.</strong>（美國）寄出。提供給 Resend 的，只有收件電子郵件地址與郵件內文；內文可能包含授權金鑰、確認連結，或新註冊 Mac 的機型與註冊時間。寄出的郵件種類：授權金鑰 · 重新取得金鑰 · 更換金鑰確認 · 新金鑰 · 新 Mac 註冊通知 · 續訂付款通知 · 續訂前 7 天通知 · 續訂費用變更預告 · 個人資料刪除確認 · 購買電子郵件變更通知（寄往原地址）。不寄送行銷郵件。</li>
-        <li><strong>網站的「提問」（AI 助理 ShouBill）</strong> — 送出問題後，該問題以及同一段對話中之前的問題和回答，會為產生答案而傳送到 <strong>Anthropic, PBC</strong>（美國）的 Claude API。我們的伺服器不儲存對話內容，只統計每天的提問數量。對話只保存在此瀏覽器分頁的工作階段儲存空間（sessionStorage）中，在同一分頁內切換頁面時會延續，關閉分頁後即消失。Anthropic 不會將透過 API 收到的內容用於模型訓練，保存期限遵循 Anthropic 的商業資料政策（若內容被列入濫用或安全審查，最長 2 年）。為防止濫用，點選提問框時 <strong>Cloudflare Turnstile</strong> 會根據瀏覽器訊號（IP 位址、瀏覽器資訊等）確認您是真人，Cloudflare 僅在 10 秒內統計同一連線的請求數。我們不儲存 IP 位址。若不使用「提問」，就不會發生這些傳輸。</li>
+        <li><strong>網站的「提問」（AI 助理 ShouBill）</strong> — 送出問題後，該問題以及同一段對話中之前的問題和回答，會為產生答案而傳送到 <strong>Anthropic, PBC</strong>（美國）的 Claude API。我們的伺服器不儲存對話內容，只統計每天的提問數量。對話只保存在此瀏覽器分頁的工作階段儲存空間（sessionStorage）中，在同一分頁內切換頁面時會延續，關閉分頁後即消失。從 App 的「傳送詢問 · 建議…」開啟時，也會一併傳送 App 版本。Anthropic 不會將透過 API 收到的內容用於模型訓練，保存期限遵循 Anthropic 的商業資料政策（若內容被列入濫用或安全審查，最長 2 年）。為防止濫用，點選提問框時 <strong>Cloudflare Turnstile</strong> 會根據瀏覽器訊號（IP 位址、瀏覽器資訊等）確認您是真人，Cloudflare 僅在 10 秒內統計同一連線的請求數。我們不儲存 IP 位址。若不使用「提問」，就不會發生這些傳輸。</li>
         <li>若要直接下載或要求刪除儲存在授權伺服器上的紀錄，請依第 11 項的方式告知我們。</li>
       </ul>
 

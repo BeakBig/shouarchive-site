@@ -49,7 +49,7 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 
 ## 지원 챗봇 (「물어보기」 · 2026-12-09)
 
-지원 페이지(6개 언어)에서 사이트에 공개된 내용만으로 답하는 AI 문의 칸. **운영 HTML 6개의 `data-chat-sitekey` 에 사이트 키가 들어 있다(2026-12-09)** — 운영 Worker 에 비밀값(`ANTHROPIC_API_KEY` · `TURNSTILE_SECRET`)이 없으면 `/api/chat` 은 503 `chat_unavailable` 이다.
+**ShouBill** — 사이트에 공개된 내용만으로 답하는 AI 도우미(2026-12-09 · 이름은 Jin 「ShouBill 이라고 해줘」). 6개 언어 페이지 오른쪽 아래에 떠 있는 「ShouBill」 버튼이 대화 창을 연다(아래 「뜨는 페이지」). **운영 HTML 의 `<script … assets/chat.js data-chat-sitekey=…>` 태그에 사이트 키가 들어 있다(2026-12-09)** — 운영 Worker 에 비밀값(`ANTHROPIC_API_KEY` · `TURNSTILE_SECRET`)이 없으면 `/api/chat` 은 503 `chat_unavailable` 이다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -57,11 +57,15 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 | `src/prompt.ts` | 시스템 프롬프트(영어 규칙) + 문서 묶음. 캐시에 올리는 덩어리와 언어 안내(캐시 뒤)를 나눈다 |
 | `src/chat-context.generated.ts` | **자동 생성** 문서 묶음. 손으로 고치지 않는다 |
 | `tools/build-chat-context.py` | 영어 페이지 10개(변경 사항은 최신 5개 버전) + `pricing.json` 사실 → 위 파일. `--check` 는 낡았는지만 본다 (`check-site.py` 가 낡으면 실패) |
-| `assets/chat.js` | 지원 페이지 화면. 대화는 페이지 메모리에만(쿠키 · localStorage 없음), 모델 글은 `textContent` 로만, 링크는 사이트 주소 · 지원 메일만. Turnstile 은 입력 칸을 눌렀을 때 처음 불러온다 |
+| `assets/chat.js` | 떠 있는 버튼 + 대화 창(`role="dialog"`). 스크립트 태그는 `defer` · 사이트 키는 `data-chat-sitekey`. 버튼은 로드 때 만들고 창은 처음 열 때 만든다. 대화는 **`sessionStorage`(이 탭 · 탭을 닫으면 사라짐)** 에만 두고 같은 탭의 다른 페이지로 이어진다(쿠키 · localStorage 없음, 답을 다 받은 뒤에만 저장, 「새 대화」 가 지움). 모델 글은 `textContent` 로만, 링크는 사이트 주소 · 지원 메일만. Turnstile 은 **질문 칸을 눌렀을 때** 처음 불러온다(창을 열 때는 창에 포커스 — 칸에 포커스하지 않는다). Esc · 닫기 → 연 버튼으로 포커스 복귀. `#chat` 주소로 들어오면 창이 열린 채 시작. 문구는 6개 언어가 파일 안에 있다 |
 | `tools/chat-eval.json` | 평가 질문 41개(가격 · 환불 · 있는 기능 · 없는 기능 · 앱 안 안내(MCP · 워크플로) · 딴 얘기 · 프롬프트 빼내기 · 가짜 키). 앱 범위 밖(Windows · Linux · 웹 · iPhone 앱)은 「확인할 수 없다」 가 아니라 분명한 「아니요」 여야 한다 |
 | `chat-knowledge/*.md` | **챗봇 전용 문서**(영어) — 사이트 페이지에는 없고 앱 안에만 있는 안내(MCP · 워크플로 · CI/CD). 아래 「챗봇 전용 문서」 |
-| `tools/sync-chat-knowledge.py` | `chat-knowledge/mcp-tools.generated.md` 를 앱 릴리스 태그 코드에서 만든다(`git show` 만 — 앱 저장소를 체크아웃하지 않음) |
+| `tools/sync-chat-knowledge.py` | `chat-knowledge/mcp-tools.generated.md`(MCP 도구) 와 **`ui-names.generated.md`(앱 화면 · 버튼 이름 6개 언어 표)** 를 앱 릴리스 태그 코드(`Localizable.xcstrings`)에서 만든다(`git show` 만 — 앱 저장소를 체크아웃하지 않음). `--check` 는 둘 다 본다 |
 | `tools/run-chat-eval.py` | 평가 실행기(sandbox 전용 · 아래 「평가 돌리기」). `--dry-run` 은 보낼 내용만 출력 |
+
+**뜨는 페이지** (`tools/localize-nav.py` 의 `CHAT_PAGES` = `tools/check-site.py` 의 같은 이름): 홈 · pricing · download · support · privacy · terms · refund · changelog (6개 언어 × 8쪽). **뺀 페이지**: `checkout` · `billing` · `activate` — 결제 흐름(결제 창 · 결제 수단 바꾸기 · 결제 뒤 활성화; billing 은 Paddle Retain 용 별도 CSP 도 있다) / `license` · `rotate` · `erase` — 라이선스 키 · 개인정보를 입력 · 표시하는 흐름(챗봇에 키 · 개인정보를 넣지 말라는 안내와 맞지 않는다) / `404`. `localize-nav.py` 가 `data-chat-sitekey` 가 든 `<script defer>` 를 넣고 · 빼고, `check-site.py` 가 뜨는 페이지에 정확히 하나 · 뺀 페이지와 404 에는 없는지, `chat.js` 가 40 KiB 이하이고 `localStorage` · `document.cookie` · `innerHTML` 을 안 쓰는지 본다. 지원 페이지의 「물어보기」 칸은 같은 창을 여는 버튼(`data-chat-open`)만 둔다(한 페이지에 창 하나). 새 페이지를 더하면 `CHAT_PAGES` 에 넣을지 정한다.
+
+**앱 화면 이름을 방문자의 언어로** (2026-12-09 Jin 「각 나라별 언어로 맞춰도 좋을듯」): `ui-names.generated.md` 의 표(영어 | 한국어 | 日本語 | 简体中文 | 繁體中文 | Español)를 챗봇이 보고, 화면 · 버튼을 부를 때 답하는 언어의 이름을 쓴다(`src/prompt.ts` 9b). 표에 넣을 이름은 `tools/sync-chat-knowledge.py` 의 `UI_NAMES`(한국어 원문 열쇠 + 문서가 부르는 영어)에 있다 — `mcp.md` · `workflows.md` 에 새 이름을 쓰면 거기에도 더한다. 열쇠가 카탈로그에 없거나 번역이 비면 실패하고, 문서가 부르는 영어가 앱의 영어와 다르면 경고한다(문서를 앱 영어에 맞춘다 — 2026-12-09 「Continue after review」 → 「Confirm and Continue」, 「How to get this」 → 「How to Get These」 로 고침).
 
 **문서가 바뀌면**: 영어 페이지나 `tools/pricing.json` 을 고친 뒤 `python3 tools/build-chat-context.py` 를 돌려 같이 커밋한다(안 하면 `check-site.py` 가 막는다). 약 32,000 토큰(자 수/4 — 챗봇 전용 문서 포함)이고 프롬프트 캐시에 올라간다.
 
@@ -83,13 +87,13 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 - 변수(`wrangler.jsonc`): `ALLOWED_ORIGIN`(이 Worker 가 받는 사이트 주소 — Origin 이 다르면 403), `CHAT_DAILY_LIMIT`(500), `CHAT_MONTHLY_LIMIT`(5000). 넘으면 429 `chat_limit_reached`.
 - 방문자별 속도 제한 `CHAT_RATE`(Workers Rate Limiting 바인딩, `ratelimits` — 5번 / 10초, namespace_id 운영 `1001` · sandbox `1002`): 열쇠 = SHA-256(`CF-Connecting-IP` + 고정 문자열). IP · 열쇠는 저장 · 로그하지 않고 Cloudflare 가 10초 동안만 센다. 바인딩이 없으면 `/api/chat` 은 503 이다. 넘으면 429 `slow_down`(Turnstile · 모델 호출 전에 끊김) — 화면은 「잠시 후 다시 보내 주세요」, 하루 상한은 `chat_limit_reached`(「이메일로」), Turnstile 실패는 `turnstile_failed`(「새로고침」) 로 문구가 따로다(`assets/chat.js`).
 - KV `CHAT_COUNTERS`: 하루 호출 수(`day:YYYY-MM-DD`, UTC, 40일 뒤 자동 삭제) 하나만 쓴다. sandbox 는 `shouarchive-chat-sandbox`, 운영은 `shouarchive-chat`(id `fd522c8a804e48e6bd0170576bcfa1b4`, 2026-12-09 만들어 `wrangler.jsonc` 최상위에 연결 — 챗봇은 여전히 닫혀 있다). 한 달 합계 = 그 달 day 키의 합. 동시에 몰리면 몇 건 넘을 수 있는 근사치다 — **실제 비용을 막는 마지막 장치는 Anthropic Console 의 월 지출 한도**다.
-- Turnstile: 실제 invisible 위젯 `shouarchive-chat`(호스트 sandbox · 운영 둘 다). sandbox 는 `tools/deploy-sandbox.py` 가 사이트 키를 6개 `support.html` 에 채우고, 비밀 키는 `TURNSTILE_SECRET` 비밀값(`--env sandbox`). 운영에 켤 때 같은 사이트 키를 6개 `support.html` 의 `data-chat-sitekey` 에 넣고 운영 Worker 에도 `TURNSTILE_SECRET` 을 넣는다.
+- Turnstile: 실제 invisible 위젯 `shouarchive-chat`(호스트 sandbox · 운영 둘 다). sandbox 는 `tools/deploy-sandbox.py` 가 사이트 키를 챗봇이 뜨는 모든 페이지에 채우고, 비밀 키는 `TURNSTILE_SECRET` 비밀값(`--env sandbox`). 운영에 켤 때 같은 사이트 키를 챗봇 스크립트 태그의 `data-chat-sitekey` 에 넣고(`localize-nav.py` 의 `CHAT_SITEKEY`) 운영 Worker 에도 `TURNSTILE_SECRET` 을 넣는다.
 
-**개인정보**: 대화 내용 · 토큰 · IP · 키를 로그에 남기지 않고(Worker 는 오류 분류 숫자만 `console.error`), Turnstile 확인에 IP 를 보내지 않으며, KV 에는 하루 호출 수만 둔다. 방문자 대화는 Anthropic API 로 전달된다 — 개인정보 처리방침(`privacy.html` 6개 언어) 6항 끝에 「지원 페이지 「물어보기」」 항목을 적었다(2026-12-09, 시행일은 그대로). **운영에 켜기 전에 같은 방침의 다른 문장과 맞출 것**: 요약 · 6항 「쿠키 · 추적 없음」 줄 · 9항 「개인정보를 나누는 대상은 … Paddle뿐」 · 12항 「받는 곳과 나라」 에는 아직 Anthropic · Turnstile 이 없다.
+**개인정보**: 대화 내용 · 토큰 · IP · 키를 로그에 남기지 않고(Worker 는 오류 분류 숫자만 `console.error`), Turnstile 확인에 IP 를 보내지 않으며, KV 에는 하루 호출 수만 둔다. 방문자 대화는 Anthropic API 로 전달된다 — 개인정보 처리방침(`privacy.html` 6개 언어) 6항 끝에 「사이트의 「물어보기」(AI 도우미 ShouBill)」 항목을 적었다(2026-12-09, 시행일은 그대로 — 대화가 sessionStorage 에 있어 같은 탭에서 페이지를 옮겨도 이어진다는 문장 포함). **운영에 켜기 전에 같은 방침의 다른 문장과 맞출 것**: 요약 · 6항 「쿠키 · 추적 없음」 줄 · 9항 「개인정보를 나누는 대상은 … Paddle뿐」 · 12항 「받는 곳과 나라」 에는 아직 Anthropic · Turnstile 이 없다.
 
 **평가 돌리기** (질문마다 Anthropic 비용 — Jin 이 시킬 때만): sandbox 에만 평가 경로가 있다 — `wrangler.jsonc` 의 `env.sandbox.vars.CHAT_EVAL_ENABLED = "true"` + 비밀값 `CHAT_EVAL_SECRET`(`--env sandbox`)이고, 머리글 `x-chat-eval` 이 그 값과 같으면 **Turnstile 만** 건너뛴다(속도 제한 · 하루 상한 · Origin 은 그대로, 운영 설정에는 이 변수가 없다). 비밀값은 `~/.config/shouarchive/chat-eval.env`(저장소 밖 · chmod 600)의 `CHAT_EVAL_SECRET` 과 같다. sandbox 사이트는 Cloudflare Access 뒤라 실행기가 닿으려면 Jin 이 한 번 준비한다: Zero Trust › Access › Service Auth 에서 Service Token 을 만들고, sandbox 앱 정책에 「Service Auth」 로 그 토큰을 허용한 뒤 `CF_ACCESS_CLIENT_ID` · `CF_ACCESS_CLIENT_SECRET` 두 줄을 같은 env 파일에 넣는다. 그다음 `python3 tools/run-chat-eval.py`(결과는 `build/chat-eval/<시각>.json`, 자동 검사 = must_include / must_not_include, expected 는 눈으로 대조). 먼저 `--dry-run` 으로 보낼 내용을 본다.
 
-**운영에 켜기 체크리스트**: ① 개인정보 처리방침 다른 문장 맞추기(위) 와 방침 시행일 · 공개(별도 병합) ② 운영 Worker 비밀값 `ANTHROPIC_API_KEY` · `TURNSTILE_SECRET`(`npx wrangler secret put <이름>`) ③ 6개 `support.html` 의 `data-chat-sitekey` 에 사이트 키 ④ Anthropic Console 월 지출 한도 ⑤ sandbox 평가 통과 확인 ⑥ `deploy` 병합(운영 속도 제한 · KV 는 이미 설정됨).
+**운영에 켜기 체크리스트**: ① 개인정보 처리방침 다른 문장 맞추기(위) 와 방침 시행일 · 공개(별도 병합) ② 운영 Worker 비밀값 `ANTHROPIC_API_KEY` · `TURNSTILE_SECRET`(`npx wrangler secret put <이름>`) ③ 챗봇 스크립트 태그(`localize-nav.py` 의 `CHAT_SITEKEY`)에 사이트 키 ④ Anthropic Console 월 지출 한도 ⑤ sandbox 평가 통과 확인 ⑥ `deploy` 병합(운영 속도 제한 · KV 는 이미 설정됨).
 
 **배포**: sandbox 는 `python3 tools/deploy-sandbox.py`(저장소 루트에서 `npm install` 필요 — Worker 번들이 `@anthropic-ai/sdk` 를 쓴다). 형 검사는 `npm run typecheck`. 운영은 `deploy` 브랜치 병합으로만 — 그 전에 위 필요한 값을 운영에 채운다.
 

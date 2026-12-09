@@ -36,6 +36,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ['ko', 'en', 'ja', 'zh-Hans', 'zh-Hant', 'es']
 PAGES = ['index.html', 'pricing.html', 'download.html', 'support.html', 'privacy.html', 'terms.html', 'refund.html', 'changelog.html', 'checkout.html',
          'activate.html', 'license.html', 'rotate.html', 'erase.html', 'billing.html']
+# ShouBill 챗봇(assets/chat.js)이 뜨는 페이지 — tools/localize-nav.py 의 CHAT_PAGES 와 같아야 한다. 뺀 페이지(결제 흐름 checkout · billing · activate, 키 · 개인정보 흐름 license · rotate · erase)와 404 에는 없어야 한다.
+CHAT_PAGES = ['index.html', 'pricing.html', 'download.html', 'support.html', 'privacy.html', 'terms.html', 'refund.html', 'changelog.html']
+CHAT_MAX_BYTES = 40 * 1024  # chat.js 는 작게 — 40 KiB 를 넘으면 막는다
 ROOT_ONLY = ['404.html']  # 언어판이 없는 루트 페이지 — 링크 · 인라인 스크립트만 본다
 MAX_BYTES = 25 * 1024 * 1024  # Workers 정적 파일 한도
 KEEP_VALUE = {'href', 'src', 'id', 'class', 'data-price', 'data-src', 'data-live-hide', 'data-live-show', 'data-if', 'data-page'}
@@ -304,6 +307,34 @@ def check_chat_knowledge():
                    f'앱 {".".join(based.groups())} 기준인데 공개된 앱은 {version} 입니다 — 앱 코드({version} 태그)와 맞춰 다시 확인한 뒤 based-on 을 올리세요. '
                    f'자동 생성 파일은 python3 tools/sync-chat-knowledge.py --app <앱 저장소> --ref {version}, 그다음 python3 tools/build-chat-context.py')
 
+def check_chat_launcher(lang, page):
+    """ShouBill 챗봇 스크립트가 뜨는 페이지에는 사이트 키가 든 <script defer … assets/chat.js> 가 정확히 하나, 뺀 페이지에는 없다.
+    지원 페이지에는 창을 여는 버튼([data-chat-open])이 있다."""
+    p = path_for(lang, page)
+    html = open(p, encoding='utf-8').read()
+    tags = re.findall(r'<script\b[^>]*assets/chat\.js[^>]*>', html)
+    if page in CHAT_PAGES:
+        if len(tags) != 1 or not re.search(r'\bdefer\b', tags[0]) or not re.search(r'data-chat-sitekey="0x[A-Za-z0-9_-]+"', tags[0]):
+            report('챗봇', p, '챗봇 스크립트 <script defer src=".../assets/chat.js" data-chat-sitekey="…"> 가 정확히 하나 있어야 합니다 — python3 tools/localize-nav.py')
+        if page == 'support.html' and not re.search(r'<button\b[^>]*\bdata-chat-open\b', html):
+            report('챗봇', p, '지원 페이지에 창을 여는 버튼(data-chat-open)이 없습니다')
+    elif tags:
+        report('챗봇', p, '결제 · 키 · 개인정보 흐름 페이지에는 챗봇 스크립트를 넣지 않습니다 (tools/localize-nav.py 의 CHAT_PAGES)')
+
+def check_chat_script():
+    """chat.js 가 작은가, 쿠키 · localStorage 를 쓰지 않는가(대화는 sessionStorage 에만), 404 에는 없는가."""
+    path = os.path.join(ROOT, 'assets', 'chat.js')
+    source = open(path, encoding='utf-8').read()
+    if len(source.encode('utf-8')) > CHAT_MAX_BYTES:
+        report('챗봇', 'assets/chat.js', f'{CHAT_MAX_BYTES // 1024} KiB 를 넘습니다 — 작게 유지합니다')
+    code = re.sub(r'/\*.*?\*/|(?m://[^\n]*$)', '', source, flags=re.S)
+    for bad in ('localStorage', 'document.cookie', 'innerHTML'):
+        if bad in code:
+            report('챗봇', 'assets/chat.js', f'{bad} 를 쓰면 안 됩니다 (대화는 sessionStorage 에만 · 모델 글은 textContent 로만)')
+    for page in ROOT_ONLY:
+        if 'assets/chat.js' in open(os.path.join(ROOT, page), encoding='utf-8').read():
+            report('챗봇', page, '404 에는 챗봇을 넣지 않습니다')
+
 def check_hidden_rule():
     """.btn 처럼 display 를 정하는 요소에 달린 hidden 이 동작하려면 CSS 강제 규칙이 있어야 합니다."""
     css = open(os.path.join(ROOT, 'assets', 'style.css'), encoding='utf-8').read()
@@ -434,6 +465,8 @@ for page in PAGES:
         check_current_page(lang, page)
         check_inline_script(path_for(lang, page))
         check_canonical(lang, page)
+        check_chat_launcher(lang, page)
+check_chat_script()
 check_early_bird()
 check_chat_context()
 check_chat_knowledge()

@@ -50,7 +50,7 @@
   <section class="doc">
     <div class="wrap">
       <div class="note">
-        <p><strong>摘要。</strong>应用没有跟踪 · 广告 · 账户，也不内置分析 SDK。从 1.2.0 起，应用每天只发送一次无法识别个人的<strong>使用汇总</strong>（当天是否打开过应用，以及之前几天打开过的界面和各功能的使用次数）（第 5 项）。本网站只使用不用 Cookie 的访问统计（Cloudflare Web Analytics — 不识别个人的汇总数据）（第 6 项）。如果使用支持页面的“提问”（AI 回答），问题会发送到 Anthropic 的 Claude API，并且为防止滥用，Cloudflare Turnstile 会确认您是真人（第 6 项）。检查的文件只在 Mac 上读取。App Store Connect · Google Play 功能使用你亲自登记的密钥直接连接 Apple · Google。开启 AI 集成后，只会把你所连接的 AI 工具调用的功能的结果交给该工具（第 3 项）。发送给销售者的只有验证许可证时的<strong>许可证密钥 · 设备标识值 · Mac 型号 · 应用版本</strong>、注册、重新获取、更换密钥或删除记录时的购买邮箱地址（第 5 项）、作为记录商户处理支付的 <strong>Paddle</strong> 转交的购买信息（第 7 项），以及您通过咨询邮件直接发来的内容（第 14 项）。</p>
+        <p><strong>摘要。</strong>应用没有跟踪 · 广告 · 账户，也不内置分析 SDK。从 1.2.0 起，应用每天只发送一次无法识别个人的<strong>使用汇总</strong>（当天是否打开过应用，以及之前几天打开过的界面和各功能的使用次数）（第 5 项）。本网站只使用不用 Cookie 的访问统计（Cloudflare Web Analytics — 不识别个人的汇总数据）（第 6 项）。如果使用网站的“提问”（AI 助手 ShouBill），问题会发送到 Anthropic 的 Claude API，并且为防止滥用，Cloudflare Turnstile 会确认您是真人（第 6 项）。检查的文件只在 Mac 上读取。App Store Connect · Google Play 功能使用你亲自登记的密钥直接连接 Apple · Google。开启 AI 集成后，只会把你所连接的 AI 工具调用的功能的结果交给该工具（第 3 项）。发送给销售者的只有验证许可证时的<strong>许可证密钥 · 设备标识值 · Mac 型号 · 应用版本</strong>、注册、重新获取、更换密钥或删除记录时的购买邮箱地址（第 5 项）、作为记录商户处理支付的 <strong>Paddle</strong> 转交的购买信息（第 7 项），以及您通过咨询邮件直接发来的内容（第 14 项）。</p>
       </div>
 
       <h2>1. 不收集的信息</h2>
@@ -147,7 +147,7 @@
         <li>此服务器上保存的值与第 5 项所列相同。付款方式信息、卡号、银行账户不会被保存。</li>
         <li>服务器使用 <strong>Cloudflare, Inc.</strong>（美国公司）的 Workers，在离用户较近的 Cloudflare 数据中心运行，数据库位于亚太地区（该地区内的实际位置由 Cloudflare 决定）。许可证服务器和本网站由 Cloudflare 出于传输 · 安全目的处理；销售者已关闭 Cloudflare 的请求日志，不保存 IP 地址。本网站使用 <strong>Cloudflare Web Analytics</strong> 进行访问统计——不使用 Cookie · 本地存储 · 设备标识值，只保留页面地址 · 来源 · 浏览器 · 国家等汇总数据，销售者无法查看每位访问者的记录。支付由 Paddle 作为记录商户处理（第 7 项）。</li>
         <li>销售者发送的邮件全部只发往购买邮箱，并通过邮件发送服务 <strong>Resend, Inc.</strong>（美国）发送。我们只向 Resend 提供收件邮箱地址和邮件正文；正文中可能包含许可证密钥、确认链接，或新注册 Mac 的型号与注册时间。发送的邮件种类：许可证密钥 · 重新获取密钥 · 更换密钥确认 · 新密钥 · 新 Mac 注册通知 · 续订付款通知 · 续订前 7 天提醒 · 续订费用调整预告 · 个人信息删除确认 · 购买邮箱更改通知（发往原地址）。不发送营销邮件。</li>
-        <li><strong>支持页面的“提问”（AI 回答）</strong> — 发送问题后，该问题以及同一对话中之前的问题和回答，会为生成答案而发送到 <strong>Anthropic, PBC</strong>（美国）的 Claude API。我们的服务器不保存对话内容，只统计每天的提问数量。对话只存在于浏览器标签页中，关闭标签页后即消失。Anthropic 不会将通过 API 收到的内容用于模型训练，保存期限遵循 Anthropic 的商业数据政策（若内容被列入滥用或安全审查，最长 2 年）。为防止滥用，点击提问框时 <strong>Cloudflare Turnstile</strong> 会根据浏览器信号（IP 地址、浏览器信息等）确认您是真人，Cloudflare 仅在 10 秒内统计同一连接的请求数。我们不保存 IP 地址。如果不使用“提问”，就不会发生这些传输。</li>
+        <li><strong>网站的“提问”（AI 助手 ShouBill）</strong> — 发送问题后，该问题以及同一对话中之前的问题和回答，会为生成答案而发送到 <strong>Anthropic, PBC</strong>（美国）的 Claude API。我们的服务器不保存对话内容，只统计每天的提问数量。对话只保存在此浏览器标签页的会话存储（sessionStorage）中，在同一标签页内切换页面时会延续，关闭标签页后即消失。Anthropic 不会将通过 API 收到的内容用于模型训练，保存期限遵循 Anthropic 的商业数据政策（若内容被列入滥用或安全审查，最长 2 年）。为防止滥用，点击提问框时 <strong>Cloudflare Turnstile</strong> 会根据浏览器信号（IP 地址、浏览器信息等）确认您是真人，Cloudflare 仅在 10 秒内统计同一连接的请求数。我们不保存 IP 地址。如果不使用“提问”，就不会发生这些传输。</li>
         <li>如需直接下载或请求删除保存在许可证服务器中的记录，请按第 11 项的方法联系我们。</li>
       </ul>
 
@@ -157,7 +157,7 @@
         <li><strong>Paddle 收集 · 处理的内容</strong> — 姓名、地址、电子邮箱地址、付款方式信息与支付记录、账单地址、税号、IP 地址、位置信息、设备 · 浏览器信息、同意记录等。这些按<a href="https://www.paddle.com/legal/privacy" rel="noopener" target="_blank">Paddle 隐私政策</a>处理，Paddle 出于法律义务将交易数据保存 5 年。</li>
         <li><strong>传给销售者（也就是我们）的内容</strong> — 购买者的姓名 · 地址 · 电子邮箱地址、购买记录、可在控制面板中查看的交易分析。完整的卡号和安全码不会传过来，也不会共享任何特殊类别的敏感信息。</li>
         <li>销售者与 Paddle 各自都是这些数据的<strong>独立数据管理主体</strong>。销售者仅将收到的信息用于签发许可证、核对支付和回应客户咨询，不作其他用途。</li>
-        <li><strong>付款页面的 Paddle 脚本</strong> — 本网站的购买页面和更改付款方式页面（续订付款失败时更改付款方式的页面）会加载 Paddle 的支付脚本（Paddle.js）以打开付款窗口。在此期间，Paddle 按其自身的隐私政策处理浏览器 · 设备信息和 IP 地址。除不用 Cookie 的访问统计脚本（Cloudflare Web Analytics，第 6 项）和仅在支持页面点击“提问”提问框时才加载的 Cloudflare Turnstile（第 6 项）外，销售者不在本网站放置其他脚本，也不放置广告 · 跟踪工具。销售者不会在本网站创建 Cookie；Turnstile 为确认您是真人，会在 Cloudflare 的域名（challenges.cloudflare.com）上按 Cloudflare 的政策处理浏览器信息。不打开这两个页面就不会加载 Paddle 脚本。</li>
+        <li><strong>付款页面的 Paddle 脚本</strong> — 本网站的购买页面和更改付款方式页面（续订付款失败时更改付款方式的页面）会加载 Paddle 的支付脚本（Paddle.js）以打开付款窗口。在此期间，Paddle 按其自身的隐私政策处理浏览器 · 设备信息和 IP 地址。除不用 Cookie 的访问统计脚本（Cloudflare Web Analytics，第 6 项）和仅在点击“提问”提问框时才加载的 Cloudflare Turnstile（第 6 项）外，销售者不在本网站放置其他脚本，也不放置广告 · 跟踪工具。销售者不会在本网站创建 Cookie；Turnstile 为确认您是真人，会在 Cloudflare 的域名（challenges.cloudflare.com）上按 Cloudflare 的政策处理浏览器信息。不打开这两个页面就不会加载 Paddle 脚本。</li>
         <li>退款请求请将付款邮箱和订单号发送至 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E9%80%80%E6%AC%BE%E7%94%B3%E8%AF%B7&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a>，销售者会向 Paddle 申请。收据 · 税款等与支付本身有关的咨询，也可通过 Paddle 的客户支持渠道提出。退款标准写在<a href="refund">退款政策</a>中。</li>
         <li>Paddle 代理的销售者条款也一并适用：<a href="https://www.paddle.com/legal/terms" rel="noopener" target="_blank">Paddle 服务条款</a>、<a href="https://www.paddle.com/legal/buyer-terms" rel="noopener" target="_blank">Paddle 购买者条款</a>。</li>
       </ul>
@@ -188,7 +188,7 @@
 
       <h2>12. 跨境传输</h2>
       <ul>
-        <li><strong>接收方与国家</strong> — 许可证记录由 <strong>Cloudflare, Inc.</strong>（美国）处理，支付信息由 <strong>Paddle</strong>（英国 · 美国，第 7 项）处理，密钥发送邮件由 <strong>Resend, Inc.</strong>（美国）处理。安装文件的下载经由 Cloudflare R2（Cloudflare, Inc.，美国），网站访问统计也由 Cloudflare 处理。支持页面“提问”的问题由 Anthropic, PBC（美国）的 Claude API 处理，真人确认由 Cloudflare, Inc.（美国）的 Turnstile 处理。</li>
+        <li><strong>接收方与国家</strong> — 许可证记录由 <strong>Cloudflare, Inc.</strong>（美国）处理，支付信息由 <strong>Paddle</strong>（英国 · 美国，第 7 项）处理，密钥发送邮件由 <strong>Resend, Inc.</strong>（美国）处理。安装文件的下载经由 Cloudflare R2（Cloudflare, Inc.，美国），网站访问统计也由 Cloudflare 处理。“提问”（ShouBill）的问题由 Anthropic, PBC（美国）的 Claude API 处理，真人确认由 Cloudflare, Inc.（美国）的 Turnstile 处理。</li>
         <li><strong>保存位置</strong> — 许可证记录保存在亚太地区的数据库（<strong>Cloudflare D1</strong>）中，请求在离用户较近的 Cloudflare 数据中心处理。</li>
         <li><strong>何时 · 如何</strong> — 在激活 · 许可证验证 · 查看已注册 Mac 列表 · 重新获取密钥 · 更换密钥 · 删除个人信息 · 开始支付（购买 · 续订）· 请求管理付款链接时，以及发送第 6 项所列邮件时，通过网络发送。“提问”会在点击提问框时（真人确认）和发送问题时发送。</li>
         <li><strong>项目 · 目的 · 保存期限</strong> — 与第 5 项和第 6 项所列相同。</li>
@@ -230,6 +230,7 @@
 </footer>
 
 <script src="../assets/nav.js"></script>
+<script defer src="../assets/chat.js" data-chat-sitekey="0x4AAAAAAGm54o9eQr2lFeZL"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

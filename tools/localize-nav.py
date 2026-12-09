@@ -20,6 +20,10 @@ SITE = 'https://shouarchive.beakbig.com'
 LANGS = [('ko', '한국어'), ('en', 'English'), ('ja', '日本語'), ('zh-Hans', '简体中文'), ('zh-Hant', '繁體中文'), ('es', 'Español')]
 PAGES = ['index.html', 'pricing.html', 'download.html', 'support.html', 'privacy.html', 'terms.html', 'refund.html', 'changelog.html', 'checkout.html',
          'activate.html', 'license.html', 'rotate.html', 'erase.html', 'billing.html']
+# ShouBill 챗봇(assets/chat.js)을 넣는 페이지 — 결제 · 라이선스 키 · 개인정보 삭제 흐름은 뺀다(README 「지원 챗봇 › 뜨는 페이지」).
+#   checkout · billing · activate = 결제 흐름(결제 창 · 결제 수단 바꾸기 · 결제 뒤 활성화), license · rotate · erase = 키 · 개인정보를 다루는 칸이 있는 흐름.
+CHAT_PAGES = ['index.html', 'pricing.html', 'download.html', 'support.html', 'privacy.html', 'terms.html', 'refund.html', 'changelog.html']
+CHAT_SITEKEY = '0x4AAAAAAGm54o9eQr2lFeZL'  # Turnstile 위젯 shouarchive-chat 의 사이트 키(공개값) — tools/deploy-sandbox.py 의 TURNSTILE_TEST_SITEKEY 와 같다
 HEADER_LINKS = [('features', 'index.html', '#features'), ('pricing', 'pricing.html', ''), ('download', 'download.html', ''), ('support', 'support.html', ''), ('privacy', 'privacy.html', '')]
 FOOTER_LINKS = [('home', 'index.html', ''), ('pricing', 'pricing.html', ''), ('download', 'download.html', ''), ('support', 'support.html', ''), ('privacy_doc', 'privacy.html', ''), ('terms', 'terms.html', ''), ('refund', 'refund.html', ''), ('changelog', 'changelog.html', '')]
 
@@ -100,6 +104,10 @@ def process(lang, page):
     script = f'<script src="{up}assets/nav.js"></script>'
     if script not in s:
         s = s.replace('</body>', script + '\n</body>', 1)
+    # 4b) ShouBill 챗봇 — 뜨는 페이지에만 넣고, 그 밖의 페이지에서는 뺀다
+    s = re.sub(r'<script defer src="[./]*assets/chat\.js"[^>]*></script>\n?', '', s)
+    if page in CHAT_PAGES:
+        s = s.replace(script + '\n', script + '\n' + f'<script defer src="{up}assets/chat.js" data-chat-sitekey="{CHAT_SITEKEY}"></script>\n', 1)
     # 5) 방문 통계 — pricing.json 의 analytics.cf_beacon_token 이 있으면 Cloudflare Web Analytics 비컨을 넣고, 비면 뺀다
     s = re.sub(r'<script defer src="https://static\.cloudflareinsights\.com/beacon\.min\.js"[^>]*></script>\n?', '', s)
     if BEACON_TOKEN:

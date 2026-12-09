@@ -8,10 +8,16 @@ chat-knowledge/mcp-tools.generated.md — MCP 도구 이름 · 한 줄 설명 ·
   python3 tools/sync-chat-knowledge.py --app ~/Developer/ShouArchive --ref 1.3.1           # 만든다
   python3 tools/sync-chat-knowledge.py --app ~/Developer/ShouArchive --ref 1.3.1 --check   # 파일이 지금 출력과 같은지만 본다 (다르면 코드 1)
 
+chat-knowledge/ui-names.generated.md — 챗봇이 앱 화면 · 버튼 이름을 방문자의 언어로 말하게 하는 표(2026-12-09 Jin 「각 나라별 언어로 맞춰도 좋을듯」).
+mcp.md · workflows.md 가 따옴표로 부르는 이름을 앱의 `Localizable.xcstrings`(그 태그 판)에서 찾아 영어 | 한국어 | 日本語 | 简体中文 | 繁體中文 | Español 로 낸다.
+이름 목록은 아래 UI_NAMES(한국어 원문 열쇠 + 문서에서 부르는 영어)다 — 문서에 새 이름을 쓰면 여기에도 더한다. 열쇠가 카탈로그에 없으면 실패하고,
+문서에서 부르는 영어가 앱의 영어와 다르면 경고한다(문서를 앱 영어에 맞춘다).
+
 손으로 쓴 chat-knowledge/mcp.md · workflows.md 의 `<!-- based-on: x.y.z -->` 는 이 스크립트가 올리지 않는다 —
 새 버전을 낼 때 그 두 문서를 앱 코드와 다시 맞춰 본 뒤 직접 올린다 (tools/check-site.py 가 옛 버전이면 막는다).
 """
 import argparse
+import json
 import os
 import re
 import subprocess
@@ -19,6 +25,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'chat-knowledge', 'mcp-tools.generated.md')
+UI_OUT = os.path.join(ROOT, 'chat-knowledge', 'ui-names.generated.md')
+CATALOG = 'ShouArchive/Localizable.xcstrings'
+UI_LANGS = [('en', 'English'), ('ko', '한국어'), ('ja', '日本語'), ('zh-Hans', '简体中文'), ('zh-Hant', '繁體中文'), ('es', 'Español')]
 AGENT_DIR = 'ShouArchive/Features/Agent/'
 
 # 파일 → 영역 이름 (영어 · 챗봇이 영역별로 묶어 답하게)
@@ -125,6 +134,84 @@ def build(app, ref):
             lines.append('- %s [%s]: %s' % (tool['name'], mark, tool['desc']))
     return '\n'.join(lines) + '\n'
 
+# (한국어 원문 열쇠, 문서(mcp.md · workflows.md)가 부르는 영어 — 앱의 영어와 같아야 함). 영어를 None 으로 두면 비교하지 않는다.
+# 'MCP' 처럼 번역이 없는 이름은 LITERAL_NAMES 에 둔다.
+LITERAL_NAMES = ['MCP', 'CI/CD', 'OTA', 'Sparkle appcast', 'Mac Direct Distribution', 'Godot']
+UI_NAMES = [
+    # 메뉴 · 화면 · 작은 막대
+    ('도구', 'Tools'), ('프로젝트', 'Project'), ('워크플로', 'Workflows'), ('설정', 'Settings'), ('라이선스', 'License'), ('계획', 'Plans'),
+    ('실행 도구 · 승인', 'Run tools · approvals'), ('연결 설정', 'Connection settings'),
+    # 스위치 · 승인
+    ('AI 도구 연결 허용', 'Allow AI tools to connect'), ('실행 요청 허용', 'Allow action requests'),
+    ('메신저로도 승인 받기', 'Also approve from a messenger'), ('최근 실행 요청', 'Recent action requests'),
+    ('승인 후 실행', 'Run after approval'), ('승인 없이 실행', 'Run without approval'), ('쓰지 않음', "Don't use"), ('승인 생략', 'Approval skipped'),
+    ('승인하기', 'Approve'), ('거절하기', 'Reject'),
+    # AI 도구에 설치
+    ('AI 도구에 설치', 'Install in AI tool'), ('설치', 'Install'), ('다시 설치', 'Reinstall'), ('제거', 'Remove'),
+    ('설치됨', 'Installed'), ('설치 안 됨', 'Not installed'), ('이 Mac 에서 찾지 못함', 'Not found on this Mac'),
+    # 워크플로
+    ('새 워크플로…', 'New Workflow…'), ('처음부터 실행', 'Run from Start'), ('값 넣고 실행…', 'Run with Values…'),
+    ('기본 템플릿', 'Built-in Templates'), ('내 템플릿', 'My Templates'), ('템플릿으로 저장', 'Save as Template'),
+    ('실행 전에 확인 받기', None), ('확인 후 계속', 'Confirm and Continue'), ('검증만', 'Verify only'), ('스토어 최신 + 1', 'Store latest + 1'),
+    ('CI/CD 켜기', 'Turn On CI/CD'), ('발급 방법', 'How to Get These'), ('Godot 내보내기', 'Godot export'),
+    ('이 버전의 새로운 기능', None), ('테스트할 내용', None),
+    # 노드
+    ('트리거', 'Trigger'), ('테스트', 'Test'), ('컴파일', 'Compile'), ('서명 · 프로파일', 'Signing · Profile'), ('배포 파일 만들기', 'Make Distribution File'),
+    ('산출물 검사', 'Artifact Inspection'), ('OTA 배포', 'OTA Distribution'), ('App Store 업로드', 'App Store Upload'),
+    ('App Store 정보 입력', 'App Store Info'), ('TestFlight 배포', 'TestFlight Distribution'), ('심사 제출', 'Submit for Review'),
+    ('APK · AAB 만들기', 'Build APK · AAB'), ('Play 업로드', 'Play Upload'), ('다른 곳에 올리기', 'Upload Elsewhere'), ('명령 실행', 'Run Command'),
+    # 기본 템플릿 이름
+    ('Ad Hoc 테스트 배포', 'Ad Hoc Test Distribution'), ('Enterprise 배포', 'Enterprise Distribution'),
+    ('TestFlight 베타 배포', 'TestFlight Beta Distribution'), ('Google Play 업로드', 'Google Play Upload'),
+    ('개발 빌드 (CI/CD)', None), ('베타 (CI/CD)', None), ('출시 (CI/CD)', None),
+]
+
+
+def catalog_value(strings, key, lang):
+    entry = strings.get(key)
+    if entry is None:
+        return None
+    if lang == 'ko':
+        return key
+    return entry.get('localizations', {}).get(lang, {}).get('stringUnit', {}).get('value')
+
+
+def build_ui_names(app, ref):
+    strings = json.loads(git_show(app, ref, CATALOG))['strings']
+    rows, problems, warnings = [], [], []
+    for key, doc_en in UI_NAMES:
+        values = [catalog_value(strings, key, lang) for lang, _ in UI_LANGS]
+        if values[1] is None:
+            problems.append('카탈로그에 열쇠가 없음: ' + key)
+            continue
+        missing = [UI_LANGS[i][0] for i, v in enumerate(values) if not v]
+        if missing:
+            problems.append('번역이 비어 있음: %s (%s)' % (key, ', '.join(missing)))
+            continue
+        if doc_en is not None and values[0] != doc_en:
+            warnings.append('문서는 「%s」, 앱 영어는 「%s」 (열쇠 「%s」)' % (doc_en, values[0], key))
+        rows.append(values)
+    for name in LITERAL_NAMES:
+        rows.append([name] * len(UI_LANGS))
+    seen, unique = set(), []
+    for row in rows:  # 같은 영어 · 같은 줄은 한 번만
+        if tuple(row) not in seen:
+            seen.add(tuple(row))
+            unique.append(row)
+    lines = [
+        '<!-- based-on: %s -->' % ref,
+        '# App screen and button names in each language (generated from the app, version %s)' % ref,
+        '',
+        'Generated by tools/sync-chat-knowledge.py from the app\'s Localizable.xcstrings. Do not edit by hand.',
+        'The app shows these names in the language of the Mac. When you name a screen, menu, button, switch or workflow node of the app, use the name in the visitor\'s reply language from this table, written the way the app shows it (quoted with 「」 in Korean and Japanese, “ ” in other languages; menu paths joined with ›, for example Tools › MCP). If a name is not in the table, use the English name.',
+        '',
+        '| ' + ' | '.join(name for _, name in UI_LANGS) + ' |',
+        '|' + '---|' * len(UI_LANGS),
+    ]
+    for row in unique:
+        lines.append('| ' + ' | '.join(v.replace('|', '/') for v in row) + ' |')
+    return '\n'.join(lines) + '\n', problems, warnings
+
 
 def main():
     ap = argparse.ArgumentParser()
@@ -132,18 +219,25 @@ def main():
     ap.add_argument('--ref', required=True, help='릴리스 태그 (예: 1.3.1)')
     ap.add_argument('--check', action='store_true')
     args = ap.parse_args()
-    expected = build(os.path.expanduser(args.app), args.ref)
+    app = os.path.expanduser(args.app)
+    expected = build(app, args.ref)
+    ui_expected, problems, warnings = build_ui_names(app, args.ref)
+    for w in warnings:
+        print('경고(문서 ↔ 앱 영어):', w, file=sys.stderr)
+    if problems:
+        sys.exit('UI 이름 표를 만들 수 없습니다:\n  ' + '\n  '.join(problems))
+    targets = [(OUT, expected, 'MCP 도구 목록'), (UI_OUT, ui_expected, 'UI 이름 표')]
     if args.check:
-        current = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else None
-        if current != expected:
-            print('chat-knowledge/mcp-tools.generated.md 가 앱 %s 의 코드와 다릅니다 — python3 tools/sync-chat-knowledge.py --app <앱 저장소> --ref %s 를 실행하세요.' % (args.ref, args.ref))
+        bad = [path for path, text, _ in targets if (open(path, encoding='utf-8').read() if os.path.exists(path) else None) != text]
+        if bad:
+            print('%s 가 앱 %s 의 코드와 다릅니다 — python3 tools/sync-chat-knowledge.py --app <앱 저장소> --ref %s 를 실행하세요.' % (', '.join('chat-knowledge/' + os.path.basename(p) for p in bad), args.ref, args.ref))
             sys.exit(1)
-        print('MCP 도구 목록이 앱 %s 와 같습니다 (%d자)' % (args.ref, len(expected)))
+        print('MCP 도구 목록 · UI 이름 표가 앱 %s 와 같습니다 (%d자 · %d자)' % (args.ref, len(expected), len(ui_expected)))
         return
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, 'w', encoding='utf-8').write(expected)
-    print('%s — %d자 (앱 %s)' % (os.path.relpath(OUT, ROOT), len(expected), args.ref))
-
+    for path, text, _ in targets:
+        open(path, 'w', encoding='utf-8').write(text)
+        print('%s — %d자 (앱 %s)' % (os.path.relpath(path, ROOT), len(text), args.ref))
 
 if __name__ == '__main__':
     main()

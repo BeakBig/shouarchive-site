@@ -2,6 +2,67 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-08-mlkit-decisions-api",
+      "platforms": [
+        "android"
+      ],
+      "category": "tools",
+      "published": "2026-12-08",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api?hl=es"
+      },
+      "title": {
+        "ko": "ML Kit Decisions API(알파) 공개 — 기기 안에서 예/아니오 · 고르기 · 점수 판단",
+        "en": "ML Kit Decisions API (Alpha): fast, calibrated on-device decisions",
+        "ja": "ML Kit Decisions API（アルファ版）公開 — 端末内で はい/いいえ・選択・スコアを判定",
+        "zh-Hans": "ML Kit Decisions API（Alpha）发布 — 在设备上做是/否、选择和评分判断",
+        "zh-Hant": "ML Kit Decisions API（Alpha）發布 — 在裝置上做是/否、選擇與評分判斷",
+        "es": "ML Kit Decisions API (alfa): decisiones calibradas y rápidas en el dispositivo"
+      },
+      "summary": {
+        "ko": "Google 이 Gemini Nano 4 와 AICore 위에서 도는 ML Kit Decisions API 알파를 냈습니다 — 글과 사진을 기기 안에서 예/아니오 · 하나 고르기 · 점수로 판단하고 항목마다 보정된 확률과 확신도를 돌려주며, 모델을 앱에 넣지 않습니다. 지금은 앱이 앞에 있을 때만 돌고 Gemini Nano 4 를 지원하는 기기에서만 쓸 수 있으니, 써 보려면 기기 지원을 확인하고 지원하지 않는 기기에서는 규칙이나 클라우드로 대신하도록 만듭니다.",
+        "en": "Google released the ML Kit Decisions API in alpha, running on Gemini Nano 4 and AICore: it judges text and images on the device as yes/no, pick-one or a score, returns calibrated probabilities and a confidence for each result, and doesn't bundle model weights into your app. For now it runs only while the app is in the foreground and only on devices that support Gemini Nano 4, so check device support and fall back to rules or the cloud on unsupported devices.",
+        "ja": "Google は Gemini Nano 4 と AICore 上で動く ML Kit Decisions API のアルファ版を公開しました。テキストと画像を端末内で はい/いいえ・1 つ選択・スコアとして判定し、結果ごとに調整済みの確率と確信度を返し、モデルをアプリに含める必要はありません。現時点ではアプリがフォアグラウンドのときだけ動作し、Gemini Nano 4 対応端末でのみ使えるため、端末の対応を確認し、非対応端末ではルールやクラウドで代替するようにします。",
+        "zh-Hans": "Google 发布了基于 Gemini Nano 4 和 AICore 的 ML Kit Decisions API Alpha 版：在设备上把文字和图片判断为是/否、单选或评分，为每个结果返回经过校准的概率和置信度，且无需把模型打包进应用。目前它只在应用处于前台时运行，并且只能在支持 Gemini Nano 4 的设备上使用，因此请检查设备支持情况，并在不支持的设备上改用规则或云端。",
+        "zh-Hant": "Google 發布了以 Gemini Nano 4 和 AICore 為基礎的 ML Kit Decisions API Alpha 版：在裝置上將文字和圖片判斷為是/否、單選或評分，為每個結果傳回經過校正的機率與信心度，且不需要把模型包進 App。目前它只在 App 位於前景時執行，而且只能在支援 Gemini Nano 4 的裝置上使用，因此請檢查裝置支援情況，並在不支援的裝置上改用規則或雲端。",
+        "es": "Google lanzó en alfa la ML Kit Decisions API, que funciona sobre Gemini Nano 4 y AICore: evalúa texto e imágenes en el dispositivo como sí/no, elegir una opción o una puntuación, devuelve probabilidades calibradas y un nivel de confianza por resultado y no incluye el modelo en tu app. Por ahora solo funciona con la app en primer plano y en dispositivos compatibles con Gemini Nano 4, así que comprueba la compatibilidad y usa reglas o la nube en los dispositivos no compatibles."
+      }
+    },
+    {
+      "id": "2026-12-08-hello-developer-december",
+      "platforms": [
+        "ios"
+      ],
+      "category": "story",
+      "published": "2026-12-08",
+      "deadline": null,
+      "source": "Apple",
+      "url": "https://developer.apple.com/news/?id=z7a901rb",
+      "title": {
+        "ko": "Hello Developer 2026년 12월호",
+        "en": "Hello Developer: December 2026",
+        "ja": "Hello Developer：2026年12月号",
+        "zh-Hans": "Hello Developer：2026 年 12 月",
+        "zh-Hant": "Hello Developer：2026 年 12 月",
+        "es": "Hello Developer: diciembre de 2026"
+      },
+      "summary": {
+        "ko": "Apple 의 개발자 소식지 12월호가 나왔습니다 — 새 Xcode 도구를 다루는 에이전트 코딩 영상 시리즈, 2026 App Store Award 수상작, Mac 의 터치 그룹 랩 다시 보기, Foundation Models · Siri 새 문서를 다룹니다. 자세한 내용은 원문의 소식지에서 읽어 보세요.",
+        "en": "The December edition of Apple's developer newsletter is out, covering a new agentic coding video series on Xcode tools, the 2026 App Store Award winners, a rewatch of the Touch on Mac Group Labs, and new Foundation Models and Siri documentation. Read the full edition from the original post.",
+        "ja": "Apple のデベロッパ向けニュースレター 12月号が公開されました。Xcode の新しいツールを扱うエージェント型コーディングの動画シリーズ、2026 App Store Award 受賞作、Mac のタッチの Group Labs の再視聴、Foundation Models と Siri の新しいドキュメントを取り上げています。詳しくは原文のニュースレターをご覧ください。",
+        "zh-Hans": "Apple 开发者通讯 12 月刊已发布，内容包括介绍 Xcode 新工具的智能体编程视频系列、2026 App Store Award 获奖作品、Mac 屏幕触控 Group Labs 回放，以及 Foundation Models 和 Siri 的新文档。详情请通过原文阅读完整内容。",
+        "zh-Hant": "Apple 開發者通訊 12 月號已發布，內容包括介紹 Xcode 新工具的代理式程式設計影片系列、2026 App Store Award 得獎作品、Mac 觸控 Group Labs 重播，以及 Foundation Models 和 Siri 的新文件。詳情請透過原文閱讀完整內容。",
+        "es": "Ya está disponible la edición de diciembre del boletín para desarrolladores de Apple, con una nueva serie de vídeos sobre programación con agentes y las herramientas de Xcode, los ganadores de los App Store Award 2026, la repetición de los Group Labs de Touch en el Mac y nueva documentación de Foundation Models y Siri. Lee la edición completa desde la publicación original."
+      }
+    },
+    {
       "id": "2026-12-07-porter-profilingmanager",
       "platforms": [
         "android"

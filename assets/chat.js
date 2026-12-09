@@ -5,7 +5,7 @@
  *  - 모델이 보낸 글은 textContent 로만 넣는다(innerHTML 없음). 링크는 사이트 주소 · 지원 메일만 <a> 로 만든다.
  *  - Turnstile(보이지 않는 확인) 스크립트는 방문자가 입력 칸을 눌러 보거나 보낼 때 처음 불러온다. 요청마다 새 토큰을 받는다(한 번만 쓰는 토큰).
  *  - 섹션은 HTML 에서 hidden 이고, data-chat-sitekey 가 채워진 사이트(= 챗봇을 켠 배포)에서만 이 파일이 보여 준다.
- *    운영 HTML 은 sitekey 가 비어 있어 계속 숨겨져 있다 (tools/deploy-sandbox.py 가 sandbox 판에만 채운다).
+ *    운영 · sandbox HTML 모두 같은 사이트 키가 들어 있다 (2026-12-09).
  *  - 서버: POST /api/chat → SSE(data: {"t":"글자"} … {"done":true} 또는 {"error":"코드"}). src/index.ts
  */
 (function () {

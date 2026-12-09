@@ -49,7 +49,7 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 
 ## 지원 챗봇 (「물어보기」 · 2026-12-09)
 
-지원 페이지(6개 언어)에서 사이트에 공개된 내용만으로 답하는 AI 문의 칸. **지금은 sandbox 에만 켜져 있다** — 운영 HTML 의 `data-chat-sitekey` 는 비어 있어 칸이 숨겨져 있고, 운영 Worker 에는 KV · 키가 없어 `/api/chat` 이 503 `chat_unavailable` 이다.
+지원 페이지(6개 언어)에서 사이트에 공개된 내용만으로 답하는 AI 문의 칸. **운영 HTML 6개의 `data-chat-sitekey` 에 사이트 키가 들어 있다(2026-12-09)** — 운영 Worker 에 비밀값(`ANTHROPIC_API_KEY` · `TURNSTILE_SECRET`)이 없으면 `/api/chat` 은 503 `chat_unavailable` 이다.
 
 | 파일 | 하는 일 |
 |---|---|

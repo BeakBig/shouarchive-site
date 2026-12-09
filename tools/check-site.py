@@ -337,6 +337,27 @@ def check_chat_script():
         if 'assets/chat.js' in open(os.path.join(ROOT, page), encoding='utf-8').read():
             report('챗봇', page, '404 에는 챗봇을 넣지 않습니다')
 
+def check_screen_links():
+    """앱 화면 열기 링크(shouarchive://open/…) — ① chat.js 는 /ask 의 올바른 app 쿼리가 있을 때만 링크로 그리고(그 밖은 글자) 경로 모양을 검사한다
+    ② chat-knowledge/getting-started.md 가 부르는 경로는 모두 app-links.generated.md 표에 있다(없는 화면으로 보내지 않는다)
+    ③ 시작하기 문서 · 링크 표가 둘 다 있다."""
+    js = open(os.path.join(ROOT, 'assets', 'chat.js'), encoding='utf-8').read()
+    if 'FULL && appVersion && SCREEN_PATH_RE.test(path)' not in js or "SCREEN_PATH_RE = /^[a-z]+(\\/[a-z0-9-]+){0,2}$/" not in js:
+        report('챗봇', 'assets/chat.js', '화면 열기 링크는 FULL 모드 + 올바른 app 쿼리 + 경로 모양 검사(SCREEN_PATH_RE)를 모두 통과할 때만 링크로 그려야 합니다')
+    folder = os.path.join(ROOT, 'chat-knowledge')
+    table = os.path.join(folder, 'app-links.generated.md')
+    guide = os.path.join(folder, 'getting-started.md')
+    for path in (table, guide):
+        if not os.path.exists(path):
+            report('챗봇', 'chat-knowledge/' + os.path.basename(path), '없습니다 — python3 tools/sync-chat-knowledge.py --links-ref … (README 「앱 화면 열기 링크」)')
+            return
+    known = set(re.findall(r'\| shouarchive://open/([a-z0-9/-]+) \|', open(table, encoding='utf-8').read()))
+    cited = set(re.findall(r'shouarchive://open/([a-z0-9/-]+)', open(guide, encoding='utf-8').read()))
+    if len(cited) < 3:
+        report('챗봇', 'chat-knowledge/getting-started.md', '시작하기 문서가 화면 링크를 3개 이상 가리켜야 합니다 (지금 %d개)' % len(cited))
+    for path in sorted(cited - known):
+        report('챗봇', 'chat-knowledge/getting-started.md', f'shouarchive://open/{path} 는 app-links.generated.md 표에 없습니다 — 없는 화면으로 보내지 않습니다')
+
 def check_ask_page():
     """/ask — 앱의 「문의 · 제안 보내기」 시트(WKWebView)가 여는 대화 전용 페이지. 떠 있는 버튼(런처)이 아니라 「꽉 찬」 모드의 chat.js,
     noindex, 머리 · 메뉴 · 바닥글 없음(대화 창만). 언어 · 앱 버전은 쿼리로 받으므로 언어 폴더판은 없다."""
@@ -499,6 +520,7 @@ check_ask_page()
 check_early_bird()
 check_chat_context()
 check_chat_knowledge()
+check_screen_links()
 check_hidden_rule()
 check_sizes()
 check_deploy_files()

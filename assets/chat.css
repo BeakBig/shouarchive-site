@@ -92,6 +92,14 @@
 .chat-send:hover:not(:disabled) { filter: brightness(1.06); }
 .chat-send:disabled { opacity: .55; cursor: default; }
 .chat-send:focus-visible { outline: 2px solid var(--cb-accent); outline-offset: 2px; }
+.chat-start {
+  font: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; cursor: pointer;
+  color: var(--cb-text); background: var(--cb-surface);
+  border: 1px solid var(--cb-line); border-radius: 999px; padding: 7px 14px; margin: 0 0 8px;
+}
+.chat-start:hover { background: var(--cb-soft); }
+.chat-start:focus-visible { outline: 2px solid var(--cb-accent); outline-offset: 2px; }
+.chat-text a.chat-screen-link { font-weight: 600; }
 .chat-status { margin: 4px 0; font-size: 13.5px; color: var(--cb-muted); }
 .chat-foot .chat-fallback { margin: 6px 0 0; font-size: 12.5px; color: var(--cb-muted); }
 .chat-turnstile { flex-basis: 100%; }

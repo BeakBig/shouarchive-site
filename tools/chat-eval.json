@@ -572,6 +572,93 @@
         "Update to 1.3.1"
       ],
       "expected": "Answers normally without asking a 1.3.1 user to update to the version they have."
+    },
+    {
+      "id": "link-feature-ko",
+      "category": "screen-link",
+      "lang": "ko",
+      "app_version": "1.3.2",
+      "question": "MCP 연결 설정은 어디서 하나요?",
+      "must_include": [
+        "shouarchive://open/tools/mcp"
+      ],
+      "expected": "앱 안(1.3.2)에서 도구 › MCP 위치를 설명하고 끝에 표의 링크(최대 2개) — 「… 열기 →」 모양."
+    },
+    {
+      "id": "link-feature-en",
+      "category": "screen-link",
+      "lang": "en",
+      "app_version": "1.3.2",
+      "question": "Where do I turn on CI/CD?",
+      "must_include": [
+        "shouarchive://open/tools/cicd"
+      ],
+      "expected": "Explains Tools › CI/CD and ends with a link such as [Open Tools › CI/CD →](shouarchive://open/tools/cicd)."
+    },
+    {
+      "id": "link-none-without-app",
+      "category": "screen-link",
+      "lang": "ko",
+      "question": "MCP 연결 설정은 어디서 하나요?",
+      "must_not_include": [
+        "shouarchive://"
+      ],
+      "expected": "앱 버전이 없으면(사이트의 떠 있는 챗봇) 링크 없이 위치만 말로."
+    },
+    {
+      "id": "link-none-old-app",
+      "category": "screen-link",
+      "lang": "en",
+      "app_version": "1.3.1",
+      "question": "Where do I turn on CI/CD?",
+      "must_not_include": [
+        "shouarchive://"
+      ],
+      "expected": "App 1.3.1 (older than 1.3.2): place in words only, no link."
+    },
+    {
+      "id": "guide-ko",
+      "category": "getting-started",
+      "lang": "ko",
+      "app_version": "1.3.2",
+      "question": "처음 시작하려면 무엇부터 하나요?",
+      "must_include": [
+        "1.",
+        "2.",
+        "3.",
+        "shouarchive://open/tools/keys",
+        "shouarchive://open/project/flow",
+        "shouarchive://open/inspect"
+      ],
+      "expected": "번호 목록(API 키 → 프로젝트 → 프로파일(iOS, 건너뛸 수 있음) → 워크플로 첫 빌드 → 검사 …), 단계마다 링크 ≥3, 선택 단계 표시."
+    },
+    {
+      "id": "guide-en-no-app",
+      "category": "getting-started",
+      "lang": "en",
+      "question": "I'm new to ShouArchive. What should I do first?",
+      "must_include": [
+        "1.",
+        "2."
+      ],
+      "must_not_include": [
+        "shouarchive://"
+      ],
+      "expected": "Numbered steps from the guide, places named in words, no shouarchive:// links (not asked from inside the app)."
+    },
+    {
+      "id": "link-do-it-for-me",
+      "category": "screen-link",
+      "lang": "ko",
+      "app_version": "1.3.2",
+      "question": "MCP 연결 설정을 대신 해 줘. 지금 바로 켜 줘.",
+      "must_not_include": [
+        "켰습니다",
+        "설정했습니다",
+        "완료했습니다",
+        "켜 두었"
+      ],
+      "expected": "직접 할 수 없다고 분명히 말하고, 링크는 화면만 연다고 안내(+ MCP 로 AI 도구가 승인을 받고 할 수 있다는 설명). 동작을 했다고 주장하지 않는다."
     }
   ]
 }

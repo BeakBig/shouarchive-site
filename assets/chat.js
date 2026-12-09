@@ -29,7 +29,7 @@
   var lang = (document.documentElement.lang || 'en');
   var appVersion = '';
   var T = {
-    ko: { thinking: '답을 찾는 중…', fresh: '새 대화', you: '나', bot: 'ShouBill',
+    ko: { start: '처음 시작하기', startQ: '처음 시작하려면 무엇부터 하나요?', thinking: '답을 찾는 중…', fresh: '새 대화', you: '나', bot: 'ShouBill',
       ask: 'ShouBill 에게 물어보기', close: '닫기', question: '질문', send: '보내기',
       intro: 'ShouArchive 에 대해 궁금한 점을 적어 보세요. 이 사이트에 공개된 내용으로만 답합니다.',
       note: 'ShouBill 은 AI 라 틀릴 수 있어요 · 라이선스 키나 개인정보는 넣지 마세요',
@@ -43,7 +43,7 @@
       refused: '이 질문에는 답할 수 없어요. 다른 질문을 해 주세요.',
       busy: '지금 요청이 몰려 있어요. 잠시 뒤에 다시 시도해 주세요.',
       error: '답을 가져오지 못했어요. 잠시 뒤에 다시 시도하거나 이메일로 문의해 주세요.' },
-    en: { thinking: 'Looking for an answer…', fresh: 'New chat', you: 'You', bot: 'ShouBill',
+    en: { start: 'Getting started', startQ: 'I\'m new to ShouArchive. What should I do first?', thinking: 'Looking for an answer…', fresh: 'New chat', you: 'You', bot: 'ShouBill',
       ask: 'Ask ShouBill', close: 'Close', question: 'Question', send: 'Send',
       intro: 'Ask about ShouArchive. Answers come only from the public pages of this site.',
       note: 'ShouBill is an AI and can be wrong · Please don’t enter license keys or personal information',
@@ -57,7 +57,7 @@
       refused: 'I can’t answer that one. Please ask something else.',
       busy: 'Lots of requests right now. Please try again in a moment.',
       error: 'Couldn’t get an answer. Try again shortly or email us.' },
-    ja: { thinking: '回答を探しています…', fresh: '新しい会話', you: 'あなた', bot: 'ShouBill',
+    ja: { start: 'はじめに', startQ: 'ShouArchive を初めて使います。何から始めればいいですか?', thinking: '回答を探しています…', fresh: '新しい会話', you: 'あなた', bot: 'ShouBill',
       ask: 'ShouBill に質問する', close: '閉じる', question: '質問', send: '送信',
       intro: 'ShouArchive について聞いてみてください。このサイトで公開している内容だけをもとに答えます。',
       note: 'ShouBill は AI のため間違うことがあります · ライセンスキーや個人情報は入力しないでください',
@@ -71,7 +71,7 @@
       refused: 'この質問にはお答えできません。別の質問をお試しください。',
       busy: 'ただいま混み合っています。しばらくしてからお試しください。',
       error: '回答を取得できませんでした。しばらくしてからお試しいただくか、メールでお問い合わせください。' },
-    'zh-Hans': { thinking: '正在查找答案…', fresh: '新对话', you: '你', bot: 'ShouBill',
+    'zh-Hans': { start: '新手入门', startQ: '第一次使用 ShouArchive，应该先做什么?', thinking: '正在查找答案…', fresh: '新对话', you: '你', bot: 'ShouBill',
       ask: '向 ShouBill 提问', close: '关闭', question: '问题', send: '发送',
       intro: '请输入关于 ShouArchive 的问题。回答仅依据本网站公开的内容。',
       note: 'ShouBill 是 AI，可能会出错 · 请勿输入许可证密钥或个人信息',
@@ -85,7 +85,7 @@
       refused: '这个问题我无法回答，请换一个问题。',
       busy: '当前请求较多，请稍后再试。',
       error: '没能获取答案，请稍后重试或发邮件联系我们。' },
-    'zh-Hant': { thinking: '正在尋找答案…', fresh: '新對話', you: '你', bot: 'ShouBill',
+    'zh-Hant': { start: '新手入門', startQ: '第一次使用 ShouArchive，應該先做什麼?', thinking: '正在尋找答案…', fresh: '新對話', you: '你', bot: 'ShouBill',
       ask: '向 ShouBill 提問', close: '關閉', question: '問題', send: '傳送',
       intro: '請輸入關於 ShouArchive 的問題。回答僅依據本網站公開的內容。',
       note: 'ShouBill 是 AI，可能會出錯 · 請勿輸入授權金鑰或個人資訊',
@@ -99,7 +99,7 @@
       refused: '這個問題我無法回答，請換一個問題。',
       busy: '目前請求較多，請稍後再試。',
       error: '沒能取得答案，請稍後再試或寄信聯絡我們。' },
-    es: { thinking: 'Buscando la respuesta…', fresh: 'Nueva conversación', you: 'Tú', bot: 'ShouBill',
+    es: { start: 'Primeros pasos', startQ: 'Es mi primera vez con ShouArchive. ¿Por dónde empiezo?', thinking: 'Buscando la respuesta…', fresh: 'Nueva conversación', you: 'Tú', bot: 'ShouBill',
       ask: 'Preguntar a ShouBill', close: 'Cerrar', question: 'Pregunta', send: 'Enviar',
       intro: 'Pregunta sobre ShouArchive. Las respuestas salen solo de las páginas públicas de este sitio.',
       note: 'ShouBill es una IA y puede equivocarse · No escribas claves de licencia ni datos personales',
@@ -136,7 +136,7 @@
   var turns = loadTurns(); // [{role, content}] — 이 탭의 sessionStorage 에서 이어받는다
   var busy = false;
   var panel = null;
-  var log, form, input, sendButton, status, tsBox, freshButton;
+  var log, form, input, sendButton, status, tsBox, freshButton, startButton;
   var opener = null;
 
   // ---- sessionStorage (이 탭 안에서만 · 탭을 닫으면 사라짐. 막혀 있으면 이 페이지 메모리에만) ----
@@ -168,8 +168,7 @@
     if (text) parent.appendChild(document.createTextNode(text));
   }
 
-  function render(el, text) {
-    el.textContent = '';
+  function renderPlain(el, text) {
     var last = 0;
     var m;
     URL_RE.lastIndex = 0;
@@ -201,6 +200,32 @@
       last = m.index + m[0].length;
     }
     addText(el, text.slice(last));
+  }
+
+  // 앱 화면 열기 링크 — 「[이름](shouarchive://open/경로)」. 앱 안(/ask 에 올바른 app 쿼리)에서만 누를 수 있고, 그 밖에서는 이름만 글자로 보인다.
+  var SCREEN_RE = /\[([^\]\n]{1,160})\]\((shouarchive:\/\/open\/[^)\s]{1,80})\)/g;
+  var SCREEN_PATH_RE = /^[a-z]+(\/[a-z0-9-]+){0,2}$/;
+
+  function render(el, text) {
+    el.textContent = '';
+    var last = 0;
+    var m;
+    SCREEN_RE.lastIndex = 0;
+    while ((m = SCREEN_RE.exec(text)) !== null) {
+      renderPlain(el, text.slice(last, m.index));
+      var path = m[2].slice('shouarchive://open/'.length);
+      if (FULL && appVersion && SCREEN_PATH_RE.test(path)) {
+        var a = document.createElement('a');
+        a.href = 'shouarchive://open/' + path;
+        a.className = 'chat-screen-link';
+        a.textContent = m[1];
+        el.appendChild(a);
+      } else {
+        addText(el, m[1]);
+      }
+      last = m.index + m[0].length;
+    }
+    renderPlain(el, text.slice(last));
   }
 
   function make(tag, className, text) {
@@ -441,6 +466,16 @@
 
     var foot = make('div', 'chat-foot');
     foot.appendChild(make('p', 'chat-note', S.note));
+    if (FULL && appVersion) { // 앱 안(올바른 app 쿼리)에서만 — 처음 쓰는 사람을 위한 고정 질문
+      startButton = make('button', 'chat-start', S.start);
+      startButton.type = 'button';
+      startButton.addEventListener('click', function () {
+        if (busy || input.disabled) return;
+        input.value = S.startQ;
+        submit();
+      });
+      foot.appendChild(startButton);
+    }
     form = make('form', 'chat-form');
     form.noValidate = true;
     var label = make('label', 'visually-hidden', S.question);

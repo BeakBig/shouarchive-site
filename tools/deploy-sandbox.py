@@ -34,7 +34,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://shouarchive-sandbox.beakbig.com'
 LICENSE_API = 'https://license-staging.beakbig.com'
-TURNSTILE_TEST_SITEKEY = '0x4AAAAAAGm54o9eQr2IFeZL'  # 실제 Turnstile 위젯 shouarchive-chat 의 Site key(공개값 · 2026-12-09 Jin) — 운영에 켤 때 support.html 6개에도 같은 값을 넣는다
+TURNSTILE_TEST_SITEKEY = '0x4AAAAAAGm54o9eQr2lFeZL'  # 실제 Turnstile 위젯 shouarchive-chat 의 Site key(공개값 · 2026-12-09 Jin) — 운영에 켤 때 support.html 6개에도 같은 값을 넣는다
 BANNER = '''
 /* sandbox 사이트 표시 (tools/deploy-sandbox.py 가 sandbox 판에만 붙인다) */
 body::before { content: "SANDBOX — 테스트 카드로만 결제됩니다 · Test cards only"; display: block; position: sticky; top: 0; z-index: 1000;

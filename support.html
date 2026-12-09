@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="es" href="https://shouarchive.beakbig.com/es/support">
   <link rel="alternate" hreflang="x-default" href="https://shouarchive.beakbig.com/en/support">
   <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/chat.css">
 </head>
 <body>
 
@@ -54,18 +55,11 @@
         <span>보내시면 접수 확인 메일이 바로 가고, 담당자가 확인한 뒤 하루 안에 답장합니다. 문제 신고 요령은 <a href="#report">맨 아래</a>에 있습니다.</span>
       </div>
 
-      <section class="chat-box" id="ask" data-chat-sitekey="0x4AAAAAAGm54o9eQr2lFeZL" hidden>
+      <section class="chat-box" id="ask" hidden>
         <h2>물어보기</h2>
-        <p class="chat-intro">ShouArchive 에 대해 궁금한 점을 적어 보세요. 이 사이트에 공개된 내용으로만 답합니다.</p>
-        <p class="chat-note">AI 답변이라 틀릴 수 있어요 · 라이선스 키나 개인정보는 넣지 마세요</p>
-        <div class="chat-log" role="log" aria-live="polite"></div>
-        <form class="chat-form" novalidate>
-          <label class="visually-hidden" for="chat-input">질문</label>
-          <textarea id="chat-input" rows="2" maxlength="1000" placeholder="예: 환불은 어떻게 받나요?" autocomplete="off"></textarea>
-          <button class="btn" type="submit">보내기</button>
-          <div class="chat-turnstile"></div>
-        </form>
-        <p class="chat-status" role="status" hidden></p>
+        <p class="chat-intro">ShouArchive 에 대해 궁금한 점을 AI 도우미 ShouBill 에게 물어보세요. 이 사이트에 공개된 내용으로만 답합니다. 어느 페이지에서나 오른쪽 아래 버튼으로도 열 수 있어요.</p>
+        <p class="chat-note">ShouBill 은 AI 라 틀릴 수 있어요 · 라이선스 키나 개인정보는 넣지 마세요</p>
+        <button class="btn" type="button" data-chat-open aria-haspopup="dialog" aria-expanded="false">ShouBill 에게 물어보기</button>
         <p class="chat-fallback">원하는 답이 없으면 <a href="mailto:support@shouarchive.beakbig.com">support@shouarchive.beakbig.com</a> 로 보내 주세요.</p>
       </section>
 
@@ -259,7 +253,7 @@
 </footer>
 
 <script src="assets/nav.js"></script>
-<script defer src="assets/chat.js"></script>
+<script defer src="assets/chat.js" data-chat-sitekey="0x4AAAAAAGm54o9eQr2lFeZL"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

@@ -22,6 +22,7 @@
   <link rel="alternate" hreflang="es" href="https://shouarchive.beakbig.com/es/support">
   <link rel="alternate" hreflang="x-default" href="https://shouarchive.beakbig.com/en/support">
   <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/chat.css">
 </head>
 <body>
 
@@ -54,18 +55,11 @@
         <span>You get an automatic receipt right away, and a person replies within a day after reviewing it. Tips for reporting a problem are <a href="#report">at the bottom</a>.</span>
       </div>
 
-      <section class="chat-box" id="ask" data-chat-sitekey="0x4AAAAAAGm54o9eQr2lFeZL" hidden>
+      <section class="chat-box" id="ask" hidden>
         <h2>Ask</h2>
-        <p class="chat-intro">Ask about ShouArchive. Answers come only from the public pages of this site.</p>
-        <p class="chat-note">AI answers can be wrong · Please don’t enter license keys or personal information</p>
-        <div class="chat-log" role="log" aria-live="polite"></div>
-        <form class="chat-form" novalidate>
-          <label class="visually-hidden" for="chat-input">Question</label>
-          <textarea id="chat-input" rows="2" maxlength="1000" placeholder="e.g. How do I get a refund?" autocomplete="off"></textarea>
-          <button class="btn" type="submit">Send</button>
-          <div class="chat-turnstile"></div>
-        </form>
-        <p class="chat-status" role="status" hidden></p>
+        <p class="chat-intro">Ask ShouBill, the AI assistant, about ShouArchive. Answers come only from the public pages of this site. You can also open it from the button at the bottom right of any page.</p>
+        <p class="chat-note">ShouBill is an AI and can be wrong · Please don’t enter license keys or personal information</p>
+        <button class="btn" type="button" data-chat-open aria-haspopup="dialog" aria-expanded="false">Ask ShouBill</button>
         <p class="chat-fallback">Can’t find your answer? Email <a href="mailto:support@shouarchive.beakbig.com">support@shouarchive.beakbig.com</a>.</p>
       </section>
 
@@ -259,7 +253,7 @@
 </footer>
 
 <script src="../assets/nav.js"></script>
-<script defer src="../assets/chat.js"></script>
+<script defer src="../assets/chat.js" data-chat-sitekey="0x4AAAAAAGm54o9eQr2lFeZL"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

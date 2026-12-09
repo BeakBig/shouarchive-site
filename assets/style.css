@@ -666,7 +666,8 @@ button.btn:disabled { opacity: .5; cursor: default; transform: none; filter: non
   .cta p.mac-note { margin: 0 auto 16px; }
 }
 
-/* ---------- 지원 페이지 「물어보기」 챗봇 (assets/chat.js · 2026-12-09) ---------- */
+/* ---------- ShouBill 챗봇 (assets/chat.js · 2026-12-09) ---------- */
+/* 지원 페이지의 「물어보기」 칸 — 버튼이 오른쪽 아래 대화 창을 연다. 떠 있는 버튼 · 창의 CSS 는 assets/chat.css(홈은 다른 디자인 시스템이라 따로) */
 .chat-box {
   border: 1px solid var(--line);
   background: var(--surface);
@@ -678,29 +679,4 @@ button.btn:disabled { opacity: .5; cursor: default; transform: none; filter: non
 .chat-box h2 { margin: 0 0 6px; font-size: 20px; }
 .chat-box .chat-intro { margin: 0 0 6px; color: var(--muted); }
 .chat-box .chat-note { margin: 0 0 12px; font-size: 13.5px; color: var(--muted); }
-.chat-log { max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-.chat-log:empty { display: none; }
-.chat-msg { max-width: 92%; padding: 10px 14px; border-radius: 12px; background: var(--bg-alt); border: 1px solid var(--line); }
-.chat-msg.chat-user { align-self: flex-end; background: var(--accent-soft); }
-.chat-msg.chat-error { border-color: var(--orange); }
-.chat-who { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
-.chat-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
-.chat-text:empty::after { content: "…"; color: var(--muted); }
-.chat-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin: 14px 0 6px; }
-.chat-form textarea {
-  flex: 1 1 280px;
-  min-width: 0;
-  font: inherit;
-  font-size: 15px;
-  color: var(--text);
-  background: var(--surface);
-  padding: 11px 14px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  resize: vertical;
-}
-.chat-form textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.chat-status { margin: 4px 0; font-size: 13.5px; color: var(--muted); }
-.chat-fallback { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
-.chat-turnstile { flex-basis: 100%; }
-.chat-turnstile:empty { display: none; }
+.chat-box .chat-fallback { margin: 12px 0 0; font-size: 14px; color: var(--muted); }

@@ -41,8 +41,8 @@ A workflow can have tags (up to 8; letters, digits and _ - . only), added with t
 ## Run with Values…
 "Run with Values…" on a workflow runs it once with version, build number, "What to Test", release notes and variables for Run Command nodes. The values saved in the workflow do not change, and empty fields use the workflow's values. It never asks questions in the middle of a run, so runs without a person (messenger approval, triggers) work too.
 
-## Confirmation before a run ("Ask before running" and "Continue after review")
-- Each node can have "Ask before running"; by default it is off for runs you start by hand. When it asks, the run pauses at that node until someone presses "Continue after review" in the app's Workflows screen, or approves from a messenger. The first answer counts and it is recorded who answered and when.
+## Confirmation before a run ("Ask before running" and "Confirm and Continue")
+- Each node can have "Ask before running"; by default it is off for runs you start by hand. When it asks, the run pauses at that node until someone presses "Confirm and Continue" in the app's Workflows screen, or approves from a messenger. The first answer counts and it is recorded who answered and when.
 - Runs started by a trigger (schedule, commit, tag) always wait for confirmation before uploads and TestFlight (and Run Command); Submit for Review, an external TestFlight group and a Google Play production track always ask. An internal TestFlight upload can skip confirmation only if the node's internal option and the trigger's "internal tests without approval" option are both on.
 - If nobody answers within the waiting time (messenger approval setting, default 1 hour, between 15 minutes and 24 hours), the run stops. Nothing is uploaded without a person.
 
@@ -57,7 +57,7 @@ Schedule, branch new commit and tag triggers run without anyone pressing a butto
 ## Messengers: results, approvals, chat commands
 Set up under Tools › CI/CD. "Turn On CI/CD" must be on for messengers to work.
 - Result notices: when a run succeeds, fails, stops, or waits for confirmation you get a Mac notification and optionally a Slack or Discord webhook message or a Telegram bot message. They hold a summary only (workflow, trigger, time, result or the failing node in plain words); no raw logs and no file paths.
-- Messenger approval: when a run waits for confirmation, Approve and Reject buttons go to Slack, Discord or Telegram, and only a configured approver's first answer counts. The Mac connects outward to the messenger; there is no public server or open port. Slack needs a bot token and an app token (Socket Mode), Discord a bot token, Telegram a bot and chat. Each messenger has a "How to get this" guide in the app, and the app can find channels and approver ids for you.
+- Messenger approval: when a run waits for confirmation, Approve and Reject buttons go to Slack, Discord or Telegram, and only a configured approver's first answer counts. The Mac connects outward to the messenger; there is no public server or open port. Slack needs a bot token and an app token (Socket Mode), Discord a bot token, Telegram a bot and chat. Each messenger has a "How to Get These" guide in the app, and the app can find channels and approver ids for you.
 - Chat command: while CI/CD is on, send /shouarchive in Slack or Discord, or /run in Telegram, to get the runnable workflows as buttons. Pressing one runs it on this Mac, the result comes back as a notice, only approvers can use it, and nodes with "Ask before running" still ask.
 - Tokens and webhook addresses are stored in the Mac keychain.
 

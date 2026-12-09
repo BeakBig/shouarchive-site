@@ -39,7 +39,7 @@ PAGES = [
     ('en/changelog.html', '/en/changelog', 'Changelog (latest versions only)'),
 ]
 KNOWLEDGE_DIR = os.path.join(ROOT, 'chat-knowledge')
-KNOWLEDGE_ORDER = ['mcp.md', 'mcp-tools.generated.md', 'workflows.md']  # 목록에 없는 새 파일은 뒤에 이름순으로
+KNOWLEDGE_ORDER = ['mcp.md', 'mcp-tools.generated.md', 'workflows.md', 'getting-started.md', 'ui-names.generated.md', 'app-links.generated.md']  # 목록에 없는 새 파일은 뒤에 이름순으로
 CHANGELOG_VERSIONS = 5
 SKIP_TAGS = {'script', 'style', 'header', 'footer', 'nav', 'select', 'svg', 'noscript', 'head'}
 VOID = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col', 'area', 'base', 'embed', 'track', 'param'}

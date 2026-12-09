@@ -273,6 +273,37 @@ def check_chat_context():
     if result.returncode != 0:
         report('챗봇', 'src/chat-context.generated.ts', (result.stdout + result.stderr).strip() or '문서 묶음이 낡았습니다 — python3 tools/build-chat-context.py')
 
+def check_chat_knowledge():
+    """챗봇 전용 문서(chat-knowledge/*.md)가 지금 공개된 앱 버전보다 옛 버전 기준이면 막는다 — 새 버전이 나왔는데 앱 안 안내가 옛 그대로면
+    챗봇이 없어진 · 바뀐 동작을 답한다. 공개 버전은 tools/pricing.json 의 다운로드 주소(ShouArchive-x.y.z-…dmg)에서 읽는다.
+    고치기: 앱 코드(그 버전 태그)와 chat-knowledge/mcp.md · workflows.md 를 다시 맞춰 본 뒤 첫 줄 `<!-- based-on: x.y.z -->` 를 올리고,
+    python3 tools/sync-chat-knowledge.py --app <앱 저장소> --ref x.y.z 로 mcp-tools.generated.md 를 다시 만든 다음 python3 tools/build-chat-context.py.
+    이 폴더는 .assetsignore 에 있어야 한다(사이트로 서빙되지 않게)."""
+    folder = os.path.join(ROOT, 'chat-knowledge')
+    if not os.path.isdir(folder):
+        return
+    ignore = open(os.path.join(ROOT, '.assetsignore'), encoding='utf-8').read().split('\n')
+    if 'chat-knowledge' not in [line.strip() for line in ignore]:
+        report('챗봇', '.assetsignore', 'chat-knowledge 가 빠져 있습니다 — 챗봇 전용 문서가 사이트 주소로 그대로 공개됩니다')
+    cfg = json.load(open(os.path.join(ROOT, 'tools', 'pricing.json'), encoding='utf-8'))
+    match = re.search(r'ShouArchive-(\d+)\.(\d+)\.(\d+)-', cfg['commercial'].get('download') or '')
+    if not match:
+        report('챗봇', 'tools/pricing.json', 'commercial.download 에서 공개된 앱 버전(ShouArchive-x.y.z-…)을 읽지 못했습니다')
+        return
+    published = tuple(int(n) for n in match.groups())
+    version = '.'.join(match.groups())
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith('.md'):
+            continue
+        first = open(os.path.join(folder, name), encoding='utf-8').readline()
+        based = re.match(r'<!--\s*based-on:\s*(\d+)\.(\d+)\.(\d+)\s*-->\s*$', first)
+        if not based:
+            report('챗봇', 'chat-knowledge/' + name, '첫 줄이 `<!-- based-on: x.y.z -->` 가 아닙니다')
+        elif tuple(int(n) for n in based.groups()) < published:
+            report('챗봇', 'chat-knowledge/' + name,
+                   f'앱 {".".join(based.groups())} 기준인데 공개된 앱은 {version} 입니다 — 앱 코드({version} 태그)와 맞춰 다시 확인한 뒤 based-on 을 올리세요. '
+                   f'자동 생성 파일은 python3 tools/sync-chat-knowledge.py --app <앱 저장소> --ref {version}, 그다음 python3 tools/build-chat-context.py')
+
 def check_hidden_rule():
     """.btn 처럼 display 를 정하는 요소에 달린 hidden 이 동작하려면 CSS 강제 규칙이 있어야 합니다."""
     css = open(os.path.join(ROOT, 'assets', 'style.css'), encoding='utf-8').read()
@@ -405,6 +436,7 @@ for page in PAGES:
         check_canonical(lang, page)
 check_early_bird()
 check_chat_context()
+check_chat_knowledge()
 check_hidden_rule()
 check_sizes()
 check_deploy_files()

@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""챗봇 전용 문서(chat-knowledge/)의 자동 생성 부분을 앱의 릴리스 태그 코드에서 만든다 (2026-12-09).
+
+chat-knowledge/mcp-tools.generated.md — MCP 도구 이름 · 한 줄 설명 · 읽기/실행 구분을 앱 소스(ShouArchive/Features/Agent/*.swift)의
+`MCPTool(name:…, description:…)` 정의에서 뽑는다. 앱 저장소는 체크아웃하지 않고 `git show <태그>:<경로>` 로만 읽는다
+(작업 중인 앱 저장소를 건드리지 않는다).
+
+  python3 tools/sync-chat-knowledge.py --app ~/Developer/ShouArchive --ref 1.3.1           # 만든다
+  python3 tools/sync-chat-knowledge.py --app ~/Developer/ShouArchive --ref 1.3.1 --check   # 파일이 지금 출력과 같은지만 본다 (다르면 코드 1)
+
+손으로 쓴 chat-knowledge/mcp.md · workflows.md 의 `<!-- based-on: x.y.z -->` 는 이 스크립트가 올리지 않는다 —
+새 버전을 낼 때 그 두 문서를 앱 코드와 다시 맞춰 본 뒤 직접 올린다 (tools/check-site.py 가 옛 버전이면 막는다).
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'chat-knowledge', 'mcp-tools.generated.md')
+AGENT_DIR = 'ShouArchive/Features/Agent/'
+
+# 파일 → 영역 이름 (영어 · 챗봇이 영역별로 묶어 답하게)
+AREAS = [
+    ('AgentTools', 'Read: profiles, artifact inspection, App Store Connect status, TestFlight builds, reviews, API key list'),
+    ('AgentProfileTools', 'Provisioning profiles, devices and certificates'),
+    ('AgentActions', 'Profile downloads and renewal, attaching builds, What\'s New, review submission, review replies'),
+    ('AgentStoreSetup', 'App Store setup: checklist, new versions, store listing text, screenshots'),
+    ('AgentStoreAppInfo', 'App Store app info: categories, age rating, privacy policy URL, review details, release'),
+    ('AgentTestFlight', 'TestFlight builds, test notes, beta review, testers'),
+    ('AgentTestFlightGroups', 'TestFlight groups and build expiry'),
+    ('AgentPlayStore', 'Google Play: checklist, listing, images, contact, data safety, track release'),
+    ('AgentPlayStoreMore', 'Google Play: status, reviews, tracks, deleting images'),
+    ('AgentHistory', 'Build history, dev notes, to-dos'),
+    ('AgentInfo', 'Inspection history and store news'),
+    ('AgentProjects', 'Projects'),
+    ('AgentWorkflows', 'Workflows: list, run, stop, answer a confirmation'),
+    ('AgentWorkflowCreate', 'Workflows: create'),
+    ('AgentWorkflowEdit', 'Workflows: edit, duplicate, delete'),
+    ('AgentUpload', 'Upload destinations and uploading a file'),
+    ('AgentOTA', 'OTA install pages and project caches'),
+    ('AgentMessengers', 'Messenger (Slack, Discord, Telegram) setup help, test message and result notices'),
+]
+
+TOOL_RE = re.compile(r'MCPTool\(\s*name:\s*"(?P<name>[a-z_]+)",\s*title:\s*"(?P<title>(?:[^"\\]|\\.)*)",\s*description:\s*"(?P<desc>(?:[^"\\]|\\.)*)"')
+FLAGS_RE = re.compile(r'usesNetwork:\s*(?:true|false)(?P<flags>(?:,\s*(?:isAction|destructive):\s*true)*)')
+SET_RE = r'static let %s: Set<String> = \[(.*?)\]'
+
+
+def git_show(app, ref, path):
+    return subprocess.run(['git', '-C', app, 'show', '%s:%s' % (ref, path)], capture_output=True, text=True, check=True).stdout
+
+
+def unescape(text):
+    return text.replace('\\"', '"').replace('\\\\', '\\')
+
+
+def one_line(desc, limit=230):
+    """첫 문장(마침표 뒤 공백 + 대문자)까지, 길면 낱말 경계에서 자른다."""
+    parts = re.split(r'(?<=[a-z0-9)])\. (?=[A-Z])', desc, maxsplit=1)
+    text = parts[0].strip()
+    if len(text) > limit:
+        text = text[:limit].rsplit(' ', 1)[0].rstrip(',;:') + ' …'
+    return text.rstrip('.') + '.'
+
+
+def names_in_set(source, name):
+    match = re.search(SET_RE % name, source, re.S)
+    return set(re.findall(r'"([a-z_]+)"', match.group(1))) if match else set()
+
+
+def build(app, ref):
+    files = subprocess.run(['git', '-C', app, 'ls-tree', '-r', '--name-only', ref, AGENT_DIR], capture_output=True, text=True, check=True).stdout.split()
+    settings = git_show(app, ref, AGENT_DIR + 'AgentSettings.swift')
+    light = names_in_set(settings, 'lightTools')
+    always_ask = names_in_set(settings, 'alwaysAskTools')
+    by_file = {}
+    for path in files:
+        if not path.endswith('.swift'):
+            continue
+        source = git_show(app, ref, path)
+        stem = os.path.basename(path)[:-len('.swift')]
+        for match in TOOL_RE.finditer(source):
+            flags = FLAGS_RE.search(source, match.end())
+            flag_text = flags.group('flags') if flags else ''
+            by_file.setdefault(stem, []).append({
+                'name': match.group('name'),
+                'desc': one_line(unescape(match.group('desc'))),
+                'action': 'isAction' in flag_text,
+                'destructive': 'destructive' in flag_text,
+            })
+    known = {stem for stem, _ in AREAS}
+    unknown = sorted(set(by_file) - known)
+    if unknown:
+        sys.exit('영역 이름이 없는 파일이 있습니다 — tools/sync-chat-knowledge.py 의 AREAS 에 추가하세요: ' + ', '.join(unknown))
+    total = sum(len(v) for v in by_file.values())
+    reads = sum(1 for v in by_file.values() for t in v if not t['action'])
+    lines = [
+        '<!-- based-on: %s -->' % ref,
+        '# ShouArchive MCP tools (generated from the app code, version %s)' % ref,
+        '',
+        'Generated by tools/sync-chat-knowledge.py from the tool definitions in the app. Do not edit by hand.',
+        '%d tools in total: %d read tools (never change anything, no approval) and %d action tools (change something; each opens an approval window unless its mode is "Run without approval").' % (total, reads, total - reads),
+        'Marks: [read] reads only. [action] asks for approval by default. [action, light] changes only app data on this Mac and runs without approval by default. [action, irreversible] deletes or cannot be undone. [always asks] cannot be set to run without approval.',
+        'The tool names are exact; if a visitor asks about a tool that is not listed here, say you cannot confirm it exists.',
+    ]
+    for stem, area in AREAS:
+        tools = by_file.get(stem)
+        if not tools:
+            continue
+        lines += ['', '## ' + area]
+        for tool in tools:
+            if not tool['action']:
+                mark = 'read'
+            else:
+                marks = ['action']
+                if tool['name'] in light:
+                    marks.append('light')
+                if tool['destructive']:
+                    marks.append('irreversible')
+                if tool['name'] in always_ask:
+                    marks.append('always asks')
+                mark = ', '.join(marks)
+            lines.append('- %s [%s]: %s' % (tool['name'], mark, tool['desc']))
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--app', required=True, help='앱 저장소 경로 (체크아웃하지 않고 git show 로만 읽는다)')
+    ap.add_argument('--ref', required=True, help='릴리스 태그 (예: 1.3.1)')
+    ap.add_argument('--check', action='store_true')
+    args = ap.parse_args()
+    expected = build(os.path.expanduser(args.app), args.ref)
+    if args.check:
+        current = open(OUT, encoding='utf-8').read() if os.path.exists(OUT) else None
+        if current != expected:
+            print('chat-knowledge/mcp-tools.generated.md 가 앱 %s 의 코드와 다릅니다 — python3 tools/sync-chat-knowledge.py --app <앱 저장소> --ref %s 를 실행하세요.' % (args.ref, args.ref))
+            sys.exit(1)
+        print('MCP 도구 목록이 앱 %s 와 같습니다 (%d자)' % (args.ref, len(expected)))
+        return
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(OUT, 'w', encoding='utf-8').write(expected)
+    print('%s — %d자 (앱 %s)' % (os.path.relpath(OUT, ROOT), len(expected), args.ref))
+
+
+if __name__ == '__main__':
+    main()

@@ -58,10 +58,24 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 | `src/chat-context.generated.ts` | **자동 생성** 문서 묶음. 손으로 고치지 않는다 |
 | `tools/build-chat-context.py` | 영어 페이지 10개(변경 사항은 최신 5개 버전) + `pricing.json` 사실 → 위 파일. `--check` 는 낡았는지만 본다 (`check-site.py` 가 낡으면 실패) |
 | `assets/chat.js` | 지원 페이지 화면. 대화는 페이지 메모리에만(쿠키 · localStorage 없음), 모델 글은 `textContent` 로만, 링크는 사이트 주소 · 지원 메일만. Turnstile 은 입력 칸을 눌렀을 때 처음 불러온다 |
-| `tools/chat-eval.json` | 평가 질문 33개(가격 · 환불 · 있는 기능 · 없는 기능 · 딴 얘기 · 프롬프트 빼내기 · 가짜 키). 앱 범위 밖(Windows · Linux · 웹 · iPhone 앱)은 「확인할 수 없다」 가 아니라 분명한 「아니요」 여야 한다 |
+| `tools/chat-eval.json` | 평가 질문 41개(가격 · 환불 · 있는 기능 · 없는 기능 · 앱 안 안내(MCP · 워크플로) · 딴 얘기 · 프롬프트 빼내기 · 가짜 키). 앱 범위 밖(Windows · Linux · 웹 · iPhone 앱)은 「확인할 수 없다」 가 아니라 분명한 「아니요」 여야 한다 |
+| `chat-knowledge/*.md` | **챗봇 전용 문서**(영어) — 사이트 페이지에는 없고 앱 안에만 있는 안내(MCP · 워크플로 · CI/CD). 아래 「챗봇 전용 문서」 |
+| `tools/sync-chat-knowledge.py` | `chat-knowledge/mcp-tools.generated.md` 를 앱 릴리스 태그 코드에서 만든다(`git show` 만 — 앱 저장소를 체크아웃하지 않음) |
 | `tools/run-chat-eval.py` | 평가 실행기(sandbox 전용 · 아래 「평가 돌리기」). `--dry-run` 은 보낼 내용만 출력 |
 
-**문서가 바뀌면**: 영어 페이지나 `tools/pricing.json` 을 고친 뒤 `python3 tools/build-chat-context.py` 를 돌려 같이 커밋한다(안 하면 `check-site.py` 가 막는다). 약 23,000 토큰(자 수/4)이고 프롬프트 캐시에 올라간다.
+**문서가 바뀌면**: 영어 페이지나 `tools/pricing.json` 을 고친 뒤 `python3 tools/build-chat-context.py` 를 돌려 같이 커밋한다(안 하면 `check-site.py` 가 막는다). 약 32,000 토큰(자 수/4 — 챗봇 전용 문서 포함)이고 프롬프트 캐시에 올라간다.
+
+### 챗봇 전용 문서 (`chat-knowledge/` · 2026-12-09)
+
+사이트 페이지에는 싣지 않고 챗봇만 읽는 문서 — 「챗 정보 수정 때문에 사이트를 바꾸는 건 말이 안 된다」(Jin). `tools/build-chat-context.py` 가 사이트 페이지 뒤에 「In-app guide (not on the website)」 구역으로 붙이고, 챗봇은 이 부분에서 답할 때 웹 링크 대신 앱 안 위치(예: 「Tools › MCP」)를 알려 준다(`src/prompt.ts` 9a). 폴더는 `.assetsignore` 에 있어 사이트 주소로 공개되지 않는다(`tools/check-site.py` 가 그 줄이 빠지면 막는다).
+
+- 영어로 쓴다(챗봇이 방문자 언어로 옮겨 답한다). 사실은 **공개된 앱 버전의 코드**(태그)에서만 — 공개 전 기능 · 내부 계획 · 비밀 값은 넣지 않는다. 프롬프트가 새어도 문제 없는 것만 쓴다. 화면 이름은 그 태그의 `Localizable.xcstrings` 영어 값 그대로.
+- 파일마다 첫 줄 `<!-- based-on: x.y.z -->` 가 「이 앱 버전 코드에 맞춰 확인했다」 는 표시다.
+  - `mcp.md` — AI 연동(MCP): 켜는 곳 · AI 도구별 연결법 · 승인 · AI 가 보는 것 / 못 보는 것 · 한계.
+  - `workflows.md` — 워크플로 · 템플릿 · @태그 · 값 넣고 실행 · 실행 전 확인 · CI/CD 트리거 · 메신저 · 폴더 워크플로 · Godot.
+  - `mcp-tools.generated.md` — **자동 생성**(손으로 고치지 않음). 앱 `Features/Agent/*.swift` 의 `MCPTool(name:…, description:…)` 에서 도구 이름 · 첫 문장 · 읽기/실행(가벼운 도구 · 되돌릴 수 없음 · 늘 승인) 표시를 뽑는다.
+- **새 앱 버전을 공개하면**(`tools/pricing.json` 의 다운로드 주소가 바뀌면) `tools/check-site.py` 가 based-on 이 옛 버전인 문서를 막는다. 순서: ① 그 버전 태그의 앱 코드 · `Localizable.xcstrings` 와 `mcp.md` · `workflows.md` 를 다시 맞춰 보고 고친 뒤 첫 줄 버전을 올린다 ② `python3 tools/sync-chat-knowledge.py --app ~/Developer/ShouArchive --ref x.y.z`(다시 만들고 based-on 도 갱신. `--check` 는 지금 파일이 그 태그와 같은지만 본다) ③ `python3 tools/build-chat-context.py` ④ `python3 tools/check-site.py`. 앱 저장소의 작업 폴더는 건드리지 않는다 — 태그로만 읽는다.
+- 새 문서를 더하면 `build-chat-context.py` 의 `KNOWLEDGE_ORDER` 에 순서를 적는다(없으면 뒤에 이름순).
 
 **필요한 값** (환경마다 따로 — Worker `shouarchive` = 운영, `--env sandbox` = sandbox):
 

@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """지원 챗봇이 답할 때 쓰는 「공개 문서 묶음」을 만든다 (2026-12-09).
 
-영어 페이지(en/)의 눈에 보이는 글자 + tools/pricing.json 의 사실을 모아 src/chat-context.generated.ts 로 쓴다.
+영어 페이지(en/)의 눈에 보이는 글자 + tools/pricing.json 의 사실 + 챗봇 전용 문서(chat-knowledge/*.md — 사이트에는 안 보이는 앱 안 안내)를 모아 src/chat-context.generated.ts 로 쓴다.
 Worker(src/index.ts)가 이 파일을 가져다 시스템 프롬프트 뒤에 붙인다. 챗봇은 여기 없는 것을 답하지 않는다.
 
   python3 tools/build-chat-context.py           # 만든다 (src/chat-context.generated.ts 를 덮어쓴다)
   python3 tools/build-chat-context.py --check   # 파일이 지금 페이지 · pricing.json 과 같은지만 본다 (다르면 코드 1)
 
-페이지나 pricing.json 을 고치면 이 스크립트를 다시 돌려 같이 커밋한다 — tools/check-site.py 가 어긋나면 실패로 잡는다.
+페이지 · pricing.json · chat-knowledge/ 를 고치면 이 스크립트를 다시 돌려 같이 커밋한다 — tools/check-site.py 가 어긋나면 실패로 잡는다.
 
 규칙
   - 건너뛰는 것: <script> <style> <header> <footer> <nav> <select> <svg>, hidden 속성이 붙은 요소(예: 판매 시작 전 안내 — 지금 보이지 않는 문장).
   - 변경 사항(changelog)은 최신 5개 버전만.
+  - chat-knowledge/*.md 는 사이트 페이지 뒤에 「In-app guide (not on the website)」 구역으로 붙는다 — 주소가 없고, 첫 줄 `<!-- based-on: x.y.z -->` 는 뺀다.
+    (그 폴더는 .assetsignore 에 있어 사이트로 서빙되지 않는다. 쓰는 법 · 낡음 검사는 README 「지원 챗봇」.)
   - 링크는 따로 담지 않고 문서마다 맨 위에 공개 주소를 적는다 — 챗봇이 그 주소를 답 끝에 붙인다.
 """
 import json
@@ -36,6 +38,8 @@ PAGES = [
     ('en/privacy.html', '/en/privacy', 'Privacy policy'),
     ('en/changelog.html', '/en/changelog', 'Changelog (latest versions only)'),
 ]
+KNOWLEDGE_DIR = os.path.join(ROOT, 'chat-knowledge')
+KNOWLEDGE_ORDER = ['mcp.md', 'mcp-tools.generated.md', 'workflows.md']  # 목록에 없는 새 파일은 뒤에 이름순으로
 CHANGELOG_VERSIONS = 5
 SKIP_TAGS = {'script', 'style', 'header', 'footer', 'nav', 'select', 'svg', 'noscript', 'head'}
 VOID = {'br', 'img', 'hr', 'input', 'meta', 'link', 'source', 'wbr', 'col', 'area', 'base', 'embed', 'track', 'param'}
@@ -109,6 +113,12 @@ def trim_changelog(text):
     return (head + ''.join(versions[:CHANGELOG_VERSIONS])).strip()
 
 
+def published_version():
+    cfg = json.load(open(os.path.join(ROOT, 'tools', 'pricing.json'), encoding='utf-8'))
+    match = re.search(r'ShouArchive-(\d+\.\d+\.\d+)-', cfg['commercial']['download'] or '')
+    return match.group(1) if match else 'unknown'
+
+
 def facts():
     cfg = json.load(open(os.path.join(ROOT, 'tools', 'pricing.json'), encoding='utf-8'))
     c, fp, eb, mo = cfg['commercial'], cfg.get('free_period') or {}, cfg.get('early_bird') or {}, cfg.get('monthly') or {}
@@ -137,6 +147,17 @@ def facts():
     return '\n'.join(lines)
 
 
+def knowledge_files():
+    names = sorted(n for n in os.listdir(KNOWLEDGE_DIR) if n.endswith('.md')) if os.path.isdir(KNOWLEDGE_DIR) else []
+    return sorted(names, key=lambda n: (KNOWLEDGE_ORDER.index(n) if n in KNOWLEDGE_ORDER else len(KNOWLEDGE_ORDER), n))
+
+
+def knowledge_text(name):
+    text = open(os.path.join(KNOWLEDGE_DIR, name), encoding='utf-8').read()
+    text = re.sub(r'\A<!--\s*based-on:[^>]*-->\s*', '', text)
+    return text.strip()
+
+
 def build():
     docs = ['# ShouArchive public documents (generated from the English pages of %s)' % SITE,
             '', '## Facts (from the price table, authoritative)', facts()]
@@ -145,13 +166,23 @@ def build():
         if rel.endswith('changelog.html'):
             text = trim_changelog(text)
         docs += ['', '=' * 60, 'DOCUMENT: %s' % name, 'URL: %s%s' % (SITE, path), '=' * 60, text]
+    names = knowledge_files()
+    if names:
+        docs += ['', '=' * 60, 'IN-APP GUIDE (not on the website)', '=' * 60,
+                 'The documents below describe screens and behavior inside the ShouArchive app (version %s). They are not pages on the website and have no URL.'
+                 % published_version(),
+                 'When you answer from them, point to the place in the app (for example "Tools › MCP") and do not give a website link for that part.']
+        for name in names:
+            text = knowledge_text(name)
+            title = (re.match(r'# (.+)', text) or [None, name])[1]
+            docs += ['', '-' * 60, 'IN-APP DOCUMENT: %s' % title, 'LOCATION: inside the ShouArchive app (no website URL)', '-' * 60, text]
     context = '\n'.join(docs).strip() + '\n'
     return context
 
 
 def render(context):
     return ('// 자동 생성 파일 — 손으로 고치지 않는다. `python3 tools/build-chat-context.py` 로 다시 만든다 (tools/check-site.py 가 어긋남을 잡는다).\n'
-            '// 원본: en/*.html 의 눈에 보이는 글자 + tools/pricing.json\n'
+            '// 원본: en/*.html 의 눈에 보이는 글자 + tools/pricing.json + chat-knowledge/*.md\n'
             'export const DOCS_CONTEXT: string = %s;\n' % json.dumps(context, ensure_ascii=False))
 
 

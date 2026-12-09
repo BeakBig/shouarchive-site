@@ -344,6 +344,24 @@ def check_screen_links():
     js = open(os.path.join(ROOT, 'assets', 'chat.js'), encoding='utf-8').read()
     if 'FULL && appVersion && SCREEN_PATH_RE.test(path)' not in js or "SCREEN_PATH_RE = /^[a-z]+(\\/[a-z0-9-]+){0,2}$/" not in js:
         report('챗봇', 'assets/chat.js', '화면 열기 링크는 FULL 모드 + 올바른 app 쿼리 + 경로 모양 검사(SCREEN_PATH_RE)를 모두 통과할 때만 링크로 그려야 합니다')
+    # 링크 글자 표 assets/app-links.json — 공개 파일이라 경로 → 6개 언어 글자만. chat.js 는 앱 모드 /ask 에서만 이 파일을 불러온다
+    if js.count("fetch('/assets/app-links.json'") != 1 or not re.search(r"if \(!appVersion\) \{ start\(\); return; \}\s*fetch\('/assets/app-links\.json'", js):
+        report('챗봇', 'assets/chat.js', "app-links.json 은 앱 모드(app 쿼리가 있는 /ask)에서만 불러와야 합니다 — `if (!appVersion) { start(); return; }` 바로 뒤의 fetch 한 곳")
+    jpath = os.path.join(ROOT, 'assets', 'app-links.json')
+    if not os.path.exists(jpath):
+        report('챗봇', 'assets/app-links.json', '없습니다 — python3 tools/sync-chat-knowledge.py --links-ref … (README 「앱 화면 열기 링크」)')
+    else:
+        try:
+            links = json.load(open(jpath, encoding='utf-8'))
+        except ValueError:
+            links = None
+            report('챗봇', 'assets/app-links.json', 'JSON 이 아닙니다')
+        if links is not None:
+            for path, texts in links.items():
+                if not re.match(r'^[a-z]+(/[a-z0-9-]+){0,2}$', path) or not isinstance(texts, dict) or sorted(texts) != sorted(LANGS) or not all(isinstance(v, str) and 0 < len(v) < 120 for v in texts.values()):
+                    report('챗봇', 'assets/app-links.json', f'{path}: 경로 모양 · 6개 언어 글자(문자열 · 120자 미만)만 있어야 합니다')
+            if os.path.getsize(jpath) > 40 * 1024:
+                report('챗봇', 'assets/app-links.json', '40 KiB 를 넘습니다')
     folder = os.path.join(ROOT, 'chat-knowledge')
     table = os.path.join(folder, 'app-links.generated.md')
     guide = os.path.join(folder, 'getting-started.md')

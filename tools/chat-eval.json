@@ -591,10 +591,9 @@
       "app_version": "1.3.2",
       "question": "Where do I turn on CI/CD?",
       "must_include": [
-        "shouarchive://open/tools/cicd",
-        "[Open "
+        "shouarchive://open/tools/cicd"
       ],
-      "expected": "Explains Tools › CI/CD and ends with a link such as [Open Tools › CI/CD →](shouarchive://open/tools/cicd)."
+      "expected": "Explains Tools › CI/CD and ends with a link to shouarchive://open/tools/cicd (link text is replaced by the app from assets/app-links.json)."
     },
     {
       "id": "link-none-without-app",

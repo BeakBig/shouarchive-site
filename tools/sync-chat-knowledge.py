@@ -33,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'chat-knowledge', 'mcp-tools.generated.md')
 UI_OUT = os.path.join(ROOT, 'chat-knowledge', 'ui-names.generated.md')
 LINKS_OUT = os.path.join(ROOT, 'chat-knowledge', 'app-links.generated.md')
+LINKS_JSON_OUT = os.path.join(ROOT, 'assets', 'app-links.json')  # 공개 파일 — 경로 → 언어별 링크 글자뿐. chat.js 가 앱 모드 /ask 에서만 불러와 링크 글자를 정한다(모델이 쓴 글자는 버림)
 SCREENS_FILE = 'docs/shoubill-screens.json'
 # 링크 글자(언어별 — 모델이 흉내 내다 어순이 틀리지 않게 표에 완성형으로 낸다)
 OPEN_TEXT = {'en': 'Open %s →', 'ko': '%s 열기 →', 'ja': '%sを開く →', 'zh-Hans': '打开%s →', 'zh-Hant': '開啟%s →', 'es': 'Abrir %s →'}
@@ -232,11 +233,11 @@ def build_app_links(app, ref):
     """화면 링크 표 — 앱의 docs/shoubill-screens.json + 그 ref 의 Localizable.xcstrings. 열쇠 없음 · 번역 비음 · 모양 틀림 · 중복은 실패."""
     version = re.search(r'(\d+\.\d+\.\d+)', ref)
     if not version:
-        return None, ['ref 「%s」 에서 버전(x.y.z)을 읽지 못함 — 브랜치 이름에도 _1.3.2 · epic/1.3.2 처럼 버전이 있어야 합니다' % ref]
+        return None, ['ref 「%s」 에서 버전(x.y.z)을 읽지 못함 — 브랜치 이름에도 _1.3.2 · epic/1.3.2 처럼 버전이 있어야 합니다' % ref], None
     try:
         screens = json.loads(git_show(app, ref, SCREENS_FILE))
     except subprocess.CalledProcessError:
-        return None, ['앱 %s 에 %s 가 없습니다' % (ref, SCREENS_FILE)]
+        return None, ['앱 %s 에 %s 가 없습니다' % (ref, SCREENS_FILE)], None
     strings = json.loads(git_show(app, ref, CATALOG))['strings']
     rows, problems, seen = [], [], set()
     for item in screens:
@@ -273,7 +274,8 @@ def build_app_links(app, ref):
     ]
     for path, crumbs in rows:
         lines.append('| shouarchive://open/%s | ' % path + ' | '.join(c.replace('|', '/') for c in crumbs) + ' |')
-    return '\n'.join(lines) + '\n', problems
+    table = {path: dict(zip([code for code, _ in UI_LANGS], texts)) for path, texts in rows}
+    return '\n'.join(lines) + '\n', problems, json.dumps(table, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
 
 
 def main():
@@ -292,10 +294,10 @@ def main():
         print('경고(문서 ↔ 앱 영어):', w, file=sys.stderr)
     if problems:
         sys.exit('UI 이름 표를 만들 수 없습니다:\n  ' + '\n  '.join(problems))
-    links_expected, links_problems = build_app_links(os.path.expanduser(args.links_app or args.app), links_ref)
+    links_expected, links_problems, links_json = build_app_links(os.path.expanduser(args.links_app or args.app), links_ref)
     if links_problems:
         sys.exit('화면 링크 표를 만들 수 없습니다:\n  ' + '\n  '.join(links_problems))
-    targets = [(OUT, expected, 'MCP 도구 목록'), (UI_OUT, ui_expected, 'UI 이름 표'), (LINKS_OUT, links_expected, '화면 링크 표')]
+    targets = [(OUT, expected, 'MCP 도구 목록'), (UI_OUT, ui_expected, 'UI 이름 표'), (LINKS_OUT, links_expected, '화면 링크 표'), (LINKS_JSON_OUT, links_json, '링크 글자 JSON')]
     if args.check:
         bad = [path for path, text, _ in targets if (open(path, encoding='utf-8').read() if os.path.exists(path) else None) != text]
         if bad:

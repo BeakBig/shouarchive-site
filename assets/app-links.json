@@ -1,0 +1,210 @@
+{
+ "dashboard": {
+  "en": "Open Dashboard →",
+  "es": "Abrir Panel →",
+  "ja": "ダッシュボードを開く →",
+  "ko": "대시보드 열기 →",
+  "zh-Hans": "打开仪表盘 →",
+  "zh-Hant": "開啟儀表板 →"
+ },
+ "inspect": {
+  "en": "Open Inspect →",
+  "es": "Abrir Inspeccionar →",
+  "ja": "検査を開く →",
+  "ko": "검사 열기 →",
+  "zh-Hans": "打开检查 →",
+  "zh-Hant": "開啟檢查 →"
+ },
+ "news": {
+  "en": "Open News →",
+  "es": "Abrir Noticias →",
+  "ja": "ニュースを開く →",
+  "ko": "소식 열기 →",
+  "zh-Hans": "打开资讯 →",
+  "zh-Hant": "開啟資訊 →"
+ },
+ "plans": {
+  "en": "Open Plans →",
+  "es": "Abrir Planes →",
+  "ja": "計画を開く →",
+  "ko": "계획 열기 →",
+  "zh-Hans": "打开计划 →",
+  "zh-Hant": "開啟計畫 →"
+ },
+ "plans/kanban": {
+  "en": "Open Plans › Kanban →",
+  "es": "Abrir Planes › Kanban →",
+  "ja": "計画 › カンバンを開く →",
+  "ko": "계획 › 칸반보드 열기 →",
+  "zh-Hans": "打开计划 › 看板 →",
+  "zh-Hant": "開啟計畫 › 看板 →"
+ },
+ "plans/schedule": {
+  "en": "Open Plans › Schedule →",
+  "es": "Abrir Planes › Agenda →",
+  "ja": "計画 › スケジュールを開く →",
+  "ko": "계획 › 일정 열기 →",
+  "zh-Hans": "打开计划 › 日程 →",
+  "zh-Hant": "開啟計畫 › 行程 →"
+ },
+ "project/deploy": {
+  "en": "Open Project › Distribution →",
+  "es": "Abrir Proyecto › Distribución →",
+  "ja": "プロジェクト › 配布を開く →",
+  "ko": "프로젝트 › 배포 열기 →",
+  "zh-Hans": "打开项目 › 分发 →",
+  "zh-Hant": "開啟專案 › 發布 →"
+ },
+ "project/flow": {
+  "en": "Open Project › Workflows →",
+  "es": "Abrir Proyecto › Flujos de trabajo →",
+  "ja": "プロジェクト › ワークフローを開く →",
+  "ko": "프로젝트 › 워크플로 열기 →",
+  "zh-Hans": "打开项目 › 工作流 →",
+  "zh-Hant": "開啟專案 › 工作流程 →"
+ },
+ "project/history": {
+  "en": "Open Project › History →",
+  "es": "Abrir Proyecto › Historial →",
+  "ja": "プロジェクト › 履歴を開く →",
+  "ko": "프로젝트 › 기록 열기 →",
+  "zh-Hans": "打开项目 › 记录 →",
+  "zh-Hant": "開啟專案 › 記錄 →"
+ },
+ "project/libraries": {
+  "en": "Open Project › Library →",
+  "es": "Abrir Proyecto › Biblioteca →",
+  "ja": "プロジェクト › ライブラリを開く →",
+  "ko": "프로젝트 › 라이브러리 열기 →",
+  "zh-Hans": "打开项目 › 库 →",
+  "zh-Hant": "開啟專案 › 函式庫 →"
+ },
+ "project/overview": {
+  "en": "Open Project › Overview →",
+  "es": "Abrir Proyecto › Resumen →",
+  "ja": "プロジェクト › 概要を開く →",
+  "ko": "프로젝트 › 개요 열기 →",
+  "zh-Hans": "打开项目 › 概览 →",
+  "zh-Hant": "開啟專案 › 概覽 →"
+ },
+ "project/plans": {
+  "en": "Open Project › Plans →",
+  "es": "Abrir Proyecto › Planes →",
+  "ja": "プロジェクト › 計画を開く →",
+  "ko": "프로젝트 › 계획 열기 →",
+  "zh-Hans": "打开项目 › 计划 →",
+  "zh-Hant": "開啟專案 › 計畫 →"
+ },
+ "project/profiles": {
+  "en": "Open Project › Profile →",
+  "es": "Abrir Proyecto › Perfil →",
+  "ja": "プロジェクト › プロファイルを開く →",
+  "ko": "프로젝트 › 프로파일 열기 →",
+  "zh-Hans": "打开项目 › 描述文件 →",
+  "zh-Hant": "開啟專案 › 描述檔 →"
+ },
+ "project/store": {
+  "en": "Open Project › Store →",
+  "es": "Abrir Proyecto › Tienda →",
+  "ja": "プロジェクト › ストアを開く →",
+  "ko": "프로젝트 › 스토어 열기 →",
+  "zh-Hans": "打开项目 › 商店 →",
+  "zh-Hant": "開啟專案 › 商店 →"
+ },
+ "settings/credits": {
+  "en": "Open Settings › Acknowledgments →",
+  "es": "Abrir Ajustes › Créditos →",
+  "ja": "設定 › クレジットを開く →",
+  "ko": "설정 › 출처 열기 →",
+  "zh-Hans": "打开设置 › 致谢 →",
+  "zh-Hant": "開啟設定 › 致謝 →"
+ },
+ "settings/general": {
+  "en": "Open Settings › General →",
+  "es": "Abrir Ajustes › General →",
+  "ja": "設定 › 一般を開く →",
+  "ko": "설정 › 일반 열기 →",
+  "zh-Hans": "打开设置 › 通用 →",
+  "zh-Hant": "開啟設定 › 一般 →"
+ },
+ "settings/license": {
+  "en": "Open Settings › License →",
+  "es": "Abrir Ajustes › Licencia →",
+  "ja": "設定 › ライセンスを開く →",
+  "ko": "설정 › 라이선스 열기 →",
+  "zh-Hans": "打开设置 › 许可证 →",
+  "zh-Hant": "開啟設定 › 授權 →"
+ },
+ "tools": {
+  "en": "Open Tools →",
+  "es": "Abrir Herramientas →",
+  "ja": "ツールを開く →",
+  "ko": "도구 열기 →",
+  "zh-Hans": "打开工具 →",
+  "zh-Hant": "開啟工具 →"
+ },
+ "tools/cicd": {
+  "en": "Open Tools › CI/CD →",
+  "es": "Abrir Herramientas › CI/CD →",
+  "ja": "ツール › CI/CDを開く →",
+  "ko": "도구 › CI/CD 열기 →",
+  "zh-Hans": "打开工具 › CI/CD →",
+  "zh-Hant": "開啟工具 › CI/CD →"
+ },
+ "tools/cleanup": {
+  "en": "Open Tools › Clean Up →",
+  "es": "Abrir Herramientas › Limpiar →",
+  "ja": "ツール › 整理を開く →",
+  "ko": "도구 › 정리 열기 →",
+  "zh-Hans": "打开工具 › 清理 →",
+  "zh-Hant": "開啟工具 › 清理 →"
+ },
+ "tools/history": {
+  "en": "Open Tools › History →",
+  "es": "Abrir Herramientas › Historial →",
+  "ja": "ツール › 履歴を開く →",
+  "ko": "도구 › 기록 열기 →",
+  "zh-Hans": "打开工具 › 记录 →",
+  "zh-Hant": "開啟工具 › 記錄 →"
+ },
+ "tools/keys": {
+  "en": "Open Tools › Keys →",
+  "es": "Abrir Herramientas › Claves →",
+  "ja": "ツール › キーを開く →",
+  "ko": "도구 › 키 열기 →",
+  "zh-Hans": "打开工具 › 密钥 →",
+  "zh-Hant": "開啟工具 › 金鑰 →"
+ },
+ "tools/mcp": {
+  "en": "Open Tools › MCP →",
+  "es": "Abrir Herramientas › MCP →",
+  "ja": "ツール › MCPを開く →",
+  "ko": "도구 › MCP 열기 →",
+  "zh-Hans": "打开工具 › MCP →",
+  "zh-Hant": "開啟工具 › MCP →"
+ },
+ "tools/mcp/home": {
+  "en": "Open Tools › MCP › Run tools · approvals →",
+  "es": "Abrir Herramientas › MCP › Herramientas de ejecución · aprobaciones →",
+  "ja": "ツール › MCP › 実行ツール・承認を開く →",
+  "ko": "도구 › MCP › 실행 도구 · 승인 열기 →",
+  "zh-Hans": "打开工具 › MCP › 运行工具 · 批准 →",
+  "zh-Hant": "開啟工具 › MCP › 執行工具 · 核准 →"
+ },
+ "tools/mcp/settings": {
+  "en": "Open Tools › MCP › Connection settings →",
+  "es": "Abrir Herramientas › MCP › Ajustes de conexión →",
+  "ja": "ツール › MCP › 接続設定を開く →",
+  "ko": "도구 › MCP › 연결 설정 열기 →",
+  "zh-Hans": "打开工具 › MCP › 连接设置 →",
+  "zh-Hant": "開啟工具 › MCP › 連線設定 →"
+ },
+ "tools/profiles": {
+  "en": "Open Tools › Profile →",
+  "es": "Abrir Herramientas › Perfil →",
+  "ja": "ツール › プロファイルを開く →",
+  "ko": "도구 › 프로파일 열기 →",
+  "zh-Hans": "打开工具 › 描述文件 →",
+  "zh-Hant": "開啟工具 › 描述檔 →"
+ }
+}

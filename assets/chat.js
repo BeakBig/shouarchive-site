@@ -204,6 +204,7 @@
 
   // 앱 화면 열기 링크 — 「[이름](shouarchive://open/경로)」. 앱 안(/ask 에 올바른 app 쿼리)에서만 누를 수 있고, 그 밖에서는 이름만 글자로 보인다.
   var SCREEN_RE = /\[([^\]\n]{1,160})\]\((shouarchive:\/\/open\/[^)\s]{1,80})\)/g;
+  var linkTable = null; // 경로 → {언어: 링크 글자} — 앱 모드 /ask 에서만 불러온다
   var SCREEN_PATH_RE = /^[a-z]+(\/[a-z0-9-]+){0,2}$/;
 
   function render(el, text) {
@@ -214,11 +215,12 @@
     while ((m = SCREEN_RE.exec(text)) !== null) {
       renderPlain(el, text.slice(last, m.index));
       var path = m[2].slice('shouarchive://open/'.length);
-      if (FULL && appVersion && SCREEN_PATH_RE.test(path)) {
+      var label = linkTable && Object.prototype.hasOwnProperty.call(linkTable, path) ? linkTable[path][lang] || linkTable[path].en : '';
+      if (FULL && appVersion && SCREEN_PATH_RE.test(path) && label) { // 글자는 표(assets/app-links.json)에서 — 모델이 쓴 글자는 버린다
         var a = document.createElement('a');
         a.href = 'shouarchive://open/' + path;
         a.className = 'chat-screen-link';
-        a.textContent = m[1];
+        a.textContent = label;
         el.appendChild(a);
       } else {
         addText(el, m[1]);
@@ -570,11 +572,22 @@
   }
 
   if (FULL) {
-    ensurePanel();
-    panel.classList.add('chat-full');
-    panel.hidden = false;
-    document.title = S.bot;
-    scrollDown();
+    var start = function () {
+      ensurePanel();
+      panel.classList.add('chat-full');
+      panel.hidden = false;
+      document.title = S.bot;
+      scrollDown();
+    };
+    if (!appVersion) { start(); return; }
+    fetch('/assets/app-links.json', { credentials: 'omit' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (t) {
+      if (!t || typeof t !== 'object') return;
+      var clean = {};
+      Object.keys(t).forEach(function (k) {
+        if (SCREEN_PATH_RE.test(k) && t[k] && typeof t[k] === 'object') clean[k] = t[k];
+      });
+      linkTable = clean;
+    }).catch(function () { /* 표를 못 받으면 링크 없이 글자만 */ }).then(start);
     return;
   }
 

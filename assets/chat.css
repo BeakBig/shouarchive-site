@@ -69,7 +69,12 @@
 .chat-msg.chat-error { border-color: var(--orange, #e8890c); }
 .chat-who { display: block; font-size: 12px; font-weight: 600; color: var(--cb-muted); margin-bottom: 2px; }
 .chat-text { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--cb-text); }
-.chat-text:empty::after { content: "…"; color: var(--cb-muted); }
+/* 답을 기다리는 동안 — 점 세 개가 차례로 튀어 오른다(움직임 줄이기 설정이면 멈춘 점 세 개) */
+.chat-text:empty::after {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 7px; height: 7px; margin: 9px 33px 5px -11px; border-radius: 50%; /* 상자 자체는 비우고 그림자 셋을 11 · 22 · 33px 에 — 그림자는 상자 밑에서 안 보이므로 */
+  box-shadow: 11px 0 0 var(--cb-muted), 22px 0 0 var(--cb-muted), 33px 0 0 var(--cb-muted);
+}
 .chat-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin: 0 0 4px; }
 .chat-form textarea {
   flex: 1 1 200px;
@@ -108,6 +113,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .chat-panel { animation: chat-pop .16s ease-out; }
   @keyframes chat-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .chat-text:empty::after { animation: chat-dots 1.2s ease-in-out infinite; }
+  @keyframes chat-dots {
+    0%, 60%, 100% { box-shadow: 11px 0 0 var(--cb-muted), 22px 0 0 var(--cb-muted), 33px 0 0 var(--cb-muted); }
+    15% { box-shadow: 11px -5px 0 var(--cb-muted), 22px 0 0 var(--cb-muted), 33px 0 0 var(--cb-muted); }
+    30% { box-shadow: 11px 0 0 var(--cb-muted), 22px -5px 0 var(--cb-muted), 33px 0 0 var(--cb-muted); }
+    45% { box-shadow: 11px 0 0 var(--cb-muted), 22px 0 0 var(--cb-muted), 33px -5px 0 var(--cb-muted); }
+  }
 }
 
 /* 좁은 화면 — 대화 창이 화면을 거의 채운다(위 · 옆 8px). 열려 있는 동안 버튼은 숨기고 창의 「닫기」 를 쓴다 */

@@ -316,9 +316,11 @@ def check_chat_launcher(lang, page):
     if page in CHAT_PAGES:
         if len(tags) != 1 or not re.search(r'\bdefer\b', tags[0]) or not re.search(r'data-chat-sitekey="0x[A-Za-z0-9_-]+"', tags[0]):
             report('챗봇', p, '챗봇 스크립트 <script defer src=".../assets/chat.js" data-chat-sitekey="…"> 가 정확히 하나 있어야 합니다 — python3 tools/localize-nav.py')
+        if not re.search(r'<link rel="stylesheet" href="[./]*assets/chat\.css">', html):
+            report('챗봇', p, '챗봇 스타일 <link rel="stylesheet" href=".../assets/chat.css"> 이 <head> 에 없습니다 — python3 tools/localize-nav.py')
         if page == 'support.html' and not re.search(r'<button\b[^>]*\bdata-chat-open\b', html):
             report('챗봇', p, '지원 페이지에 창을 여는 버튼(data-chat-open)이 없습니다')
-    elif tags:
+    elif tags or 'assets/chat.css' in html:
         report('챗봇', p, '결제 · 키 · 개인정보 흐름 페이지에는 챗봇 스크립트를 넣지 않습니다 (tools/localize-nav.py 의 CHAT_PAGES)')
 
 def check_chat_script():

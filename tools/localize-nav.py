@@ -108,6 +108,9 @@ def process(lang, page):
     s = re.sub(r'<script defer src="[./]*assets/chat\.js"[^>]*></script>\n?', '', s)
     if page in CHAT_PAGES:
         s = s.replace(script + '\n', script + '\n' + f'<script defer src="{up}assets/chat.js" data-chat-sitekey="{CHAT_SITEKEY}"></script>\n', 1)
+    s = re.sub(r'[ \t]*<link rel="stylesheet" href="[./]*assets/chat\.css">\n', '', s)
+    if page in CHAT_PAGES:
+        s = s.replace('</head>', f'  <link rel="stylesheet" href="{up}assets/chat.css">\n</head>', 1)
     # 5) 방문 통계 — pricing.json 의 analytics.cf_beacon_token 이 있으면 Cloudflare Web Analytics 비컨을 넣고, 비면 뺀다
     s = re.sub(r'<script defer src="https://static\.cloudflareinsights\.com/beacon\.min\.js"[^>]*></script>\n?', '', s)
     if BEACON_TOKEN:

@@ -430,7 +430,7 @@
     input.maxLength = MAX_CHARS;
     input.placeholder = S.placeholder;
     input.autocomplete = 'off';
-    sendButton = make('button', 'btn', S.send);
+    sendButton = make('button', 'chat-send', S.send);
     sendButton.type = 'submit';
     tsBox = make('div', 'chat-turnstile');
     form.appendChild(label);

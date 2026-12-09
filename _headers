@@ -13,12 +13,15 @@
 #   - 라이선스 서버 주소(pricing.json 의 paddle.license_api)를 바꾸면 여기 connect-src 도 같이 고친다.
 #   - 방문 통계 Cloudflare Web Analytics(2026-10-21): 비컨 스크립트 static.cloudflareinsights.com · 보고 cloudflareinsights.com/cdn-cgi/rum.
 #     비컨은 pricing.json 의 analytics.cf_beacon_token 이 있을 때만 localize-nav.py 가 페이지에 넣는다.
+#   - 지원 챗봇(2026-12-09): Cloudflare Turnstile(보이지 않는 사람 확인)이 api.js 를 불러오고(script-src) 확인 창을 틀(iframe)로 연다(frame-src)
+#     → 둘 다 https://challenges.cloudflare.com. 스크립트는 assets/chat.js 가 방문자가 입력 칸을 눌렀을 때만 불러온다. 챗봇 호출(POST /api/chat)은
+#     같은 사이트라 connect-src 'self' 로 된다. 다른 곳은 열지 않는다.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdn.paddle.com https://sandbox-cdn.paddle.com https://*.paddle.com; frame-src https://*.paddle.com https://sandbox-buy.paddle.com https://buy.paddle.com; connect-src 'self' https://cloudflareinsights.com https://license.beakbig.com https://*.paddle.com; img-src 'self' data: https://*.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://cdn.paddle.com https://sandbox-cdn.paddle.com https://*.paddle.com https://challenges.cloudflare.com; frame-src https://*.paddle.com https://sandbox-buy.paddle.com https://buy.paddle.com https://challenges.cloudflare.com; connect-src 'self' https://cloudflareinsights.com https://license.beakbig.com https://*.paddle.com; img-src 'self' data: https://*.paddle.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 # 결제 수단 바꾸기 페이지(billing, 6개 언어) — Paddle Retain(결제 실패 복구 · 2026-10-31)이 ProfitWell 스크립트(public.profitwell.com)와
 # 인라인 스크립트 · 스타일을 넣는다. 이 페이지만 위 /* 의 CSP 를 떼고(! 줄) Retain 을 허용하는 CSP 를 따로 둔다 — 다른 페이지는 그대로 엄격하다.

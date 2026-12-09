@@ -54,6 +54,21 @@
         <span>보내시면 접수 확인 메일이 바로 가고, 담당자가 확인한 뒤 하루 안에 답장합니다. 문제 신고 요령은 <a href="#report">맨 아래</a>에 있습니다.</span>
       </div>
 
+      <section class="chat-box" id="ask" data-chat-sitekey="" hidden>
+        <h2>물어보기</h2>
+        <p class="chat-intro">ShouArchive 에 대해 궁금한 점을 적어 보세요. 이 사이트에 공개된 내용으로만 답합니다.</p>
+        <p class="chat-note">AI 답변이라 틀릴 수 있어요 · 라이선스 키나 개인정보는 넣지 마세요</p>
+        <div class="chat-log" role="log" aria-live="polite"></div>
+        <form class="chat-form" novalidate>
+          <label class="visually-hidden" for="chat-input">질문</label>
+          <textarea id="chat-input" rows="2" maxlength="1000" placeholder="예: 환불은 어떻게 받나요?" autocomplete="off"></textarea>
+          <button class="btn" type="submit">보내기</button>
+          <div class="chat-turnstile"></div>
+        </form>
+        <p class="chat-status" role="status" hidden></p>
+        <p class="chat-fallback">원하는 답이 없으면 <a href="mailto:support@shouarchive.beakbig.com">support@shouarchive.beakbig.com</a> 로 보내 주세요.</p>
+      </section>
+
       <div class="faq">
         <h2 id="start">시작하기</h2>
 
@@ -244,6 +259,7 @@
 </footer>
 
 <script src="assets/nav.js"></script>
+<script defer src="assets/chat.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

@@ -5,6 +5,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shouarchive",
   "compatibility_date": "2026-10-01",
+  // 지원 챗봇 Worker (src/index.ts) — /api/chat 하나만 처리한다. 아래 assets.run_worker_first 가 /api/* 만 Worker 로 보내고
+  // 나머지 주소는 지금처럼 정적 파일로 나간다. 설계 · 비밀값은 README 「지원 챗봇」.
+  "main": "src/index.ts",
   "observability": {
     // 요청(invocation) 로그는 끈다 — 방문자 IP · 머리글이 Cloudflare 의 Workers Logs 에 남지 않게 (2026-10-20 결정 D3 · 개인정보 처리방침).
     "enabled": true,
@@ -15,21 +18,52 @@
     // /support → support.html (확장자 없는 주소), /support.html → /support 로 307. 사이트 안 링크는 모두 확장자 없이 쓴다.
     "html_handling": "auto-trailing-slash",
     // 없는 주소에는 루트 404.html 을 404 상태로 돌려준다.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
+  "vars": {
+    // /api/chat 은 이 주소에서 온 요청만 받는다 (Origin 머리글 비교)
+    "ALLOWED_ORIGIN": "https://shouarchive.beakbig.com",
+    "CHAT_DAILY_LIMIT": "500",
+    "CHAT_MONTHLY_LIMIT": "5000"
+    // TURNSTILE_SECRET · ANTHROPIC_API_KEY 는 비밀값 — `npx wrangler secret put <이름>` 으로만 넣는다 (파일에 쓰지 않는다).
+    // 둘 중 하나라도 없으면 /api/chat 은 503 chat_unavailable 이고 지원 페이지의 「물어보기」 칸은 숨겨져 있다.
+  },
+  // TODO(Jin — 운영에 켜기 전에): `npx wrangler kv namespace create shouarchive-chat` 로 KV 를 만들고 아래 주석을 풀어 id 를 넣는다.
+  // 없으면 /api/chat 은 503 chat_unavailable (운영 챗봇은 닫혀 있다). sandbox 는 아래 env.sandbox 에 따로 있다.
+  // "kv_namespaces": [{ "binding": "CHAT_COUNTERS", "id": "<운영 KV id>" }],
   // sandbox 결제 사이트 (2026-10-30) — shouarchive-sandbox.beakbig.com. tools/deploy-sandbox.py 가 저장소를 임시 폴더에 풀어
   // sandbox 값(Paddle sandbox · 결제 열림 · sandbox 라이선스 서버 license-staging.beakbig.com)으로 다시 만든 뒤
   // `wrangler deploy --env sandbox` 로 올린다. 운영 빌드(deploy 브랜치 · `npx wrangler deploy`)는 이 설정을 쓰지 않는다.
   "env": {
     "sandbox": {
       "name": "shouarchive-sandbox",
+      "main": "src/index.ts",
+      "compatibility_date": "2026-10-01",
+      "observability": {
+        "enabled": true,
+        "logs": { "invocation_logs": false }
+      },
+      "vars": {
+        "ALLOWED_ORIGIN": "https://shouarchive-sandbox.beakbig.com",
+        "CHAT_DAILY_LIMIT": "500",
+        "CHAT_MONTHLY_LIMIT": "5000",
+        // 시험 전용 — Cloudflare 가 공개한 「항상 통과」 Turnstile 시험 비밀 키(1x0000…AA). 어떤 토큰이든 통과한다.
+        // 진짜 Turnstile 위젯을 만든 뒤에는 이 줄을 지우고 `npx wrangler secret put TURNSTILE_SECRET --env sandbox` 로 바꾼다.
+        // 운영에는 절대 쓰지 않는다 (운영 최상위 vars 에는 없다).
+        "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA"
+      },
+      "kv_namespaces": [
+        { "binding": "CHAT_COUNTERS", "id": "0b4602e565a4421391874d507e6965ff" } // shouarchive-chat-sandbox
+      ],
       "routes": [
         { "pattern": "shouarchive-sandbox.beakbig.com", "custom_domain": true }
       ],
       "assets": {
         "directory": ".",
         "html_handling": "auto-trailing-slash",
-        "not_found_handling": "404-page"
+        "not_found_handling": "404-page",
+        "run_worker_first": ["/api/*"]
       }
     }
   }

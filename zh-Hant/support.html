@@ -54,6 +54,21 @@
         <span>寄出後會立即收到自動確認信，負責人確認後會在一天內回覆。回報問題的訣竅請見<a href="#report">頁面底部</a>。</span>
       </div>
 
+      <section class="chat-box" id="ask" data-chat-sitekey="" hidden>
+        <h2>提問</h2>
+        <p class="chat-intro">請輸入關於 ShouArchive 的問題。回答僅依據本網站公開的內容。</p>
+        <p class="chat-note">AI 回答可能有誤 · 請勿輸入授權金鑰或個人資訊</p>
+        <div class="chat-log" role="log" aria-live="polite"></div>
+        <form class="chat-form" novalidate>
+          <label class="visually-hidden" for="chat-input">問題</label>
+          <textarea id="chat-input" rows="2" maxlength="1000" placeholder="例如：如何申請退款？" autocomplete="off"></textarea>
+          <button class="btn" type="submit">傳送</button>
+          <div class="chat-turnstile"></div>
+        </form>
+        <p class="chat-status" role="status" hidden></p>
+        <p class="chat-fallback">找不到答案嗎？請寄信至 <a href="mailto:support@shouarchive.beakbig.com">support@shouarchive.beakbig.com</a>。</p>
+      </section>
+
       <div class="faq">
         <h2 id="start">開始使用</h2>
 
@@ -244,6 +259,7 @@
 </footer>
 
 <script src="../assets/nav.js"></script>
+<script defer src="../assets/chat.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

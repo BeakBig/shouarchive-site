@@ -17,6 +17,8 @@ sandbox 값
   _headers      connect-src 에 sandbox 라이선스 서버 · X-Robots-Tag noindex (검색에 안 나오게)
   license.js    「앱에서 바로 등록」 링크를 shouarchive-sandbox:// 로 — 앱 Debug 빌드만 받아 「sandbox 서버」 로 바꿔 등록한다
                 (출시판 앱은 이 스킴이 없어 열리지 않는다)
+  support.html  지원 챗봇 「물어보기」 — data-chat-sitekey 에 Cloudflare 공식 시험 사이트 키(항상 통과·보이지 않음)를 넣어 6개 언어 지원 페이지에서
+                칸이 보이게 한다. 운영 HTML 은 비어 있어(숨김) 챗봇이 보이지 않는다. 서버 쪽(Worker · KV · 시험 비밀 키)은 wrangler.jsonc 의 env.sandbox.
   style.css     화면 위에 「SANDBOX — 테스트 카드로만 결제됩니다」 띠
 
 sandbox 라이선스 서버(shouarchive-license-staging)의 SITE_ORIGINS · SITE_CHECKOUT_URL 이 이 사이트 주소여야 하고,
@@ -32,6 +34,7 @@ import tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://shouarchive-sandbox.beakbig.com'
 LICENSE_API = 'https://license-staging.beakbig.com'
+TURNSTILE_TEST_SITEKEY = '1x00000000000000000000BB'  # Cloudflare 공식 시험 키 — 항상 통과 · 보이지 않는 위젯. 운영에는 쓰지 않는다
 BANNER = '''
 /* sandbox 사이트 표시 (tools/deploy-sandbox.py 가 sandbox 판에만 붙인다) */
 body::before { content: "SANDBOX — 테스트 카드로만 결제됩니다 · Test cards only"; display: block; position: sticky; top: 0; z-index: 1000;
@@ -39,9 +42,9 @@ body::before { content: "SANDBOX — 테스트 카드로만 결제됩니다 · T
 '''
 
 
-def run(cmd, cwd):
+def run(cmd, cwd, env=None):
     print('$ ' + ' '.join(cmd))
-    subprocess.run(cmd, cwd=cwd, check=True)
+    subprocess.run(cmd, cwd=cwd, check=True, env=env)
 
 
 def main():
@@ -53,6 +56,9 @@ def main():
                             capture_output=True, text=True).stdout.strip()
     if subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.strip():
         print('알림: 커밋하지 않은 변경은 들어가지 않습니다 — 마지막 커밋(%s)으로 만듭니다.' % commit)
+
+    # 챗봇 문서 묶음이 낡았으면 여기서 멈춘다 (임시 폴더의 check-site 는 sandbox 값으로 바뀐 페이지라 이 검사를 건너뛴다)
+    run([sys.executable, '-B', os.path.join(ROOT, 'tools', 'build-chat-context.py'), '--check'], ROOT)
 
     out = tempfile.mkdtemp(prefix='shouarchive-sandbox-')
     archive = subprocess.run(['git', 'archive', 'HEAD'], cwd=ROOT, check=True, capture_output=True).stdout
@@ -90,7 +96,21 @@ def main():
     with open(os.path.join(out, 'assets', 'style.css'), 'a', encoding='utf-8') as css:
         css.write(BANNER)
 
-    run([sys.executable, os.path.join(out, 'tools', 'check-site.py')], out)
+    # 지원 챗봇 — 6개 언어 지원 페이지의 sitekey 를 시험 키로 채운다 (chat.js 가 비어 있으면 섹션을 숨긴 채 둔다)
+    for lang in ['', 'en/', 'ja/', 'zh-Hans/', 'zh-Hant/', 'es/']:
+        page = os.path.join(out, lang + 'support.html')
+        text = open(page, encoding='utf-8').read()
+        assert text.count('data-chat-sitekey=""') == 1, page + ' 에서 data-chat-sitekey 를 찾지 못했습니다'
+        open(page, 'w', encoding='utf-8').write(text.replace('data-chat-sitekey=""', 'data-chat-sitekey="%s"' % TURNSTILE_TEST_SITEKEY))
+
+    # Worker 번들에 필요한 패키지(@anthropic-ai/sdk) — 임시 폴더에는 node_modules 가 없으니 원본 저장소의 것을 연결한다
+    # (.assetsignore 가 node_modules 를 정적 파일에서 뺀다). 없으면 npm install 을 먼저.
+    if not os.path.isdir(os.path.join(ROOT, 'node_modules', '@anthropic-ai')):
+        sys.exit('node_modules 가 없습니다 — 저장소 루트에서 npm install 을 먼저 실행하세요')
+    os.symlink(os.path.join(ROOT, 'node_modules'), os.path.join(out, 'node_modules'))
+
+    run([sys.executable, '-B', os.path.join(out, 'tools', 'check-site.py')], out,
+        env=dict(os.environ, SKIP_CHAT_CONTEXT_CHECK='1'))
 
     if dry:
         print('\n만들기만 했습니다 (커밋 %s): %s' % (commit, out))

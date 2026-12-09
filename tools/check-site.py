@@ -261,6 +261,18 @@ def check_early_bird():
     if datetime.datetime.now(datetime.timezone.utc) >= last + datetime.timedelta(hours=36):
         report('가격', 'tools/pricing.json', f'얼리버드가 {early.get("last_day")} 에 끝났습니다 — early_bird.percent 를 null 로 비우고 fill-pricing 을 다시 실행하세요')
 
+def check_chat_context():
+    """지원 챗봇의 문서 묶음(src/chat-context.generated.ts)이 영어 페이지 · pricing.json 과 같은가 — 어긋나면 챗봇이 옛 내용으로 답한다.
+    고치기: python3 tools/build-chat-context.py. sandbox 배포는 임시 폴더에서 가격 · HTML 을 sandbox 값으로 바꾸므로 거기서는 건너뛴다
+    (SKIP_CHAT_CONTEXT_CHECK=1 — tools/deploy-sandbox.py 가 원본 저장소에서 먼저 확인한다)."""
+    if os.environ.get('SKIP_CHAT_CONTEXT_CHECK'):
+        return
+    import subprocess
+    result = subprocess.run([sys.executable, '-B', os.path.join(ROOT, 'tools', 'build-chat-context.py'), '--check'],
+                            capture_output=True, text=True)
+    if result.returncode != 0:
+        report('챗봇', 'src/chat-context.generated.ts', (result.stdout + result.stderr).strip() or '문서 묶음이 낡았습니다 — python3 tools/build-chat-context.py')
+
 def check_hidden_rule():
     """.btn 처럼 display 를 정하는 요소에 달린 hidden 이 동작하려면 CSS 강제 규칙이 있어야 합니다."""
     css = open(os.path.join(ROOT, 'assets', 'style.css'), encoding='utf-8').read()
@@ -392,6 +404,7 @@ for page in PAGES:
         check_inline_script(path_for(lang, page))
         check_canonical(lang, page)
 check_early_bird()
+check_chat_context()
 check_hidden_rule()
 check_sizes()
 check_deploy_files()

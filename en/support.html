@@ -54,6 +54,21 @@
         <span>You get an automatic receipt right away, and a person replies within a day after reviewing it. Tips for reporting a problem are <a href="#report">at the bottom</a>.</span>
       </div>
 
+      <section class="chat-box" id="ask" data-chat-sitekey="" hidden>
+        <h2>Ask</h2>
+        <p class="chat-intro">Ask about ShouArchive. Answers come only from the public pages of this site.</p>
+        <p class="chat-note">AI answers can be wrong · Please don’t enter license keys or personal information</p>
+        <div class="chat-log" role="log" aria-live="polite"></div>
+        <form class="chat-form" novalidate>
+          <label class="visually-hidden" for="chat-input">Question</label>
+          <textarea id="chat-input" rows="2" maxlength="1000" placeholder="e.g. How do I get a refund?" autocomplete="off"></textarea>
+          <button class="btn" type="submit">Send</button>
+          <div class="chat-turnstile"></div>
+        </form>
+        <p class="chat-status" role="status" hidden></p>
+        <p class="chat-fallback">Can’t find your answer? Email <a href="mailto:support@shouarchive.beakbig.com">support@shouarchive.beakbig.com</a>.</p>
+      </section>
+
       <div class="faq">
         <h2 id="start">Getting started</h2>
 
@@ -244,6 +259,7 @@
 </footer>
 
 <script src="../assets/nav.js"></script>
+<script defer src="../assets/chat.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

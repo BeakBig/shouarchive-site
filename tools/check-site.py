@@ -337,6 +337,32 @@ def check_chat_script():
         if 'assets/chat.js' in open(os.path.join(ROOT, page), encoding='utf-8').read():
             report('챗봇', page, '404 에는 챗봇을 넣지 않습니다')
 
+def check_ask_page():
+    """/ask — 앱의 「문의 · 제안 보내기」 시트(WKWebView)가 여는 대화 전용 페이지. 떠 있는 버튼(런처)이 아니라 「꽉 찬」 모드의 chat.js,
+    noindex, 머리 · 메뉴 · 바닥글 없음(대화 창만). 언어 · 앱 버전은 쿼리로 받으므로 언어 폴더판은 없다."""
+    name = 'ask.html'
+    p = os.path.join(ROOT, name)
+    if not os.path.exists(p):
+        report('챗봇', name, '없습니다 (앱이 https://shouarchive.beakbig.com/ask 를 엽니다)')
+        return
+    html = open(p, encoding='utf-8').read()
+    if not re.search(r'<meta name="robots" content="noindex">', html):
+        report('챗봇', name, 'noindex 메타가 없습니다')
+    tags = re.findall(r'<script\b[^>]*assets/chat\.js[^>]*>', html)
+    if len(tags) != 1 or 'data-chat-mode="full"' not in tags[0] or not re.search(r'data-chat-sitekey="0x[A-Za-z0-9_-]+"', tags[0]) or not re.search(r'\bdefer\b', tags[0]):
+        report('챗봇', name, '<script defer src="assets/chat.js" data-chat-sitekey="…" data-chat-mode="full"> 가 정확히 하나 있어야 합니다')
+    if 'assets/chat.css' not in html:
+        report('챗봇', name, 'assets/chat.css 링크가 없습니다')
+    for tag in ('<header', '<nav', '<footer', 'lang-select'):
+        if tag in html:
+            report('챗봇', name, f'대화 전용 페이지에는 머리 · 메뉴 · 바닥글을 두지 않습니다 ({tag})')
+    check_links(p)
+    check_inline_script(p)
+    for page in PAGES:
+        for lang in LANGS:
+            if os.path.exists(path_for(lang, page)) and re.search(r'href="[./]*ask(\?|")', open(path_for(lang, page), encoding='utf-8').read()):
+                report('챗봇', path_for(lang, page), '/ask 는 앱 전용 주소입니다 — 사이트 페이지에서 링크하지 않습니다')
+
 def check_hidden_rule():
     """.btn 처럼 display 를 정하는 요소에 달린 hidden 이 동작하려면 CSS 강제 규칙이 있어야 합니다."""
     css = open(os.path.join(ROOT, 'assets', 'style.css'), encoding='utf-8').read()
@@ -469,6 +495,7 @@ for page in PAGES:
         check_canonical(lang, page)
         check_chat_launcher(lang, page)
 check_chat_script()
+check_ask_page()
 check_early_bird()
 check_chat_context()
 check_chat_knowledge()

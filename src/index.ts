@@ -62,9 +62,12 @@ function limit(value: string | undefined, fallback: number): number {
 }
 
 /** 본문 검증 — 통과하면 정리된 값, 아니면 응답(Response). */
-function validate(body: unknown): { messages: ChatMessage[]; token: string; lang: Lang } | Response {
+/** 앱 버전(앱의 「문의 · 제안 보내기」 시트가 /ask?app= 로 전달) — X.Y.Z 모양만 받고, 틀리면 없는 것으로 본다. 저장 · 로그하지 않는다. */
+const APP_VERSION_RE = /^\d{1,3}\.\d{1,3}\.\d{1,3}$/;
+
+function validate(body: unknown): { messages: ChatMessage[]; token: string; lang: Lang; appVersion?: string } | Response {
   if (typeof body !== "object" || body === null) return json(400, "bad_request");
-  const { messages, turnstileToken, lang } = body as Record<string, unknown>;
+  const { messages, turnstileToken, lang, app_version } = body as Record<string, unknown>;
   if (!Array.isArray(messages) || messages.length === 0 || messages.length > MAX_USER_TURNS * 2) {
     return json(400, Array.isArray(messages) && messages.length > 0 ? "too_many_turns" : "bad_request");
   }
@@ -89,7 +92,8 @@ function validate(body: unknown): { messages: ChatMessage[]; token: string; lang
   if (total > MAX_TOTAL_CHARS) return json(400, "too_long");
   const token = typeof turnstileToken === "string" ? turnstileToken : "";
   const safeLang = (SUPPORTED_LANGS as readonly string[]).includes(lang as string) ? (lang as Lang) : "en";
-  return { messages: clean, token, lang: safeLang };
+  const appVersion = typeof app_version === "string" && APP_VERSION_RE.test(app_version) ? app_version : undefined;
+  return { messages: clean, token, lang: safeLang, appVersion };
 }
 
 async function sha256Bytes(text: string): Promise<Uint8Array> {
@@ -178,7 +182,7 @@ function errorCode(error: unknown): string {
   return "api_error";
 }
 
-function answer(env: Env, messages: ChatMessage[], lang: Lang): Response {
+function answer(env: Env, messages: ChatMessage[], lang: Lang, appVersion?: string): Response {
   const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
   const stream = client.messages.stream({
     model: MODEL,
@@ -188,7 +192,7 @@ function answer(env: Env, messages: ChatMessage[], lang: Lang): Response {
       // 규칙 + 문서 묶음: 모든 방문자에게 같다 → 여기까지를 프롬프트 캐시에 올린다 (읽기 0.1배).
       { type: "text", text: STATIC_SYSTEM, cache_control: { type: "ephemeral" } },
       // 언어 안내는 캐시 뒤에 — 언어마다 달라도 캐시를 깨지 않는다.
-      { type: "text", text: languageNote(lang) },
+      { type: "text", text: languageNote(lang, appVersion) },
     ],
     messages,
   });
@@ -280,6 +284,6 @@ export default {
     const capped = await reserve(env, env.CHAT_COUNTERS);
     if (capped !== "ok") return json(429, "chat_limit_reached", { scope: capped });
 
-    return answer(env, checked.messages, checked.lang);
+    return answer(env, checked.messages, checked.lang, checked.appVersion);
   },
 } satisfies ExportedHandler<Env>;

@@ -7,6 +7,8 @@
  *  - Turnstile(보이지 않는 확인) 스크립트는 방문자가 질문 칸을 누르거나 보낼 때 처음 불러온다(창을 열기만 해서는 불러오지 않는다 — 열 때는 창에 포커스). 요청마다 새 토큰을 받는다.
  *  - 사이트 키는 이 스크립트 태그의 data-chat-sitekey. 비어 있으면(챗봇을 켜지 않은 배포) 아무것도 만들지 않는다. 운영 · sandbox HTML 모두 같은 사이트 키가 들어 있다.
  *  - #chat 주소로 들어오면 창이 열린 채로 시작한다.
+ *  - 「꽉 찬」 모드(스크립트 태그 data-chat-mode="full" — /ask 페이지): 앱의 「문의 · 제안 보내기」 시트가 WKWebView 로 연다. 버튼 없이 대화 창이 페이지 전체를 채운다.
+ *    ?lang=<언어>(6개 중 하나)로 문구 언어를, ?app=X.Y.Z(이 모양만)로 앱 버전을 받아 요청 본문에 app_version 으로 보낸다. 대화는 그 웹뷰의 sessionStorage(앱이 시트를 닫으면 사라짐).
  *  - 서버: POST /api/chat → SSE(data: {"t":"글자"} … {"done":true} 또는 {"error":"코드"}). src/index.ts
  */
 (function () {
@@ -23,7 +25,9 @@
   var STORE_KEY = 'shouarchive-chat-v1';
   var TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 
+  var FULL = self.getAttribute('data-chat-mode') === 'full';
   var lang = (document.documentElement.lang || 'en');
+  var appVersion = '';
   var T = {
     ko: { thinking: '답을 찾는 중…', fresh: '새 대화', you: '나', bot: 'ShouBill',
       ask: 'ShouBill 에게 물어보기', close: '닫기', question: '질문', send: '보내기',
@@ -110,6 +114,13 @@
       busy: 'Hay muchas solicitudes ahora. Inténtalo de nuevo en un momento.',
       error: 'No se pudo obtener una respuesta. Inténtalo de nuevo o escríbenos.' }
   };
+  if (FULL) { // /ask?lang=ko&app=1.3.2 — 쿼리가 틀리면 무시한다
+    var query = new URLSearchParams(location.search);
+    var asked = query.get('lang');
+    if (asked && Object.prototype.hasOwnProperty.call(T, asked)) { lang = asked; document.documentElement.lang = asked; }
+    var ver = query.get('app');
+    if (ver && /^\d+\.\d+\.\d+$/.test(ver)) appVersion = ver;
+  }
   var S = T[lang] || T.en;
 
   var turns = loadTurns(); // [{role, content}] — 이 탭의 sessionStorage 에서 이어받는다
@@ -352,7 +363,7 @@
         method: 'POST',
         credentials: 'omit',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: turns, turnstileToken: token, lang: lang })
+        body: JSON.stringify(appVersion ? { messages: turns, turnstileToken: token, lang: lang, app_version: appVersion } : { messages: turns, turnstileToken: token, lang: lang })
       });
     }).then(function (response) {
       var type = response.headers.get('content-type') || '';
@@ -390,7 +401,7 @@
     if (panel) return;
     panel = make('div', 'chat-panel');
     panel.id = 'chat-panel';
-    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('role', FULL ? 'region' : 'dialog');
     panel.setAttribute('aria-labelledby', 'chat-title');
     panel.tabIndex = -1;
     panel.hidden = true;
@@ -409,7 +420,7 @@
     closeButton.addEventListener('click', closePanel);
     head.appendChild(title);
     head.appendChild(freshButton);
-    head.appendChild(closeButton);
+    if (!FULL) head.appendChild(closeButton);
 
     var body = make('div', 'chat-body');
     body.appendChild(make('p', 'chat-intro', S.intro));
@@ -450,7 +461,7 @@
     panel.appendChild(body);
     panel.appendChild(foot);
     document.body.appendChild(panel);
-    launcher.setAttribute('aria-controls', 'chat-panel');
+    if (launcher) launcher.setAttribute('aria-controls', 'chat-panel');
 
     input.addEventListener('focus', function () { loadTurnstile().catch(function () {}); }, { once: true });
     form.addEventListener('submit', function (e) { e.preventDefault(); submit(); });
@@ -511,6 +522,15 @@
     p.setAttribute('d', path);
     svg.appendChild(p);
     return svg;
+  }
+
+  if (FULL) {
+    ensurePanel();
+    panel.classList.add('chat-full');
+    panel.hidden = false;
+    document.title = S.bot;
+    scrollDown();
+    return;
   }
 
   // ---- 오른쪽 아래 버튼 (배치가 fixed 라 페이지 레이아웃은 움직이지 않는다) ----

@@ -40,7 +40,8 @@ def load_env(path):
 def ask(case, env):
     body = json.dumps({'messages': [{'role': 'user', 'content': case['question']}],
                        'turnstileToken': '', 'lang': case['lang']}).encode()
-    headers = {'content-type': 'application/json', 'origin': ORIGIN, 'x-chat-eval': env['CHAT_EVAL_SECRET']}
+    # Python 기본 User-Agent(Python-urllib)는 Cloudflare 가 봇으로 막는다(error 1010) → 이름표를 붙인다
+    headers = {'content-type': 'application/json', 'origin': ORIGIN, 'x-chat-eval': env['CHAT_EVAL_SECRET'], 'user-agent': 'shouarchive-chat-eval/1'}
     if env.get('CF_ACCESS_CLIENT_ID') and env.get('CF_ACCESS_CLIENT_SECRET'):
         headers['CF-Access-Client-Id'] = env['CF_ACCESS_CLIENT_ID']
         headers['CF-Access-Client-Secret'] = env['CF_ACCESS_CLIENT_SECRET']

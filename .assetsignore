@@ -10,3 +10,10 @@ node_modules
 wrangler.jsonc
 README.md
 tools
+src
+package.json
+package-lock.json
+tsconfig.json
+chat-knowledge
+build
+.dev.vars*

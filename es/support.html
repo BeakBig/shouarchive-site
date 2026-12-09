@@ -54,6 +54,21 @@
         <span>Recibirás una confirmación automática al instante y una persona te responderá en un día tras revisarla. Los consejos para informar de un problema están <a href="#report">al final</a>.</span>
       </div>
 
+      <section class="chat-box" id="ask" data-chat-sitekey="0x4AAAAAAGm54o9eQr2lFeZL" hidden>
+        <h2>Preguntar</h2>
+        <p class="chat-intro">Pregunta sobre ShouArchive. Las respuestas salen solo de las páginas públicas de este sitio.</p>
+        <p class="chat-note">Las respuestas de la IA pueden ser incorrectas · No escribas claves de licencia ni datos personales</p>
+        <div class="chat-log" role="log" aria-live="polite"></div>
+        <form class="chat-form" novalidate>
+          <label class="visually-hidden" for="chat-input">Pregunta</label>
+          <textarea id="chat-input" rows="2" maxlength="1000" placeholder="Ej.: ¿Cómo pido un reembolso?" autocomplete="off"></textarea>
+          <button class="btn" type="submit">Enviar</button>
+          <div class="chat-turnstile"></div>
+        </form>
+        <p class="chat-status" role="status" hidden></p>
+        <p class="chat-fallback">¿No encuentras la respuesta? Escribe a <a href="mailto:support@shouarchive.beakbig.com">support@shouarchive.beakbig.com</a>.</p>
+      </section>
+
       <div class="faq">
         <h2 id="start">Primeros pasos</h2>
 
@@ -245,6 +260,7 @@
 </footer>
 
 <script src="../assets/nav.js"></script>
+<script defer src="../assets/chat.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "271a891f0ce54d0181c33ecab1e43055"}'></script>
 </body>
 </html>

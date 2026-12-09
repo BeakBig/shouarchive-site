@@ -8,7 +8,7 @@
  *  - 사이트 키는 이 스크립트 태그의 data-chat-sitekey. 비어 있으면(챗봇을 켜지 않은 배포) 아무것도 만들지 않는다. 운영 · sandbox HTML 모두 같은 사이트 키가 들어 있다.
  *  - #chat 주소로 들어오면 창이 열린 채로 시작한다.
  *  - 「꽉 찬」 모드(스크립트 태그 data-chat-mode="full" — /ask 페이지): 앱의 「문의 · 제안 보내기」 시트가 WKWebView 로 연다. 버튼 없이 대화 창이 페이지 전체를 채운다.
- *    ?lang=<언어>(6개 중 하나)로 문구 언어를, ?app=X.Y.Z(이 모양만)로 앱 버전을 받아 요청 본문에 app_version 으로 보낸다. 대화는 그 웹뷰의 sessionStorage(앱이 시트를 닫으면 사라짐).
+ *    ?lang=<언어>(6개 중 하나 — 없거나 틀리면 navigator.language, 그것도 안 맞으면 en)로 문구 언어를, ?app=X.Y.Z(이 모양만)로 앱 버전을 받아 요청 본문에 app_version 으로 보낸다. 대화는 그 웹뷰의 sessionStorage(앱이 시트를 닫으면 사라짐).
  *  - 서버: POST /api/chat → SSE(data: {"t":"글자"} … {"done":true} 또는 {"error":"코드"}). src/index.ts
  */
 (function () {
@@ -117,7 +117,17 @@
   if (FULL) { // /ask?lang=ko&app=1.3.2 — 쿼리가 틀리면 무시한다
     var query = new URLSearchParams(location.search);
     var asked = query.get('lang');
-    if (asked && Object.prototype.hasOwnProperty.call(T, asked)) { lang = asked; document.documentElement.lang = asked; }
+    var picked = '';
+    if (asked && Object.prototype.hasOwnProperty.call(T, asked)) {
+      picked = asked;
+    } else { // ?lang= 이 없거나 틀리면 브라우저 언어, 그것도 안 맞으면 en
+      var nav = String(navigator.language || '').toLowerCase();
+      if (nav.indexOf('zh') === 0) picked = /hant|-tw|-hk|-mo/.test(nav) ? 'zh-Hant' : 'zh-Hans';
+      else if (/^(ko|ja|es|en)\b/.test(nav)) picked = nav.slice(0, 2);
+      else picked = 'en';
+    }
+    lang = picked;
+    document.documentElement.lang = picked;
     var ver = query.get('app');
     if (ver && /^\d+\.\d+\.\d+$/.test(ver)) appVersion = ver;
   }

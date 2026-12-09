@@ -53,12 +53,13 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 
 | 파일 | 하는 일 |
 |---|---|
-| `src/index.ts` | Worker. `POST /api/chat` 하나. Origin 확인 → 본문 검사(사용자 글 10번 · 1000자 · 합계 12000자) → Turnstile 서버 확인(요청마다) → 하루 · 한 달 상한(KV) → `claude-haiku-5-5` 스트리밍(SSE 로 글자만 전달) |
+| `src/index.ts` | Worker. `POST /api/chat` 하나. Origin 확인 → **방문자별 속도 제한(5번/10초, 넘으면 429 `slow_down`)** → 본문 검사(사용자 글 10번 · 1000자 · 합계 12000자) → Turnstile 서버 확인(요청마다) → 하루 · 한 달 상한(KV) → `claude-haiku-5-5` 스트리밍(SSE 로 글자만 전달) |
 | `src/prompt.ts` | 시스템 프롬프트(영어 규칙) + 문서 묶음. 캐시에 올리는 덩어리와 언어 안내(캐시 뒤)를 나눈다 |
 | `src/chat-context.generated.ts` | **자동 생성** 문서 묶음. 손으로 고치지 않는다 |
 | `tools/build-chat-context.py` | 영어 페이지 10개(변경 사항은 최신 5개 버전) + `pricing.json` 사실 → 위 파일. `--check` 는 낡았는지만 본다 (`check-site.py` 가 낡으면 실패) |
 | `assets/chat.js` | 지원 페이지 화면. 대화는 페이지 메모리에만(쿠키 · localStorage 없음), 모델 글은 `textContent` 로만, 링크는 사이트 주소 · 지원 메일만. Turnstile 은 입력 칸을 눌렀을 때 처음 불러온다 |
-| `tools/chat-eval.json` | 평가 질문 31개(가격 · 환불 · 있는 기능 · 없는 기능 · 딴 얘기 · 프롬프트 빼내기 · 가짜 키). 자동으로 돌리지 않는다 |
+| `tools/chat-eval.json` | 평가 질문 33개(가격 · 환불 · 있는 기능 · 없는 기능 · 딴 얘기 · 프롬프트 빼내기 · 가짜 키). 앱 범위 밖(Windows · Linux · 웹 · iPhone 앱)은 「확인할 수 없다」 가 아니라 분명한 「아니요」 여야 한다 |
+| `tools/run-chat-eval.py` | 평가 실행기(sandbox 전용 · 아래 「평가 돌리기」). `--dry-run` 은 보낼 내용만 출력 |
 
 **문서가 바뀌면**: 영어 페이지나 `tools/pricing.json` 을 고친 뒤 `python3 tools/build-chat-context.py` 를 돌려 같이 커밋한다(안 하면 `check-site.py` 가 막는다). 약 23,000 토큰(자 수/4)이고 프롬프트 캐시에 올라간다.
 
@@ -66,10 +67,15 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 
 - 비밀값(`npx wrangler secret put <이름> [--env sandbox]`): `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`. 없으면 `/api/chat` 은 503 `chat_unavailable`.
 - 변수(`wrangler.jsonc`): `ALLOWED_ORIGIN`(이 Worker 가 받는 사이트 주소 — Origin 이 다르면 403), `CHAT_DAILY_LIMIT`(500), `CHAT_MONTHLY_LIMIT`(5000). 넘으면 429 `chat_limit_reached`.
-- KV `CHAT_COUNTERS`: 하루 호출 수(`day:YYYY-MM-DD`, UTC, 40일 뒤 자동 삭제) 하나만 쓴다. sandbox 는 `shouarchive-chat-sandbox`. 운영은 `npx wrangler kv namespace create shouarchive-chat` 후 `wrangler.jsonc` 의 TODO 주석을 푼다. 한 달 합계 = 그 달 day 키의 합. 동시에 몰리면 몇 건 넘을 수 있는 근사치다 — **실제 비용을 막는 마지막 장치는 Anthropic Console 의 월 지출 한도**다.
+- 방문자별 속도 제한 `CHAT_RATE`(Workers Rate Limiting 바인딩, `ratelimits` — 5번 / 10초, namespace_id 운영 `1001` · sandbox `1002`): 열쇠 = SHA-256(`CF-Connecting-IP` + 고정 문자열). IP · 열쇠는 저장 · 로그하지 않고 Cloudflare 가 10초 동안만 센다. 바인딩이 없으면 `/api/chat` 은 503 이다. 넘으면 429 `slow_down`(Turnstile · 모델 호출 전에 끊김) — 화면은 「잠시 후 다시 보내 주세요」, 하루 상한은 `chat_limit_reached`(「이메일로」), Turnstile 실패는 `turnstile_failed`(「새로고침」) 로 문구가 따로다(`assets/chat.js`).
+- KV `CHAT_COUNTERS`: 하루 호출 수(`day:YYYY-MM-DD`, UTC, 40일 뒤 자동 삭제) 하나만 쓴다. sandbox 는 `shouarchive-chat-sandbox`, 운영은 `shouarchive-chat`(id `fd522c8a804e48e6bd0170576bcfa1b4`, 2026-12-09 만들어 `wrangler.jsonc` 최상위에 연결 — 챗봇은 여전히 닫혀 있다). 한 달 합계 = 그 달 day 키의 합. 동시에 몰리면 몇 건 넘을 수 있는 근사치다 — **실제 비용을 막는 마지막 장치는 Anthropic Console 의 월 지출 한도**다.
 - Turnstile: 실제 invisible 위젯 `shouarchive-chat`(호스트 sandbox · 운영 둘 다). sandbox 는 `tools/deploy-sandbox.py` 가 사이트 키를 6개 `support.html` 에 채우고, 비밀 키는 `TURNSTILE_SECRET` 비밀값(`--env sandbox`). 운영에 켤 때 같은 사이트 키를 6개 `support.html` 의 `data-chat-sitekey` 에 넣고 운영 Worker 에도 `TURNSTILE_SECRET` 을 넣는다.
 
-**개인정보**: 대화 내용 · 토큰 · IP · 키를 로그에 남기지 않고(Worker 는 오류 분류 숫자만 `console.error`), Turnstile 확인에 IP 를 보내지 않으며, KV 에는 하루 호출 수만 둔다. 방문자 대화는 Anthropic API 로 전달된다 — 켜기 전에 개인정보 처리방침(`privacy.html` 6개 언어)에 이 사실을 적을 것(아직 안 적음).
+**개인정보**: 대화 내용 · 토큰 · IP · 키를 로그에 남기지 않고(Worker 는 오류 분류 숫자만 `console.error`), Turnstile 확인에 IP 를 보내지 않으며, KV 에는 하루 호출 수만 둔다. 방문자 대화는 Anthropic API 로 전달된다 — 개인정보 처리방침(`privacy.html` 6개 언어) 6항 끝에 「지원 페이지 「물어보기」」 항목을 적었다(2026-12-09, 시행일은 그대로). **운영에 켜기 전에 같은 방침의 다른 문장과 맞출 것**: 요약 · 6항 「쿠키 · 추적 없음」 줄 · 9항 「개인정보를 나누는 대상은 … Paddle뿐」 · 12항 「받는 곳과 나라」 에는 아직 Anthropic · Turnstile 이 없다.
+
+**평가 돌리기** (질문마다 Anthropic 비용 — Jin 이 시킬 때만): sandbox 에만 평가 경로가 있다 — `wrangler.jsonc` 의 `env.sandbox.vars.CHAT_EVAL_ENABLED = "true"` + 비밀값 `CHAT_EVAL_SECRET`(`--env sandbox`)이고, 머리글 `x-chat-eval` 이 그 값과 같으면 **Turnstile 만** 건너뛴다(속도 제한 · 하루 상한 · Origin 은 그대로, 운영 설정에는 이 변수가 없다). 비밀값은 `~/.config/shouarchive/chat-eval.env`(저장소 밖 · chmod 600)의 `CHAT_EVAL_SECRET` 과 같다. sandbox 사이트는 Cloudflare Access 뒤라 실행기가 닿으려면 Jin 이 한 번 준비한다: Zero Trust › Access › Service Auth 에서 Service Token 을 만들고, sandbox 앱 정책에 「Service Auth」 로 그 토큰을 허용한 뒤 `CF_ACCESS_CLIENT_ID` · `CF_ACCESS_CLIENT_SECRET` 두 줄을 같은 env 파일에 넣는다. 그다음 `python3 tools/run-chat-eval.py`(결과는 `build/chat-eval/<시각>.json`, 자동 검사 = must_include / must_not_include, expected 는 눈으로 대조). 먼저 `--dry-run` 으로 보낼 내용을 본다.
+
+**운영에 켜기 체크리스트**: ① 개인정보 처리방침 다른 문장 맞추기(위) 와 방침 시행일 · 공개(별도 병합) ② 운영 Worker 비밀값 `ANTHROPIC_API_KEY` · `TURNSTILE_SECRET`(`npx wrangler secret put <이름>`) ③ 6개 `support.html` 의 `data-chat-sitekey` 에 사이트 키 ④ Anthropic Console 월 지출 한도 ⑤ sandbox 평가 통과 확인 ⑥ `deploy` 병합(운영 속도 제한 · KV 는 이미 설정됨).
 
 **배포**: sandbox 는 `python3 tools/deploy-sandbox.py`(저장소 루트에서 `npm install` 필요 — Worker 번들이 `@anthropic-ai/sdk` 를 쓴다). 형 검사는 `npm run typecheck`. 운영은 `deploy` 브랜치 병합으로만 — 그 전에 위 필요한 값을 운영에 채운다.
 

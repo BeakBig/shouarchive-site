@@ -5,6 +5,8 @@
 //   - 대화 내용 · Turnstile 토큰 · IP · API 키를 로그에 남기지 않는다 (console.* 에는 고정 문구 · 숫자만).
 //   - Turnstile 확인 요청에 remoteip 를 보내지 않는다.
 //   - KV 에는 하루 호출 수(day:YYYY-MM-DD)만 쓴다.
+//   - 방문자별 속도 제한(Workers Rate Limiting 바인딩)의 열쇠는 IP 에 고정 문자열을 섞어 SHA-256 으로 만든 값이다 —
+//     IP 도 열쇠도 저장 · 로그하지 않는다(Cloudflare 가 10초 동안만 센다).
 import Anthropic from "@anthropic-ai/sdk";
 import { STATIC_SYSTEM, SUPPORTED_LANGS, languageNote, type Lang } from "./prompt";
 
@@ -18,6 +20,12 @@ interface Env {
   CHAT_MONTHLY_LIMIT?: string;
   // KV — 하루 호출 수. 운영 환경에는 아직 만들지 않았다(wrangler.jsonc 의 TODO) → 없으면 챗봇 닫힘
   CHAT_COUNTERS?: KVNamespace;
+  // 방문자별 속도 제한 — wrangler.jsonc 의 ratelimits (5번 / 10초). 없으면 챗봇 닫힘
+  CHAT_RATE?: RateLimit;
+  // 평가 경로(sandbox 전용): 변수 CHAT_EVAL_ENABLED === "true" 이고 머리글 x-chat-eval 이 비밀값 CHAT_EVAL_SECRET 과 같으면 Turnstile 만 건너뛴다.
+  // 운영(최상위) 설정에는 CHAT_EVAL_ENABLED 를 두지 않는다.
+  CHAT_EVAL_ENABLED?: string;
+  CHAT_EVAL_SECRET?: string;
 }
 
 const MODEL = "claude-haiku-5-5";
@@ -32,6 +40,8 @@ const DEFAULT_DAILY = 500;
 const DEFAULT_MONTHLY = 5000;
 const KV_TTL_SECONDS = 40 * 24 * 60 * 60;
 const MONTH_CACHE_MS = 5 * 60 * 1000;
+// 속도 제한 열쇠에 섞는 고정 문자열 — IP 를 그대로 열쇠로 쓰지 않으려는 용도(비밀이 아니다)
+const RATE_KEY_SALT = "shouarchive-chat-rate-v1";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
@@ -80,6 +90,33 @@ function validate(body: unknown): { messages: ChatMessage[]; token: string; lang
   const token = typeof turnstileToken === "string" ? turnstileToken : "";
   const safeLang = (SUPPORTED_LANGS as readonly string[]).includes(lang as string) ? (lang as Lang) : "en";
   return { messages: clean, token, lang: safeLang };
+}
+
+async function sha256Bytes(text: string): Promise<Uint8Array> {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+}
+
+/** 방문자 열쇠 — SHA-256(IP + 고정 문자열)의 hex. 저장 · 로그하지 않는다. */
+async function visitorKey(request: Request): Promise<string> {
+  const ip = request.headers.get("cf-connecting-ip") ?? "";
+  const bytes = await sha256Bytes(ip + RATE_KEY_SALT);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** 상수 시간 비교 — 둘 다 SHA-256 으로 길이를 맞춘 뒤 전부 훑는다. */
+async function safeEqual(a: string, b: string): Promise<boolean> {
+  const [x, y] = await Promise.all([sha256Bytes(a), sha256Bytes(b)]);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
+/** sandbox 평가 경로 — 변수가 켜져 있고 머리글이 비밀값과 같을 때만 참. */
+async function isEvalRequest(request: Request, env: Env): Promise<boolean> {
+  if (env.CHAT_EVAL_ENABLED !== "true" || !env.CHAT_EVAL_SECRET) return false;
+  const sent = request.headers.get("x-chat-eval");
+  if (!sent) return false;
+  return safeEqual(sent, env.CHAT_EVAL_SECRET);
 }
 
 /** Turnstile 토큰은 한 번만 쓸 수 있어 요청마다 서버에서 확인한다. IP(remoteip)는 보내지 않는다. */
@@ -211,6 +248,11 @@ export default {
     // 사이트 자신의 주소에서 온 요청만 (브라우저는 POST 에 Origin 을 항상 붙인다)
     if (request.headers.get("origin") !== env.ALLOWED_ORIGIN) return json(403, "bad_origin");
 
+    // 방문자별 속도 제한 (5번 / 10초) — Origin 바로 뒤, 본문 · Turnstile 앞. 바인딩이 없으면 닫는다.
+    if (!env.CHAT_RATE) return json(503, "chat_unavailable");
+    const rate = await env.CHAT_RATE.limit({ key: await visitorKey(request) });
+    if (!rate.success) return json(429, "slow_down");
+
     const declared = Number(request.headers.get("content-length"));
     if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return json(400, "too_long");
     const raw = await request.text();
@@ -225,9 +267,12 @@ export default {
     if (checked instanceof Response) return checked;
 
     if (!env.TURNSTILE_SECRET) return json(503, "chat_unavailable");
-    const turnstile = await verifyTurnstile(env.TURNSTILE_SECRET, checked.token);
-    if (turnstile === "failed") return json(403, "turnstile_failed");
-    if (turnstile === "error") return json(503, "chat_unavailable");
+    // 평가 경로면 Turnstile 만 건너뛴다 (속도 제한 · 상한 · Origin 은 그대로)
+    if (!(await isEvalRequest(request, env))) {
+      const turnstile = await verifyTurnstile(env.TURNSTILE_SECRET, checked.token);
+      if (turnstile === "failed") return json(403, "turnstile_failed");
+      if (turnstile === "error") return json(503, "chat_unavailable");
+    }
 
     // 키가 아직 없으면(Jin 이 넣기 전) 세지 않고 닫는다
     if (!env.ANTHROPIC_API_KEY || !env.CHAT_COUNTERS) return json(503, "chat_unavailable");

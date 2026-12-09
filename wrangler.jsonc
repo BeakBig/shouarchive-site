@@ -47,11 +47,8 @@
       "vars": {
         "ALLOWED_ORIGIN": "https://shouarchive-sandbox.beakbig.com",
         "CHAT_DAILY_LIMIT": "500",
-        "CHAT_MONTHLY_LIMIT": "5000",
-        // 시험 전용 — Cloudflare 가 공개한 「항상 통과」 Turnstile 시험 비밀 키(1x0000…AA). 어떤 토큰이든 통과한다.
-        // 진짜 Turnstile 위젯을 만든 뒤에는 이 줄을 지우고 `npx wrangler secret put TURNSTILE_SECRET --env sandbox` 로 바꾼다.
-        // 운영에는 절대 쓰지 않는다 (운영 최상위 vars 에는 없다).
-        "TURNSTILE_SECRET": "1x0000000000000000000000000000000AA"
+        "CHAT_MONTHLY_LIMIT": "5000"
+        // TURNSTILE_SECRET 은 비밀값 — 실제 위젯 shouarchive-chat 의 Secret key 를 `npx wrangler secret put TURNSTILE_SECRET --env sandbox` 로 넣었다(2026-12-09 Jin).
       },
       "kv_namespaces": [
         { "binding": "CHAT_COUNTERS", "id": "0b4602e565a4421391874d507e6965ff" } // shouarchive-chat-sandbox

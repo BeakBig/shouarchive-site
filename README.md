@@ -67,7 +67,7 @@ ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Ma
 - 비밀값(`npx wrangler secret put <이름> [--env sandbox]`): `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`. 없으면 `/api/chat` 은 503 `chat_unavailable`.
 - 변수(`wrangler.jsonc`): `ALLOWED_ORIGIN`(이 Worker 가 받는 사이트 주소 — Origin 이 다르면 403), `CHAT_DAILY_LIMIT`(500), `CHAT_MONTHLY_LIMIT`(5000). 넘으면 429 `chat_limit_reached`.
 - KV `CHAT_COUNTERS`: 하루 호출 수(`day:YYYY-MM-DD`, UTC, 40일 뒤 자동 삭제) 하나만 쓴다. sandbox 는 `shouarchive-chat-sandbox`. 운영은 `npx wrangler kv namespace create shouarchive-chat` 후 `wrangler.jsonc` 의 TODO 주석을 푼다. 한 달 합계 = 그 달 day 키의 합. 동시에 몰리면 몇 건 넘을 수 있는 근사치다 — **실제 비용을 막는 마지막 장치는 Anthropic Console 의 월 지출 한도**다.
-- Turnstile: sandbox 는 Cloudflare 공식 시험 키(항상 통과 — sandbox 의 `TURNSTILE_SECRET` 변수 · `tools/deploy-sandbox.py` 의 시험 사이트 키). 운영 전에 대시보드에서 invisible 위젯을 만들어, 사이트 키를 6개 `support.html` 의 `data-chat-sitekey` 에, 비밀 키를 `TURNSTILE_SECRET` 비밀값으로 넣는다.
+- Turnstile: 실제 invisible 위젯 `shouarchive-chat`(호스트 sandbox · 운영 둘 다). sandbox 는 `tools/deploy-sandbox.py` 가 사이트 키를 6개 `support.html` 에 채우고, 비밀 키는 `TURNSTILE_SECRET` 비밀값(`--env sandbox`). 운영에 켤 때 같은 사이트 키를 6개 `support.html` 의 `data-chat-sitekey` 에 넣고 운영 Worker 에도 `TURNSTILE_SECRET` 을 넣는다.
 
 **개인정보**: 대화 내용 · 토큰 · IP · 키를 로그에 남기지 않고(Worker 는 오류 분류 숫자만 `console.error`), Turnstile 확인에 IP 를 보내지 않으며, KV 에는 하루 호출 수만 둔다. 방문자 대화는 Anthropic API 로 전달된다 — 켜기 전에 개인정보 처리방침(`privacy.html` 6개 언어)에 이 사실을 적을 것(아직 안 적음).
 

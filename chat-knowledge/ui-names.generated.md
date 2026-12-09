@@ -53,6 +53,7 @@ The app shows these names in the language of the Mac. When you name a screen, me
 | Inspect a sample file | 샘플 파일 검사 | サンプルファイルを検査 | 检查示例文件 | 檢查範例檔案 | Inspeccionar un archivo de muestra |
 | Show Getting Started Guide | 시작하기 가이드 보기 | はじめにガイドを表示 | 显示入门指南 | 顯示入門指南 | Mostrar la guía de inicio |
 | API Key | API 키 | API キー | API 密钥 | API 金鑰 | Clave de API |
+| Keys | 키 | キー | 密钥 | 金鑰 | Claves |
 | Profile | 프로파일 | プロファイル | 描述文件 | 描述檔 | Perfil |
 | Artifact Inspection | 산출물 검사 | ビルド成果物検査 | 产物检查 | 產物檢查 | Inspección de artefactos |
 | Trigger | 트리거 | トリガー | 触发器 | 觸發器 | Disparador |

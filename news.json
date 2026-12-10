@@ -2,6 +2,74 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-09-views-to-compose-migration",
+      "platforms": [
+        "android"
+      ],
+      "category": "tools",
+      "published": "2026-12-09",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/migrate-views-ui-to-jetpack-compose?hl=es"
+      },
+      "title": {
+        "ko": "Android Studio Rabbit 3 — AI 에이전트로 XML 뷰 화면을 Jetpack Compose 로 옮기기",
+        "en": "Android Studio Rabbit 3: migrate Views UI to Jetpack Compose with your AI agent",
+        "ja": "Android Studio Rabbit 3 — AI エージェントで XML ビュー画面を Jetpack Compose に移行",
+        "zh-Hans": "Android Studio Rabbit 3 — 用 AI 代理将 XML View 界面迁移到 Jetpack Compose",
+        "zh-Hant": "Android Studio Rabbit 3 — 用 AI 代理將 XML View 畫面遷移至 Jetpack Compose",
+        "es": "Android Studio Rabbit 3: migra tu IU de Views a Jetpack Compose con tu agente de IA"
+      },
+      "summary": {
+        "ko": "Android Studio Rabbit 3 에서 XML 뷰 화면을 Jetpack Compose 로 옮기는 기능을 쓸 수 있게 됐습니다 — 고른 AI 코딩 에이전트(Antigravity · Claude · Codex 등)가 레이아웃과 그 화면을 쓰는 코드 · 테마 · 테스트까지 옮기는 계획을 먼저 보여 주고 승인 뒤에 코드를 고치며, 옮기기 전후 스크린샷을 견준 보고서를 남기고 새 화면을 기능 플래그 뒤에 둘 수도 있습니다. 써 보려면 Rabbit 3 으로 올리고 레이아웃 XML 을 오른쪽 클릭해 「Migrate to Compose」 를 고른 뒤 설정 · 소개처럼 독립된 화면 두세 개부터 결과를 검토하고, 내장 에이전트에서 Gemini 를 쓰고 있다면 12월 17일 뒤 모델 제공자 설정에서 Gemini 가 빠지고 Antigravity 에이전트로 옮겨진다는 점도 확인하세요.",
+        "en": "Android Studio Rabbit 3 can now migrate XML Views screens to Jetpack Compose: the AI coding agent you choose (Antigravity, Claude, Codex or another) first proposes a plan covering the layout and the code, themes and tests around it, changes code only after you approve, compares before-and-after screenshots in an audit report, and can put the new screen behind a feature flag. To try it, update to Rabbit 3, right-click a layout XML file, choose Migrate to Compose and start with two or three self-contained screens such as settings or about; if you use Gemini in the built-in agent, note that after December 17 Gemini is removed from its Model Provider settings and users move to the Antigravity agent.",
+        "ja": "Android Studio Rabbit 3 で XML ビュー画面を Jetpack Compose に移行する機能が使えるようになりました。選んだ AI コーディング エージェント（Antigravity・Claude・Codex など）がレイアウトとそれを使うコード・テーマ・テストまで含めた移行計画を先に示し、承認後にコードを変更し、移行前後のスクリーンショットを比較したレポートを残し、新しい画面を機能フラグの後ろに置くこともできます。試すには Rabbit 3 に更新してレイアウト XML を右クリックし「Migrate to Compose」を選び、設定・概要のような独立した画面 2〜3 個から結果を確認し、組み込みエージェントで Gemini を使っている場合は 12 月 17 日以降モデル プロバイダ設定から Gemini が外れ Antigravity エージェントに移行される点にも注意してください。",
+        "zh-Hans": "Android Studio Rabbit 3 现已可以将 XML View 界面迁移到 Jetpack Compose：你选择的 AI 编程代理（Antigravity、Claude、Codex 等）会先给出涵盖布局及其相关代码、主题和测试的迁移计划，经你批准后才修改代码，并比较迁移前后的屏幕截图生成审核报告，还可以把新界面放在功能开关之后。如需试用，请升级到 Rabbit 3，右键点击布局 XML 文件并选择 Migrate to Compose，先从设置、关于等两三个独立界面开始检查结果；如果你在内置代理中使用 Gemini，请注意 12 月 17 日之后 Gemini 将从模型提供方设置中移除，用户会转到 Antigravity 代理。",
+        "zh-Hant": "Android Studio Rabbit 3 現在可以將 XML View 畫面遷移至 Jetpack Compose：你選擇的 AI 程式設計代理（Antigravity、Claude、Codex 等）會先提出涵蓋版面配置及其相關程式碼、主題和測試的遷移計畫，經你核准後才修改程式碼，並比較遷移前後的螢幕截圖產生稽核報告，也可以把新畫面放在功能旗標之後。如要試用，請升級至 Rabbit 3，在版面配置 XML 檔案上按右鍵並選擇 Migrate to Compose，先從設定、關於等兩三個獨立畫面開始檢查結果；如果你在內建代理中使用 Gemini，請注意 12 月 17 日之後 Gemini 會從模型供應商設定中移除，使用者會改用 Antigravity 代理。",
+        "es": "Android Studio Rabbit 3 ya permite migrar pantallas de Views en XML a Jetpack Compose: el agente de programación con IA que elijas (Antigravity, Claude, Codex u otro) propone primero un plan que incluye el diseño y el código, los temas y las pruebas que lo rodean, solo cambia el código cuando lo apruebas, compara capturas de antes y después en un informe y puede dejar la nueva pantalla detrás de una marca de función. Para probarlo, actualiza a Rabbit 3, haz clic derecho en un archivo XML de diseño, elige Migrate to Compose y empieza por dos o tres pantallas independientes como ajustes o acerca de; si usas Gemini en el agente integrado, ten en cuenta que después del 17 de diciembre Gemini se retira de la configuración de proveedores de modelos y se pasa al agente Antigravity."
+      }
+    },
+    {
+      "id": "2026-12-09-large-project-build-guidance",
+      "platforms": [
+        "android"
+      ],
+      "category": "tools",
+      "published": "2026-12-09",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/opinionated-build-guidance-for-large-projects?hl=es"
+      },
+      "title": {
+        "ko": "대규모 Android 프로젝트용 빌드 모범 사례 가이드 공개",
+        "en": "New build best-practices guide for very large Android projects",
+        "ja": "大規模 Android プロジェクト向けビルドのベスト プラクティス ガイドを公開",
+        "zh-Hans": "面向超大型 Android 项目的构建最佳实践指南发布",
+        "zh-Hant": "超大型 Android 專案的建構最佳做法指南發布",
+        "es": "Nueva guía de buenas prácticas de compilación para proyectos Android muy grandes"
+      },
+      "summary": {
+        "ko": "Google 이 커뮤니티의 대규모 프로젝트 경험을 바탕으로 한 「아주 큰 프로젝트를 위한 모범 사례」 빌드 가이드와 예제 코드 저장소를 Android 개발자 사이트에 올리고, 빌드 속도 최적화 · 의존성 해석 오류 디버그 · Android Gradle 플러그인 문제 해결 · Build Analyzer 로 빌드 성능 문제 해결 페이지도 고쳤습니다. 앱이 커지며 빌드가 느려졌다면 이 가이드와 고쳐진 문제 해결 페이지를 읽고 지금 빌드 설정과 견줘 보세요.",
+        "en": "Google published a best practices guide for very large projects, with an accompanying code repository, drawn from large projects in the community, and updated the pages on optimizing build speed, debugging dependency resolution errors, troubleshooting the Android Gradle plugin and troubleshooting build performance with Build Analyzer. If your builds have slowed as your app grew, read the guide and the updated troubleshooting pages and compare them with your current build setup.",
+        "ja": "Google はコミュニティの大規模プロジェクトの経験をもとにした「非常に大規模なプロジェクトのベスト プラクティス」ガイドとサンプル コード リポジトリを公開し、ビルド速度の最適化・依存関係解決エラーのデバッグ・Android Gradle プラグインのトラブルシューティング・Build Analyzer によるビルド パフォーマンスのトラブルシューティングのページも更新しました。アプリの成長とともにビルドが遅くなっているなら、このガイドと更新されたページを読み、現在のビルド設定と比べてみてください。",
+        "zh-Hans": "Google 根据社区大型项目的实际经验发布了《超大型项目最佳实践》构建指南及配套代码库，并更新了优化构建速度、调试依赖项解析错误、排查 Android Gradle 插件问题以及使用 Build Analyzer 排查构建性能问题等页面。如果应用变大后构建变慢，请阅读该指南和更新后的排查页面，并与当前的构建设置进行对照。",
+        "zh-Hant": "Google 根據社群大型專案的實際經驗發布了「超大型專案最佳做法」建構指南及配套程式碼存放區，並更新了最佳化建構速度、偵錯依附元件解析錯誤、排解 Android Gradle 外掛程式問題，以及使用 Build Analyzer 排解建構效能問題等頁面。如果應用程式變大後建構變慢，請閱讀這份指南和更新後的排解頁面，並與目前的建構設定對照。",
+        "es": "Google publicó una guía de buenas prácticas para proyectos muy grandes, con un repositorio de código de ejemplo, basada en proyectos grandes de la comunidad, y actualizó las páginas sobre optimizar la velocidad de compilación, depurar errores de resolución de dependencias, solucionar problemas del complemento de Android para Gradle y solucionar problemas de rendimiento de compilación con Build Analyzer. Si tus compilaciones se volvieron lentas a medida que creció tu app, lee la guía y las páginas actualizadas y compáralas con tu configuración de compilación actual."
+      }
+    },
+    {
       "id": "2026-12-08-mlkit-decisions-api",
       "platforms": [
         "android"

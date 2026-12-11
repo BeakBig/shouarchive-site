@@ -2,6 +2,40 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-10-intelligent-eyewear-audio",
+      "platforms": [
+        "android"
+      ],
+      "category": "platform",
+      "published": "2026-12-10",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/start-building-audio-experiences-for-intelligent-eyewear-today?hl=es"
+      },
+      "title": {
+        "ko": "Android XR 지능형 안경 판매 시작 — 휴대폰 앱에서 안경용 오디오 기능 만들기",
+        "en": "Android XR intelligent eyewear goes on sale — build audio experiences for glasses from your phone app",
+        "ja": "Android XR のインテリジェント アイウェアが発売 — スマートフォン アプリからグラス向けオーディオ機能を作る",
+        "zh-Hans": "Android XR 智能眼镜开售 — 从手机应用为眼镜打造音频体验",
+        "zh-Hant": "Android XR 智慧眼鏡開賣 — 從手機應用程式為眼鏡打造音訊體驗",
+        "es": "Las gafas inteligentes con Android XR salen a la venta: crea experiencias de audio para gafas desde tu app móvil"
+      },
+      "summary": {
+        "ko": "Samsung 과 함께 만든 Gentle Monster · Warby Parker 의 지능형 안경(Intelligent Eyewear)이 판매를 시작했고(Pixel · Samsung 휴대폰과 iPhone 에서 동작, iOS SDK 는 2027년 예정), 휴대폰 앱은 Jetpack Projected 라이브러리로 안경에 음성 · 오디오 기능을 띄울 수 있으며 중요도 높음(high · max) 채널에 제목이 있고 방해 금지 등 사용자 설정을 따르는 알림은 안경으로도 전달됩니다. 만들어 보려면 Android Studio 에서 안경과 휴대폰 가상 기기를 짝지은 Android XR 에뮬레이터로 음성 명령 · 터치패드 동작을 시험하고, GitHub 의 XR Museum Audio Tour 예제와 새 소리 디자인 · earcon 가이드를 참고하세요.",
+        "en": "Gentle Monster and Warby Parker intelligent eyewear, built with Samsung, is now on sale (it works with Pixel and Samsung phones and iPhone, with an iOS SDK planned for 2027); phone apps can drive voice and audio experiences on the glasses with the Jetpack Projected library, and notifications on a high or max importance channel that have a title and respect user preferences such as Do Not Disturb are bridged to the glasses. To start, pair glasses and host phone virtual devices in the Android XR Emulator in Android Studio to test voice commands and touchpad gestures, and look at the XR Museum Audio Tour sample on GitHub and the updated sound design and earcon guidance.",
+        "ja": "Samsung と共同で作られた Gentle Monster・Warby Parker のインテリジェント アイウェアが発売され（Pixel・Samsung のスマートフォンと iPhone で動作、iOS SDK は 2027 年予定）、スマートフォン アプリは Jetpack Projected ライブラリでグラスに音声・オーディオ機能を表示でき、重要度が高い（high・max）チャネルでタイトルがあり、おやすみモードなどユーザー設定に従う通知はグラスにも転送されます。試すには Android Studio でグラスとスマートフォンの仮想デバイスをペアにした Android XR Emulator で音声コマンドやタッチパッド操作をテストし、GitHub の XR Museum Audio Tour サンプルと更新されたサウンド デザイン・earcon ガイドを参照してください。",
+        "zh-Hans": "与 Samsung 合作打造的 Gentle Monster 和 Warby Parker 智能眼镜现已开售（支持 Pixel、Samsung 手机和 iPhone，iOS SDK 计划于 2027 年推出），手机应用可以通过 Jetpack Projected 库在眼镜上提供语音和音频体验，位于高或最高（high、max）重要性渠道、带有标题并遵守勿扰模式等用户设置的通知也会转发到眼镜。如需上手，请在 Android Studio 中用 Android XR 模拟器将眼镜和手机虚拟设备配对，测试语音命令和触控板手势，并参考 GitHub 上的 XR Museum Audio Tour 示例以及更新后的声音设计和 earcon 指南。",
+        "zh-Hant": "與 Samsung 合作打造的 Gentle Monster 和 Warby Parker 智慧眼鏡現已開賣（支援 Pixel、Samsung 手機和 iPhone，iOS SDK 預計於 2027 年推出），手機應用程式可以透過 Jetpack Projected 程式庫在眼鏡上提供語音和音訊體驗，位於高或最高（high、max）重要性管道、帶有標題並遵守零打擾等使用者設定的通知也會轉送到眼鏡。如要上手，請在 Android Studio 中用 Android XR 模擬器將眼鏡和手機虛擬裝置配對，測試語音指令和觸控板手勢，並參考 GitHub 上的 XR Museum Audio Tour 範例以及更新後的聲音設計和 earcon 指南。",
+        "es": "Ya están a la venta las gafas inteligentes de Gentle Monster y Warby Parker, creadas con Samsung (funcionan con teléfonos Pixel y Samsung y con iPhone, con un SDK para iOS previsto para 2027); las apps móviles pueden llevar experiencias de voz y audio a las gafas con la biblioteca Jetpack Projected, y las notificaciones de un canal de importancia alta o máxima que tienen título y respetan las preferencias del usuario, como No molestar, se envían también a las gafas. Para empezar, empareja dispositivos virtuales de gafas y teléfono en el Android XR Emulator de Android Studio para probar comandos de voz y gestos del panel táctil, y consulta el ejemplo XR Museum Audio Tour en GitHub y la guía actualizada de diseño de sonido y earcons."
+      }
+    },
+    {
       "id": "2026-12-09-views-to-compose-migration",
       "platforms": [
         "android"

@@ -2,6 +2,60 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-14-subscription-group-purchases",
+      "platforms": [
+        "ios"
+      ],
+      "category": "business",
+      "published": "2026-12-14",
+      "deadline": null,
+      "source": "Apple",
+      "url": "https://developer.apple.com/news/scale-subscriptions-with-group-purchases",
+      "title": {
+        "ko": "구독 그룹 구매(Group Purchases) 시작 — 한 번의 인앱 결제로 여러 좌석",
+        "en": "Group Purchases for subscriptions — multiple seats in one In-App Purchase",
+        "ja": "サブスクリプションのグループ購入（Group Purchases）開始 — 1 回の App 内課金で複数シート",
+        "zh-Hans": "订阅推出群组购买（Group Purchases）— 一次 App 内购买多个席位",
+        "zh-Hant": "訂閱推出群組購買（Group Purchases）— 一次 App 內購買多個席位",
+        "es": "Compras en grupo (Group Purchases) para suscripciones: varias plazas en una sola compra"
+      },
+      "summary": {
+        "ko": "이제 구독자가 자동 갱신 구독의 좌석 여러 개를 한 번의 인앱 결제로 사서 다른 사람을 초대할 수 있습니다(초대 · 좌석 재배정은 Apple 이 처리하고, 멤버는 각자 자기 Apple 계정으로 참여). 좌석 여러 개 구매(multiseat)는 예전에 설정을 바꾸지 않았다면 App Store Connect 에서 기본으로 켜져 있으니 좌석당 가격이나 최대 5단계 수량 할인을 확인하고, 앱 안에서 그룹 가격을 보여 주고 좌석을 팔려면 Xcode 27.3 이상에서 StoreKit 2 의 multiseat API 를 쓰세요.",
+        "en": "Subscribers can now buy multiple seats of an auto-renewable subscription with a single In-App Purchase and invite others to join; Apple handles invitations and seat reassignment, and each member joins with their own Apple Account. Multiseat purchases are on by default in App Store Connect unless you previously changed the setting, so review the per-seat price or up to five volume discount tiers, and adopt the StoreKit 2 multiseat APIs with Xcode 27.3 or later to show group pricing and sell seats in your app.",
+        "ja": "自動更新サブスクリプションのシートを、購読者が 1 回の App 内課金で複数購入し、ほかの人を招待できるようになりました(招待とシートの再割り当ては Apple が処理し、メンバーはそれぞれ自分の Apple アカウントで参加します)。複数シート購入(multiseat)は、以前に設定を変更していなければ App Store Connect でデフォルトでオンになっているため、シートごとの価格または最大 5 段階のボリュームディスカウントを確認し、App 内でグループ価格を表示してシートを販売するには Xcode 27.3 以降で StoreKit 2 の multiseat API を採用してください。",
+        "zh-Hans": "订阅者现在可以通过一次 App 内购买为自动续期订阅购买多个席位，并邀请其他人加入；邀请和席位重新分配由 Apple 处理，每位成员使用自己的 Apple 账户加入。除非你之前更改过该设置，多席位购买（multiseat）在 App Store Connect 中默认开启，请检查每席位价格或最多五档批量折扣；如需在 App 中显示群组价格并销售席位，请使用 Xcode 27.3 或更高版本采用 StoreKit 2 的 multiseat API。",
+        "zh-Hant": "訂閱者現在可以透過一次 App 內購買為自動續訂訂閱購買多個席位，並邀請其他人加入；邀請與席位重新分配由 Apple 處理，每位成員使用自己的 Apple 帳號加入。除非你先前變更過該設定，多席位購買（multiseat）在 App Store Connect 中預設為開啟，請檢查每席位價格或最多五級的數量折扣；若要在 App 中顯示群組價格並銷售席位，請使用 Xcode 27.3 或以上版本採用 StoreKit 2 的 multiseat API。",
+        "es": "Ahora los suscriptores pueden comprar varias plazas de una suscripción con renovación automática en una sola compra dentro de la app e invitar a otras personas; Apple gestiona las invitaciones y la reasignación de plazas, y cada miembro se une con su propia cuenta de Apple. Las compras multiplaza (multiseat) están activadas por defecto en App Store Connect salvo que hayas cambiado antes ese ajuste, así que revisa el precio por plaza o los hasta cinco niveles de descuento por volumen, y adopta las API multiseat de StoreKit 2 con Xcode 27.3 o posterior para mostrar precios de grupo y vender plazas en tu app."
+      }
+    },
+    {
+      "id": "2026-12-14-app-replacement",
+      "platforms": [
+        "ios"
+      ],
+      "category": "platform",
+      "published": "2026-12-14",
+      "deadline": null,
+      "source": "Apple",
+      "url": "https://developer.apple.com/news/migrate-users-with-app-replacement",
+      "title": {
+        "ko": "App Replacement — 기존 사용자를 새 앱으로 옮기기 (iOS · iPadOS 27.2)",
+        "en": "App Replacement — move existing users to a new app (iOS and iPadOS 27.2)",
+        "ja": "App Replacement — 既存ユーザーを新しい App へ移行 (iOS・iPadOS 27.2)",
+        "zh-Hans": "App Replacement — 将现有用户迁移到新 App（iOS 和 iPadOS 27.2）",
+        "zh-Hant": "App Replacement — 將現有使用者移轉到新 App（iOS 與 iPadOS 27.2）",
+        "es": "App Replacement: pasa a tus usuarios actuales a una app nueva (iOS y iPadOS 27.2)"
+      },
+      "summary": {
+        "ko": "iOS · iPadOS 27.2 부터 같은 목적 · 기능의 새 앱이 기존 앱을 대신할 수 있습니다 — 사용자가 새 앱을 처음 열면 데이터 · 설정을 옮길지 묻고, 동의하면 새 앱이 홈 화면의 기존 앱 아이콘 자리를 이어받으며, 옮기기가 끝나면 시스템이 기존 앱을 자동으로 지웁니다. 두 앱이 같은 Apple Developer Program 계정에 있어야 하고, App Replacement Request 를 제출해 기존 앱 식별자를 적는 App Replacement Entitlement 를 받은 뒤, 출시 제출 전에 TestFlight 에서 옮기기 전체 흐름을 시험하세요.",
+        "en": "Starting with iOS 27.2 and iPadOS 27.2, a new app with the same purpose and functionality can replace your existing app: when users first open it, it asks whether to transfer their data and settings, then takes over the original app's Home Screen icon, and the system removes the original app once migration finishes. Both apps must belong to the same Apple Developer Program account; submit an App Replacement Request to get the App Replacement Entitlement, which lists the original app identifiers, and test the full migration flow in TestFlight before you submit for release.",
+        "ja": "iOS 27.2 と iPadOS 27.2 以降、同じ目的と機能を持つ新しい App が既存の App を置き換えられるようになりました。ユーザーが新しい App を初めて開くとデータと設定を移すかどうかを尋ね、同意するとホーム画面で元の App のアイコンを引き継ぎ、移行が終わるとシステムが元の App を自動で削除します。両方の App が同じ Apple Developer Program アカウントに属している必要があり、App Replacement Request を提出して元の App の識別子を記載する App Replacement Entitlement を取得し、リリースに提出する前に TestFlight で移行の流れ全体をテストしてください。",
+        "zh-Hans": "从 iOS 27.2 和 iPadOS 27.2 开始，用途和功能相同的新 App 可以替换你现有的 App：用户首次打开新 App 时会被询问是否迁移数据和设置，确认后新 App 接管原 App 在主屏幕上的图标，迁移完成后系统会自动移除原 App。两个 App 必须属于同一个 Apple Developer Program 账户；请提交 App Replacement Request 以获取列出原 App 标识符的 App Replacement Entitlement，并在提交发布前通过 TestFlight 测试完整的迁移流程。",
+        "zh-Hant": "從 iOS 27.2 與 iPadOS 27.2 開始，用途與功能相同的新 App 可以取代你現有的 App：使用者首次開啟新 App 時會被詢問是否移轉資料與設定，確認後新 App 接手原 App 在主畫面上的圖像，移轉完成後系統會自動移除原 App。兩個 App 必須屬於同一個 Apple Developer Program 帳號；請提交 App Replacement Request 以取得列出原 App 識別碼的 App Replacement Entitlement，並在提交發布前透過 TestFlight 測試完整的移轉流程。",
+        "es": "A partir de iOS 27.2 y iPadOS 27.2, una app nueva con el mismo propósito y funciones puede sustituir a tu app actual: la primera vez que se abre pregunta si se quieren transferir los datos y ajustes, ocupa el icono de la app original en la pantalla de inicio y el sistema elimina la app original al terminar la migración. Ambas apps deben pertenecer a la misma cuenta del Apple Developer Program; envía una App Replacement Request para obtener el App Replacement Entitlement, que indica los identificadores de las apps originales, y prueba todo el flujo de migración en TestFlight antes de enviarla para su publicación."
+      }
+    },
+    {
       "id": "2026-12-10-intelligent-eyewear-audio",
       "platforms": [
         "android"

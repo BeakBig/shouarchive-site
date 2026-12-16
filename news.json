@@ -2,6 +2,128 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-15-os-27-4-betas",
+      "platforms": [
+        "ios"
+      ],
+      "category": "platform",
+      "published": "2026-12-15",
+      "deadline": null,
+      "source": "Apple",
+      "url": "https://developer.apple.com/news/get-ready-with-latest-beta-27-4",
+      "title": {
+        "ko": "iOS · iPadOS · macOS 27.4 베타 공개 — 최신 Xcode 로 시험",
+        "en": "iOS, iPadOS and macOS 27.4 betas available — test with the latest Xcode",
+        "ja": "iOS・iPadOS・macOS 27.4 ベータを公開 — 最新の Xcode でテスト",
+        "zh-Hans": "iOS、iPadOS、macOS 27.4 Beta 发布 — 用最新 Xcode 测试",
+        "zh-Hant": "iOS、iPadOS、macOS 27.4 Beta 推出 — 用最新 Xcode 測試",
+        "es": "Ya están las betas de iOS, iPadOS y macOS 27.4: prueba con la última versión de Xcode"
+      },
+      "summary": {
+        "ko": "iOS · iPadOS · macOS · tvOS · visionOS · watchOS 27.4 베타가 나왔습니다. 최신 Xcode 로 빌드 · 시험해 앱이 이 버전들에서 그대로 동작하는지 확인해 두세요.",
+        "en": "Betas of iOS, iPadOS, macOS, tvOS, visionOS and watchOS 27.4 are out. Build and test with the latest version of Xcode and check that your app works as expected on these releases.",
+        "ja": "iOS・iPadOS・macOS・tvOS・visionOS・watchOS 27.4 のベータが公開されました。最新の Xcode でビルド・テストし、アプリがこれらのバージョンで問題なく動くか確認しておきましょう。",
+        "zh-Hans": "iOS、iPadOS、macOS、tvOS、visionOS 和 watchOS 27.4 Beta 已发布。请用最新版本的 Xcode 构建和测试，确认应用在这些版本上运行正常。",
+        "zh-Hant": "iOS、iPadOS、macOS、tvOS、visionOS 與 watchOS 27.4 Beta 已推出。請用最新版本的 Xcode 建置和測試，確認 App 在這些版本上運作正常。",
+        "es": "Ya están disponibles las betas de iOS, iPadOS, macOS, tvOS, visionOS y watchOS 27.4. Compila y prueba con la última versión de Xcode y comprueba que tu app funciona bien en estas versiones."
+      }
+    },
+    {
+      "id": "2026-12-15-android-cli-skills-update",
+      "platforms": [
+        "android"
+      ],
+      "category": "tools",
+      "published": "2026-12-15",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/android-cli-skills-compose-previews-crashlytics-profiling?hl=es"
+      },
+      "title": {
+        "ko": "Android CLI 새 기능 — Compose 미리보기 렌더링 · Crashlytics 신호 · 프로파일링 · 스킬 40개 이상",
+        "en": "What's new in Android CLI — Compose Preview rendering, Crashlytics signals, profiling and 40+ skills",
+        "ja": "Android CLI の新機能 — Compose プレビューのレンダリング・Crashlytics シグナル・プロファイリング・40 以上のスキル",
+        "zh-Hans": "Android CLI 新功能 — Compose 预览渲染、Crashlytics 信号、性能分析和 40 多项技能",
+        "zh-Hant": "Android CLI 新功能 — Compose 預覽算繪、Crashlytics 信號、效能分析和 40 多項技能",
+        "es": "Novedades de Android CLI: renderizado de vistas previas de Compose, señales de Crashlytics, perfilado y más de 40 skills"
+      },
+      "summary": {
+        "ko": "Android CLI 에 Compose 미리보기를 에뮬레이터 · IDE 없이 PNG 로 그리는 android preview, Firebase Crashlytics 의 비정상 종료 · ANR · 힙 덤프를 에이전트로 가져오는 android signals, 원격 실기기 예약과 기기 화면 미러링(android device remote · hub), 시스템 트레이스 · 힙 덤프 · APK/AAB 분석(android profiler · analyze) 등이 더해졌고, Google Antigravity · Claude Code · Codex 용 공식 플러그인과 40개가 넘는 Android 스킬이 나왔습니다. android update 로 CLI 를 올리고, android skills add 로 필요한 스킬을 넣은 뒤 android skills update --all 로 최신을 유지하세요.",
+        "en": "Android CLI adds android preview to render Compose Previews to PNG without an emulator or IDE, android signals to bring Firebase Crashlytics crashes, ANRs and heap dumps into your agent, remote physical devices and device mirroring (android device remote and hub), and system traces, heap dumps and APK/AAB analysis (android profiler and analyze), plus official plugins for Google Antigravity, Claude Code and Codex and more than 40 Android skills. Update with android update, add the skills you need with android skills add, and keep them current with android skills update --all.",
+        "ja": "Android CLI に、エミュレータや IDE なしで Compose プレビューを PNG にレンダリングする android preview、Firebase Crashlytics のクラッシュ・ANR・ヒープダンプをエージェントに取り込む android signals、リモートの実機とデバイスのミラーリング(android device remote・hub)、システムトレース・ヒープダンプ・APK/AAB の分析(android profiler・analyze)などが加わり、Google Antigravity・Claude Code・Codex 向けの公式プラグインと 40 を超える Android スキルも公開されました。android update で CLI を更新し、必要なスキルを android skills add で追加して、android skills update --all で最新に保ってください。",
+        "zh-Hans": "Android CLI 新增了无需模拟器或 IDE 即可将 Compose 预览渲染为 PNG 的 android preview、将 Firebase Crashlytics 的崩溃、ANR 和堆转储带入智能体的 android signals、远程真机与设备镜像（android device remote 和 hub），以及系统跟踪、堆转储和 APK/AAB 分析（android profiler 和 analyze）等功能，并推出了适用于 Google Antigravity、Claude Code 和 Codex 的官方插件以及 40 多项 Android 技能。请用 android update 更新 CLI，用 android skills add 添加所需技能，并用 android skills update --all 保持最新。",
+        "zh-Hant": "Android CLI 新增了不需模擬器或 IDE 就能將 Compose 預覽算繪為 PNG 的 android preview、將 Firebase Crashlytics 的當機、ANR 和堆積傾印帶入代理的 android signals、遠端實體裝置與裝置鏡像（android device remote 和 hub），以及系統追蹤、堆積傾印和 APK/AAB 分析（android profiler 和 analyze）等功能，並推出適用於 Google Antigravity、Claude Code 和 Codex 的官方外掛程式以及 40 多項 Android 技能。請用 android update 更新 CLI，用 android skills add 加入所需技能，並用 android skills update --all 保持最新。",
+        "es": "Android CLI añade android preview para renderizar vistas previas de Compose a PNG sin emulador ni IDE, android signals para llevar a tu agente los fallos, ANR y volcados de memoria de Firebase Crashlytics, dispositivos físicos remotos y duplicación de pantalla (android device remote y hub), y trazas del sistema, volcados de memoria y análisis de APK/AAB (android profiler y analyze), además de plugins oficiales para Google Antigravity, Claude Code y Codex y más de 40 skills de Android. Actualiza con android update, añade las skills que necesites con android skills add y mantenlas al día con android skills update --all."
+      }
+    },
+    {
+      "id": "2026-12-15-compose-performance-skill",
+      "platforms": [
+        "android"
+      ],
+      "category": "tools",
+      "published": "2026-12-15",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/jetpack-compose-performance-skill-ai-agent",
+      "title": {
+        "ko": "jetpack-compose-performance 스킬 — AI 코딩 에이전트로 Compose 성능 문제 잡기",
+        "en": "The jetpack-compose-performance skill — catching Compose performance gotchas with your AI coding agent",
+        "ja": "jetpack-compose-performance スキル — AI コーディングエージェントで Compose のパフォーマンス問題を見つける",
+        "zh-Hans": "jetpack-compose-performance 技能 — 用 AI 编程智能体发现 Compose 性能问题",
+        "zh-Hant": "jetpack-compose-performance 技能 — 用 AI 程式設計代理找出 Compose 效能問題",
+        "es": "La skill jetpack-compose-performance: detecta problemas de rendimiento de Compose con tu agente de programación con IA"
+      },
+      "summary": {
+        "ko": "공식 jetpack-compose-performance 스킬이 나와, AI 코딩 에이전트가 상태 · 레이아웃 · 지연 목록 · 애니메이션 등 7개 영역에서 백워드 쓰기나 프레임마다 일어나는 재구성 같은 Compose 성능 문제를 찾아 고치게 할 수 있습니다(Google Health 는 이 스킬이 찾은 수정 하나로 5초 유휴 동안의 메인 스레드 CPU 시간을 1,370ms 에서 3ms 로 줄임). Android CLI 를 설치하고 android skills add jetpack-compose-performance 로 넣은 뒤, 에이전트가 낸 수정은 직접 검토하고 실기기에서 Release 빌드를 프로파일링해 효과를 확인하세요.",
+        "en": "The official jetpack-compose-performance skill lets your AI coding agent find and fix Compose performance problems, such as backwards writes and per-frame recomposition, across seven areas including state, layouts, lazy layouts and animations; Google Health cut idle main-thread CPU time over 5 seconds from 1,370 ms to 3 ms with one fix it found. Install Android CLI, add the skill with android skills add jetpack-compose-performance, review every change the agent makes, and confirm the gains by profiling a Release build on real devices.",
+        "ja": "公式の jetpack-compose-performance スキルにより、AI コーディングエージェントが状態・レイアウト・Lazy レイアウト・アニメーションなど 7 つの領域で、逆方向の書き込みやフレームごとの再コンポーズといった Compose のパフォーマンス問題を見つけて修正できるようになりました(Google Health はこのスキルが見つけた修正 1 つで、5 秒間のアイドル時のメインスレッド CPU 時間を 1,370 ms から 3 ms に削減)。Android CLI をインストールして android skills add jetpack-compose-performance でスキルを追加し、エージェントの変更は自分でレビューして、Release ビルドを実機でプロファイリングして効果を確認してください。",
+        "zh-Hans": "官方 jetpack-compose-performance 技能让 AI 编程智能体可以在状态、布局、延迟布局、动画等 7 个方面查找并修复 Compose 性能问题，例如反向写入和每帧重组（Google Health 根据它发现的一处修复，将 5 秒空闲期间的主线程 CPU 时间从 1,370 毫秒降到 3 毫秒）。请安装 Android CLI，用 android skills add jetpack-compose-performance 添加该技能，自行审查智能体的每处修改，并在真机上对 Release 构建进行性能分析以确认效果。",
+        "zh-Hant": "官方 jetpack-compose-performance 技能讓 AI 程式設計代理可以在狀態、版面配置、延遲版面配置、動畫等 7 個面向找出並修正 Compose 效能問題，例如反向寫入和每個影格重組（Google Health 依據它找到的一項修正，將 5 秒閒置期間的主執行緒 CPU 時間從 1,370 毫秒降到 3 毫秒）。請安裝 Android CLI，用 android skills add jetpack-compose-performance 加入該技能，自行審查代理的每項修改，並在實體裝置上對 Release 建置進行效能分析以確認效果。",
+        "es": "La skill oficial jetpack-compose-performance permite que tu agente de programación con IA encuentre y corrija problemas de rendimiento de Compose, como escrituras hacia atrás y recomposiciones en cada fotograma, en siete áreas como estado, diseños, diseños diferidos y animaciones; Google Health redujo de 1.370 ms a 3 ms el tiempo de CPU del hilo principal en 5 segundos de inactividad con una corrección que encontró. Instala Android CLI, añade la skill con android skills add jetpack-compose-performance, revisa cada cambio del agente y confirma la mejora perfilando una compilación Release en dispositivos reales."
+      }
+    },
+    {
+      "id": "2026-12-15-androidx-biometric-1-4-0",
+      "platforms": [
+        "android"
+      ],
+      "category": "tools",
+      "published": "2026-12-15",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/androidx-biometric-libraries-jetpack-compose-android?hl=es"
+      },
+      "title": {
+        "ko": "AndroidX Biometric 1.4.0 · 새 Biometric Compose 라이브러리",
+        "en": "AndroidX Biometric 1.4.0 and the new Biometric Compose library",
+        "ja": "AndroidX Biometric 1.4.0 と新しい Biometric Compose ライブラリ",
+        "zh-Hans": "AndroidX Biometric 1.4.0 与全新 Biometric Compose 库",
+        "zh-Hant": "AndroidX Biometric 1.4.0 與全新 Biometric Compose 程式庫",
+        "es": "AndroidX Biometric 1.4.0 y la nueva biblioteca Biometric Compose"
+      },
+      "summary": {
+        "ko": "AndroidX Biometric 1.4.0 과 새 Biometric Compose 1.4.0 이 나와 composable · ComponentActivity 에서 바로 생체 인증을 띄우고(FragmentActivity 불필요) 결과를 하나의 최종 결과(Success · Error · CustomFallbackSelected)로 받으며, 화면 회전 · 폴더블 전환에도 프롬프트가 이어지고 아이콘 달린 대체 버튼을 최대 4개까지 둘 수 있습니다. 기존 BiometricPrompt 코드는 그대로 동작하니 화면 하나씩 androidx.biometric:biometric 또는 biometric-compose 1.4.0 으로 옮기고, 실험용 biometric-ktx 를 쓰고 있었다면 그 의존성은 빼세요.",
+        "en": "AndroidX Biometric 1.4.0 and the new Biometric Compose 1.4.0 let you launch biometric authentication directly from a composable or ComponentActivity (no FragmentActivity), return one final result (Success, Error or CustomFallbackSelected), keep the prompt connected across rotation and foldable changes, and offer up to four custom fallback buttons with icons. Existing BiometricPrompt code keeps working, so adopt androidx.biometric:biometric or biometric-compose 1.4.0 one screen at a time, and remove the experimental biometric-ktx dependency if you use it.",
+        "ja": "AndroidX Biometric 1.4.0 と新しい Biometric Compose 1.4.0 が公開され、composable や ComponentActivity から直接生体認証を起動でき(FragmentActivity は不要)、結果は 1 つの最終結果(Success・Error・CustomFallbackSelected)で受け取り、画面の回転や折りたたみの切り替えでもプロンプトが維持され、アイコン付きのカスタムフォールバックボタンを最大 4 つ表示できます。既存の BiometricPrompt のコードはそのまま動くので、画面ごとに androidx.biometric:biometric または biometric-compose 1.4.0 へ移行し、試験運用版の biometric-ktx を使っている場合はその依存関係を削除してください。",
+        "zh-Hans": "AndroidX Biometric 1.4.0 和全新的 Biometric Compose 1.4.0 发布，可直接从 composable 或 ComponentActivity 发起生物识别验证（无需 FragmentActivity），通过一个最终结果（Success、Error 或 CustomFallbackSelected）返回，屏幕旋转和折叠屏切换时提示会保持连接，并可提供最多四个带图标的自定义备用按钮。现有 BiometricPrompt 代码仍可继续使用，因此可以逐个界面迁移到 androidx.biometric:biometric 或 biometric-compose 1.4.0；如果在用实验性的 biometric-ktx，请移除该依赖。",
+        "zh-Hant": "AndroidX Biometric 1.4.0 與全新的 Biometric Compose 1.4.0 推出，可直接從 composable 或 ComponentActivity 啟動生物辨識驗證（不需 FragmentActivity），透過一個最終結果（Success、Error 或 CustomFallbackSelected）回傳，螢幕旋轉和折疊裝置切換時提示會保持連線，並可提供最多四個附圖示的自訂備用按鈕。現有 BiometricPrompt 程式碼仍可繼續運作，因此可以逐一畫面移轉到 androidx.biometric:biometric 或 biometric-compose 1.4.0；如果正在使用實驗性的 biometric-ktx，請移除該依附元件。",
+        "es": "AndroidX Biometric 1.4.0 y la nueva Biometric Compose 1.4.0 permiten iniciar la autenticación biométrica directamente desde un composable o una ComponentActivity (sin FragmentActivity), devuelven un único resultado final (Success, Error o CustomFallbackSelected), mantienen el aviso conectado al girar la pantalla o plegar el dispositivo y admiten hasta cuatro botones alternativos personalizados con iconos. El código existente de BiometricPrompt sigue funcionando, así que adopta androidx.biometric:biometric o biometric-compose 1.4.0 pantalla a pantalla, y quita la dependencia experimental biometric-ktx si la usas."
+      }
+    },
+    {
       "id": "2026-12-14-subscription-group-purchases",
       "platforms": [
         "ios"

@@ -34,6 +34,7 @@ PAGE_CODE = {
     "rotate": "W-ROTATE",
     "erase": "W-ERASE",
     "billing": "W-BILL",
+    "ask": "W-ASK",  # /ask (앱이 띄우는 채팅 · 2026-12-09) — 메일 링크는 chat.js 가 만들지만 글롭에 걸리므로 코드를 둔다
     "404": "W-404",  # 루트 404.html (한 페이지에 6개 언어) — 메일 링크는 없지만 글롭에 걸리므로 코드를 둔다
 }
 SUBJECT = {

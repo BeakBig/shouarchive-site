@@ -50,6 +50,36 @@
 
   <section class="doc">
     <div class="wrap">
+      <h2 id="v1-3-2">1.3.2 — December 16, 2026</h2>
+      <h3>New</h3>
+      <ul>
+        <li><strong>Get Started</strong> — The top of the Dashboard shows five steps for getting started (Register an API key · Add a project · Profiles · certificates · First build · workflow · Inspect a sample file), and the app checks off finished steps by itself. After you close it, reopen it with “Show Getting Started Guide” in the Help menu. The sample check inspects a small IPA · APK bundled with the app, only on this Mac</li>
+        <li><strong>Ask ShouBill</strong> — From the “Send Feedback · Suggestions” window (in Settings, or the new mail icon at the right end of the main window’s top bar), open the AI helper ShouBill in its own window. It answers from our public docs, and app screen links in its answers take you to that screen. If that doesn’t solve it, write an email right there</li>
+        <li><strong>Release method in Submit for Review</strong> — On Store › Submit for Review, set the release method (Automatically after approval · Manual · Release on a date) and the 7-day staged rollout before you submit. submit_for_review in AI Integration takes the same values</li>
+        <li><strong>Rejection notes</strong> — For each App Review rejection message in the Store’s Activity, record how it was handled (Fix metadata and resubmit · Resubmit with a new build · Reply to App Review · Appeal) and a note. Submit for Review tells you how many rejections have no resolution yet</li>
+        <li><strong>Approvals</strong> — Project › History collects when and where (window · messenger) AI tool action requests and workflow “Ask before running” confirmations were answered. The approval window and messenger approval messages also show which project a request is for</li>
+        <li><strong>Android templates</strong> — Added “APK Test Distribution” and the CI/CD templates “Dev Build” · “Beta” · “Release” (Android)</li>
+        <li><strong>Turn off usage statistics</strong> — Turn it off with “Send usage statistics” in Settings › General. A notice appears on first launch and nothing is sent before it; turning it off also deletes records not yet sent</li>
+        <li><strong>Schedules that ask to stop</strong> — If a schedule trigger can’t start 3 times in a row for the same reason, messenger approvers are asked whether to stop the schedule. With no answer it stays as it is; turn a stopped schedule back on with “Turn back on” in the app</li>
+      </ul>
+      <h3>Changes</h3>
+      <ul>
+        <li><strong>Not started</strong> — Runs blocked before starting by an empty field or a missing setting show as “Not started,” separate from failures, and the notice names the blocking node and what to fix</li>
+        <li><strong>Nodes with empty fields</strong> — When a field is empty, such as the destination of “Upload Elsewhere,” selecting the node shows it under “To do” instead of a warning, and the run stops before starting. Empty-field hints were also reworded</li>
+        <li><strong>News after updating</strong> — The first launch after an app update fetches News right away</li>
+        <li><strong>Polish</strong> — The Settings window header shows the current tab name, and the angular shadow behind workflow nodes and description panels is gone. The Feedback · Suggestions window has new wording and an X (@dbShoubill) link</li>
+      </ul>
+      <h3>Fixes</h3>
+      <ul>
+        <li><strong>First focus in text fields</strong> — A brief freeze the first time you clicked a text field such as a search field</li>
+        <li><strong>Profiles screen</strong> — Stutter when going back into the Profiles screen</li>
+        <li><strong>Uploads</strong> — Uploads that kept retrying without progress never ended — they now stop and explain the failure in plain words</li>
+        <li><strong>Folder workflows</strong> — Duplicating one or making it into a template turned it into an iOS workflow, and moving old data into projects put it in the iOS slot</li>
+        <li><strong>Switching projects</strong> — Information from the previous project stayed after switching to another project</li>
+        <li><strong>Settings window</strong> — It grew to the full screen height when first opened</li>
+        <li><strong>AI tool hints</strong> — Hints returned to AI tools pointed to “Settings › AI Integration,” which no longer exists (now Tools › MCP)</li>
+      </ul>
+
       <h2 id="v1-3-1">1.3.1 — December 7, 2026</h2>
       <h3>Fixes</h3>
       <ul>

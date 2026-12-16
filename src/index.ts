@@ -1,6 +1,9 @@
 // 지원 챗봇 Worker — POST /api/chat 하나만 처리한다. 나머지 주소는 wrangler.jsonc 의 assets.run_worker_first(["/api/*"]) 때문에
 // 여기까지 오지 않고 정적 파일로 나간다. 설계 · 필요한 비밀값 · 변수는 README 「지원 챗봇」.
 //
+// 동의(2026-12-16): 화면(assets/chat.js)이 개인정보 수집 · 이용 + 국외 이전(미국) 동의를 받은 뒤에만 요청을 보낸다. 본문의 consent 가
+//   CONSENT_VERSION 과 다르거나 없으면 속도 제한 다음 · Turnstile · Anthropic 확인 전에 400 consent_required 로 돌려준다.
+//
 // 개인정보 약속(공개 문서): 쿠키 · 추적 없음, 서버에 IP 를 저장하지 않는다.
 //   - 대화 내용 · Turnstile 토큰 · IP · API 키를 로그에 남기지 않는다 (console.* 에는 고정 문구 · 숫자만).
 //   - Turnstile 확인 요청에 remoteip 를 보내지 않는다.
@@ -28,6 +31,8 @@ interface Env {
   CHAT_EVAL_SECRET?: string;
 }
 
+/** 동의 문구의 판 — assets/chat.js 의 CONSENT_VERSION 과 같아야 한다. 문구가 바뀌면 둘 다 올려 모두에게 다시 묻는다. */
+export const CONSENT_VERSION = "2026-12-16";
 const MODEL = "claude-haiku-5-5";
 const MAX_TOKENS = 1500;
 const MAX_USER_TURNS = 10;
@@ -267,6 +272,9 @@ export default {
     } catch {
       return json(400, "bad_request");
     }
+    // 동의 확인 — 본문 모양 검사 · Turnstile · Anthropic 호출보다 먼저
+    const consent = typeof parsed === "object" && parsed !== null ? (parsed as Record<string, unknown>).consent : undefined;
+    if (consent !== CONSENT_VERSION) return json(400, "consent_required");
     const checked = validate(parsed);
     if (checked instanceof Response) return checked;
 

@@ -834,6 +834,7 @@
     ensurePanel();
     opener = from || launcher;
     panel.hidden = false;
+    document.documentElement.classList.add('chat-lock'); // 좁은 화면에서만 뒤 페이지를 멈춘다(chat.css)
     setExpanded(true);
     document.addEventListener('keydown', onKey);
     scrollDown();
@@ -843,6 +844,7 @@
   function closePanel() {
     if (!panel || panel.hidden) return;
     panel.hidden = true;
+    document.documentElement.classList.remove('chat-lock');
     setExpanded(false);
     document.removeEventListener('keydown', onKey);
     var back = opener && opener.offsetParent !== null ? opener : launcher;

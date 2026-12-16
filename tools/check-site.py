@@ -38,7 +38,7 @@ PAGES = ['index.html', 'pricing.html', 'download.html', 'support.html', 'privacy
          'activate.html', 'license.html', 'rotate.html', 'erase.html', 'billing.html']
 # ShouBill 챗봇(assets/chat.js)이 뜨는 페이지 — tools/localize-nav.py 의 CHAT_PAGES 와 같아야 한다. 뺀 페이지(결제 흐름 checkout · billing · activate, 키 · 개인정보 흐름 license · rotate · erase)와 404 에는 없어야 한다.
 CHAT_PAGES = ['index.html', 'pricing.html', 'download.html', 'support.html', 'privacy.html', 'terms.html', 'refund.html', 'changelog.html']
-CHAT_MAX_BYTES = 40 * 1024  # chat.js 는 작게 — 40 KiB 를 넘으면 막는다
+CHAT_MAX_BYTES = 56 * 1024  # chat.js 는 작게 — 56 KiB 를 넘으면 막는다(2026-12-16 동의 카드 문구 6개 언어를 넣으며 40 → 56 KiB)
 ROOT_ONLY = ['404.html']  # 언어판이 없는 루트 페이지 — 링크 · 인라인 스크립트만 본다
 MAX_BYTES = 25 * 1024 * 1024  # Workers 정적 파일 한도
 KEEP_VALUE = {'href', 'src', 'id', 'class', 'data-price', 'data-src', 'data-live-hide', 'data-live-show', 'data-if', 'data-page'}

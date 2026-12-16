@@ -1,4 +1,4 @@
-<!-- based-on: 1.3.1 -->
+<!-- based-on: 1.3.2 -->
 # AI integration (MCP) — in-app guide
 
 This guide describes screens inside the ShouArchive app. It is not a page on the website, so point to the in-app location, not a link.
@@ -38,6 +38,7 @@ The AI tool and ShouArchive must run on the same Mac, in a logged-in session, be
 - Answering a workflow's "Confirm and Continue" step from an AI tool always requires approval; it cannot be set to run without approval. This (answer_workflow_approval) is the only tool that always asks. Every other action tool, including submit_for_review, release_version and renew_profile, starts as "Run after approval" but the user can switch it to "Run without approval" in the tool list. Do not say any other tool always requires approval.
 - "Also approve from a messenger": when on (the default), an action request also sends Approve and Reject buttons to the approvers of the CI/CD messenger approval (Slack, Discord, Telegram), so you can approve away from the Mac. Only the first answer counts. This only works if CI/CD is on and a messenger approver is set up; otherwise only the approval window is used. The messenger message contains a title, a summary and the start of the values, with file paths removed. The answer is signed with a key on the Mac, so an AI tool cannot fake it from a terminal.
 - The list "Recent action requests" records approved, rejected, timed-out and failed requests, including those run without approval.
+- Since 1.3.2 the approval window and the messenger message show which project a request is about (inferred from the bundle ID when the request does not name a project), and answered requests are also listed per project under Project › History › Approvals.
 - Actions an AI tool ran are also marked "AI" in the store history and profile history.
 
 ## What the AI can and cannot see
@@ -50,6 +51,7 @@ The AI tool and ShouArchive must run on the same Mac, in a logged-in session, be
 ## Limits
 - It controls ShouArchive on this Mac only; there is no cloud or remote MCP endpoint.
 - Tools exist for many actions but not everything the app does. Not available through MCP: entering or changing keys and tokens, creating upload destinations, and choosing messenger channels and approvers. ShouArchive does not handle in-app purchases, subscriptions or sales reports. The store checklist tool tells the user which items must still be done on the App Store Connect website (for example app privacy answers, prices and agreements).
-- Starting a workflow from an AI tool (run_workflow) goes through the CI/CD runner, so CI/CD must be turned on (Tools › CI/CD); otherwise the tool answers that CI/CD is off.
+- Starting a workflow from an AI tool (run_workflow) goes through the CI/CD runner, so CI/CD must be turned on (Tools › CI/CD); otherwise the tool answers that CI/CD is off. A run that was blocked before any step ran is reported as not started (with the node to fill in), not as a failure.
+- submit_for_review can also set the release method (after approval, manual, or on a date) and the 7-day phased release before submitting (1.3.2).
 - Google Play reviews: the Play API only returns about the last week.
 - If a tool you expect is missing, say you cannot confirm it exists and suggest the support email. See the generated tool list for the exact tool names.

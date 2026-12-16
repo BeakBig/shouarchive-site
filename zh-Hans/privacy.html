@@ -44,14 +44,14 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>隐私政策</h1>
-      <p>ShouArchive (macOS) · 生效日期 2026年12月9日 · 开发者 · 销售者 Beakbig</p>
+      <p>ShouArchive (macOS) · 生效日期 2026年12月16日 · 开发者 · 销售者 Beakbig</p>
     </div>
   </section>
 
   <section class="doc">
     <div class="wrap">
       <div class="note">
-        <p><strong>摘要。</strong>应用没有跟踪 · 广告 · 账户，也不内置分析 SDK。从 1.2.0 起，应用每天只发送一次无法识别个人的<strong>使用汇总</strong>（当天是否打开过应用，以及之前几天打开过的界面和各功能的使用次数）（第 5 项）。本网站只使用不用 Cookie 的访问统计（Cloudflare Web Analytics — 不识别个人的汇总数据）（第 6 项）。如果使用网站的“提问”（AI 助手 ShouBill），问题会发送到 Anthropic 的 Claude API，并且为防止滥用，Cloudflare Turnstile 会确认您是真人（第 6 项）。检查的文件只在 Mac 上读取。App Store Connect · Google Play 功能使用你亲自登记的密钥直接连接 Apple · Google。开启 AI 集成后，只会把你所连接的 AI 工具调用的功能的结果交给该工具（第 3 项）。发送给销售者的只有验证许可证时的<strong>许可证密钥 · 设备标识值 · Mac 型号 · 应用版本</strong>、注册、重新获取、更换密钥或删除记录时的购买邮箱地址（第 5 项）、作为记录商户处理支付的 <strong>Paddle</strong> 转交的购买信息（第 7 项），以及您通过咨询邮件直接发来的内容（第 14 项）。</p>
+        <p><strong>摘要。</strong>应用没有跟踪 · 广告 · 账户，也不内置分析 SDK。从 1.2.0 起，应用每天只发送一次无法识别个人的<strong>使用汇总</strong>（当天是否打开过应用，以及之前几天打开过的界面和各功能的使用次数）（第 5 项）。从 1.3.2 起可在设置 › 通用中关闭。本网站只使用不用 Cookie 的访问统计（Cloudflare Web Analytics — 不识别个人的汇总数据）（第 6 项）。网站的“提问”（AI 助手 ShouBill）在使用前会征求同意，使用后问题会发送到 Anthropic 的 Claude API，并且为防止滥用，Cloudflare Turnstile 会确认您是真人（第 6 项）。检查的文件只在 Mac 上读取。App Store Connect · Google Play 功能使用你亲自登记的密钥直接连接 Apple · Google。开启 AI 集成后，只会把你所连接的 AI 工具调用的功能的结果交给该工具（第 3 项）。发送给销售者的只有验证许可证时的<strong>许可证密钥 · 设备标识值 · Mac 型号 · 应用版本</strong>、注册、重新获取、更换密钥或删除记录时的购买邮箱地址（第 5 项）、作为记录商户处理支付的 <strong>Paddle</strong> 转交的购买信息（第 7 项），以及您通过咨询邮件直接发来的内容（第 17 项）。</p>
       </div>
 
       <h2>1. 不收集的信息</h2>
@@ -115,7 +115,7 @@
           <tr><td><strong>设备标识值</strong></td><td>这台 Mac 的硬件 UUID 加上应用专用前缀后用 SHA-256 计算哈希所得值的前 32 个字符。硬件 UUID 原文 · 主机名称 · 用户名称不发送。读不到硬件 UUID 时，使用应用首次启动时生成的随机安装 ID 以同样的方式计算。即使 Mac 名称或网络发生变化，该值也保持不变</td><td>确认是否超出许可证允许的设备数量（<span data-price="commercial.devices">2</span> 台 Mac）</td></tr>
           <tr><td><strong>Mac 型号</strong></td><td>这台 Mac 的硬件型号名称（例如 MacBook Pro (14-inch, Nov 2023)）。不是 Mac 的名称或用户名称</td><td>在已注册 Mac 列表中区分各台 Mac，并在名额已满时选择要解除的 Mac</td></tr>
           <tr><td><strong>应用版本</strong></td><td>应用版本 · 构建号</td><td>确认该版本是否在更新期内发布，并解决问题</td></tr>
-          <tr><td>访问记录</td><td>时间、操作（激活 · 验证 · 解除等）、结果、许可证 id、设备标识值的哈希、应用版本、简短原因。不含 IP 地址。30 天后自动删除</td><td>应对故障并解决问题</td></tr>
+          <tr><td>访问记录</td><td>时间、操作（激活 · 验证 · 解除等）、结果、许可证 id、设备标识值的哈希、应用版本、简短原因。不含 IP 地址。30 天后自动删除（销售者的管理操作记录保存 1 年 — 第 15 项）</td><td>应对故障并解决问题</td></tr>
         </tbody>
       </table>
       <p><strong>何时发送什么。</strong></p>
@@ -123,7 +123,7 @@
         <li><strong>激活</strong> — 许可证密钥、购买邮箱地址（在密钥输入窗口中注册时）、设备标识值、安装标识值、Mac 型号、应用版本</li>
         <li><strong>许可证验证</strong> — 大约每 12 小时发送许可证密钥（如有）、设备标识值、安装标识值、Mac 型号、应用版本</li>
         <li><strong>免费期查询</strong> — 大约每 12 小时一次（即使没有许可证）。不发送任何值，只有包含应用名称和版本的 User-Agent。服务器只按日期和应用版本统计请求次数，不记录是谁发送的（如 IP 地址）</li>
-        <li><strong>使用汇总</strong>（1.2.0 起） — 每天（韩国时间）一次。发送当天打开过应用的标记、这次安装首次打开的标记（只有第一次），以及之前几天（最近 8 天）打开过的界面名称（例如“iOS · 产物检查”“资讯”）和各功能的次数（开始构建 · 产物检查 · 创建 OTA 文件 · 运行 AI 工具）。不包含许可证密钥 · 设备标识值 · 安装标识值，以及文件名 · 项目名 · Bundle ID。服务器只把这些加到按日期和应用版本统计的合计（“当天几台 · 几次”）中，不记录是谁发送的（如 IP 地址），因此销售者也无法知道哪台 Mac 用了什么</li>
+        <li><strong>使用汇总</strong>（1.2.0 起） — 每天（韩国时间）一次。发送当天打开过应用的标记、这次安装首次打开的标记（只有第一次），以及之前几天（最近 8 天）打开过的界面名称（例如“iOS · 产物检查”“资讯”）和各功能的次数（开始构建 · 产物检查 · 创建 OTA 文件 · 运行 AI 工具）。不包含许可证密钥 · 设备标识值 · 安装标识值，以及文件名 · 项目名 · Bundle ID。服务器只把这些加到按日期和应用版本统计的合计（“当天几台 · 几次”）中，不记录是谁发送的（如 IP 地址），因此销售者也无法知道哪台 Mac 用了什么。从 1.3.2 起，首次打开时会显示提示，提示出现之前不会发送；在设置 › 通用中关闭“发送使用统计”后，既不记录也不发送，并删除尚未发送的数据</li>
         <li><strong>注册付款的 Mac</strong>（在应用内付款后，于确认窗口中选择“注册此 Mac”） — 设备标识值、安装标识值、Mac 型号、应用版本</li>
         <li><strong>已注册 Mac 列表 · 解除其他 Mac</strong> — 许可证密钥、设备标识值、安装标识值、要解除的 Mac 在列表中的 id</li>
         <li><strong>解除</strong> — 许可证密钥（应用中有时）、设备标识值、应用版本</li>
@@ -134,7 +134,7 @@
         <li><strong>删除个人信息</strong>（网站） — 申请确认邮件时为购买邮箱地址、语言；通过邮件中的链接删除时为确认值、语言</li>
         <li><strong>在网站购买 · 付款完成页面</strong> — 开始购买时发送语言；付款后发送交易 id 和付款确认值，仅用于在该页面显示刚购买的许可证密钥</li>
       </ul>
-      <p><strong>服务器上保存的内容。</strong>设备 · 安装标识值<strong>不保存原文，只保存哈希值（SHA-256 · HMAC-SHA256）</strong>。许可证密钥除用于查询的哈希值外，还保存<strong>加密（AES-256-GCM）后的值</strong>，以便将同一密钥重新发送给您；解密密钥与数据库分开保存在服务器的机密设置中，仅凭数据库无法得知许可证密钥。付款确认值以及申请重新获取或更换密钥时使用的邮箱地址只保存哈希值。更换密钥的确认链接值和更换前的密钥也只保存哈希值；更换前的密钥用于告知使用它发来的请求密钥已更换。Mac 型号、应用版本和购买邮箱地址按原样保存，购买邮箱地址用于查询许可证和发送密钥。从 Paddle 接收客户 · 交易 · 自动续订 id、自动续订状态（开启 · 关闭）、价格 id 以及更新期的结束日期。不接收姓名 · 地址 · 卡片信息。</p>
+      <p><strong>服务器上保存的内容。</strong>设备 · 安装标识值<strong>不保存原文，只保存哈希值（SHA-256 · HMAC-SHA256）</strong>。许可证密钥除用于查询的哈希值外，还保存<strong>加密（AES-256-GCM）后的值</strong>，以便将同一密钥重新发送给您；解密密钥与数据库分开保存在服务器的机密设置中，仅凭数据库无法得知许可证密钥。付款确认值以及申请重新获取或更换密钥时使用的邮箱地址只保存哈希值。请求删除个人信息时填写的邮箱地址，为发送确认邮件而按原样保存，删除完成后立即删除，未完成则 30 天后删除。更换密钥的确认链接值和更换前的密钥也只保存哈希值；更换前的密钥用于告知使用它发来的请求密钥已更换。Mac 型号、应用版本和购买邮箱地址按原样保存，购买邮箱地址用于查询许可证和发送密钥。许可证服务器从 Paddle 接收客户 · 交易 · 自动续订 id、自动续订状态（开启 · 关闭）、价格 id 以及更新期的结束日期，不接收姓名 · 地址 · 卡片信息（销售者可在 Paddle 控制面板中看到的购买信息见第 7 项）。</p>
       <p><strong>不保存的内容。</strong>IP 地址、请求头和请求正文、姓名 · 地址、卡号、营销同意、按个人的使用记录（使用汇总只以按日期的合计数字保留）。应用不发送 macOS 版本。</p>
       <ul>
         <li>可用于识别用户身份的值（用户名 · 直接为设备设定的名称等）不用于许可证验证。</li>
@@ -145,11 +145,11 @@
       <h2>6. 许可证服务器与保存</h2>
       <ul>
         <li>许可证服务器由销售者 <strong>Beakbig</strong>（营业登记号 <span data-price="seller.reg_no">613-40-01820</span>）· 联系方式 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a> 运营。服务器使用 <strong>Cloudflare, Inc.</strong>（美国）的 Workers，数据库位于亚太地区（该地区内的实际位置由 Cloudflare 决定）。</li>
-        <li>发送的值和许可证状态（签发 · 更新期 · 终止）在<strong>许可证存续期间</strong>保存。更新期结束后许可证依然存在，因此不会删除。因退款 · 拒付（chargeback）导致许可证被终止的，自终止起 2 年后删除或匿名化（目前由运营者手动处理）；如您请求删除，则在请求时删除。保存期限较短的记录<strong>每天自动</strong>删除 — 访问记录 30 天、支付通知（webhook）处理记录 90 天、密钥发送记录 365 天（收件地址只保存哈希值）、未处理的签发等待 7 天、将付款与 Mac 关联的付款确认记录 30 天、解除其他 Mac 的记录 30 天、重新获取或更换密钥的申请记录 1 天（邮箱地址只保存哈希值）、更换密钥的确认链接记录 30 天（确认值只保存哈希值）。删除可在<a href="erase">删除个人信息</a>页面经购买邮箱确认后自行完成（第 11 项）——删除后将无法再以该许可证使用应用，仅支付记录（交易 id · 类型 · 时间）依《电子商务法》保存 5 年。使用汇总以及下载次数 · 免费期查询次数只以按日期和应用版本的合计数字保留，无法识别个人，因此不另行删除。</li>
+        <li>发送的值和许可证状态（签发 · 更新期 · 终止）在<strong>许可证存续期间</strong>保存。更新期结束后许可证依然存在，因此不会删除。因退款 · 拒付（chargeback）导致许可证被终止的，自终止起 2 年后删除或匿名化（目前由运营者手动处理）；如您请求删除，则在请求时删除。保存期限较短的记录<strong>每天自动</strong>删除 — 访问记录 30 天（销售者的管理操作记录保存 1 年 — 第 15 项）、支付通知（webhook）处理记录 90 天、密钥发送记录 365 天（收件地址只保存哈希值）、未处理的签发等待 7 天、将付款与 Mac 关联的付款确认记录 30 天、解除其他 Mac 的记录 30 天、重新获取或更换密钥的申请记录 1 天（邮箱地址只保存哈希值）、更换密钥的确认链接记录 30 天（确认值只保存哈希值）、删除个人信息的申请记录 30 天（删除完成后立即删除）。删除可在<a href="erase">删除个人信息</a>页面经购买邮箱确认后自行完成（第 11 项）——删除后将无法再以该许可证使用应用，购买邮箱 · 保存的密钥 · 已注册 Mac 的记录会被删除。留下的只有依《电子商务法》保存 5 年的<strong>支付 · 供应记录</strong> — 支付记录（交易 id · 类型 · 时间 · 退款 · 拒付的时间）以及该笔支付所签发许可证的记录（许可证 id · 密钥的哈希值（含更换前的密钥）· Paddle 的客户 · 自动续订 · 首次交易 id · 更新期 · 终止的时间和原因）（第 14 项）。使用汇总以及下载次数 · 免费期查询次数只以按日期和应用版本的合计数字保留，无法识别个人，因此不另行删除。</li>
         <li>此服务器上保存的值与第 5 项所列相同。付款方式信息、卡号、银行账户不会被保存。</li>
         <li>服务器使用 <strong>Cloudflare, Inc.</strong>（美国公司）的 Workers，在离用户较近的 Cloudflare 数据中心运行，数据库位于亚太地区（该地区内的实际位置由 Cloudflare 决定）。许可证服务器和本网站由 Cloudflare 出于传输 · 安全目的处理；销售者已关闭 Cloudflare 的请求日志，不保存 IP 地址。本网站使用 <strong>Cloudflare Web Analytics</strong> 进行访问统计——不使用 Cookie · 本地存储 · 设备标识值，只保留页面地址 · 来源 · 浏览器 · 国家等汇总数据，销售者无法查看每位访问者的记录。支付由 Paddle 作为记录商户处理（第 7 项）。</li>
-        <li>销售者发送的邮件全部只发往购买邮箱，并通过邮件发送服务 <strong>Resend, Inc.</strong>（美国）发送。我们只向 Resend 提供收件邮箱地址和邮件正文；正文中可能包含许可证密钥、确认链接，或新注册 Mac 的型号与注册时间。发送的邮件种类：许可证密钥 · 重新获取密钥 · 更换密钥确认 · 新密钥 · 新 Mac 注册通知 · 续订付款通知 · 续订前 7 天提醒 · 续订费用调整预告 · 个人信息删除确认 · 购买邮箱更改通知（发往原地址）。不发送营销邮件。</li>
-        <li><strong>网站的“提问”（AI 助手 ShouBill）</strong> — 发送问题后，该问题以及同一对话中之前的问题和回答，会为生成答案而发送到 <strong>Anthropic, PBC</strong>（美国）的 Claude API。我们的服务器不保存对话内容，只统计每天的提问数量。对话只保存在此浏览器标签页的会话存储（sessionStorage）中，在同一标签页内切换页面时会延续，关闭标签页后即消失。从应用的“发送咨询 · 建议…”打开时，也会一并发送应用版本。Anthropic 不会将通过 API 收到的内容用于模型训练，保存期限遵循 Anthropic 的商业数据政策（若内容被列入滥用或安全审查，最长 2 年）。为防止滥用，点击提问框时 <strong>Cloudflare Turnstile</strong> 会根据浏览器信号（IP 地址、浏览器信息等）确认您是真人，Cloudflare 仅在 10 秒内统计同一连接的请求数。我们不保存 IP 地址。如果不使用“提问”，就不会发生这些传输。</li>
+        <li>销售者发送的邮件全部只发往购买邮箱，并通过邮件发送服务 <strong>Resend</strong>（Plus Five Five, Inc.，美国）发送。我们只向 Resend 提供收件邮箱地址和邮件正文；正文中可能包含许可证密钥、确认链接，或新注册 Mac 的型号与注册时间。发送的邮件种类：许可证密钥 · 重新获取密钥 · 更换密钥确认 · 新密钥 · 新 Mac 注册通知 · 续订付款通知 · 续订前 7 天提醒 · 续订费用调整预告 · 个人信息删除确认 · 购买邮箱更改通知（发往原地址）。不发送营销邮件。</li>
+        <li><strong>网站的“提问”（AI 助手 ShouBill）</strong> — 首次使用前，会分别征求您对个人信息的收集 · 使用和向境外传输（美国）的同意。您可以不同意，不同意则无法使用“提问”，可通过支持邮件提出同样的咨询。同意只记在这个浏览器标签页中（关闭标签页后会重新询问），可通过聊天窗口的“撤回同意”撤回 — 撤回后也会删除该标签页的对话。发送问题后，该问题以及同一对话中之前的问题和回答，会为生成答案而发送到 <strong>Anthropic, PBC</strong>（美国）的 Claude API。我们的服务器不保存对话内容，只统计每天的提问数量。对话只保存在此浏览器标签页的会话存储（sessionStorage）中，在同一标签页内切换页面时会延续，关闭标签页后即消失。从应用的“发送咨询 · 建议…”打开时，也会一并发送应用版本。Anthropic 不会将通过 API 收到的内容用于模型训练，保存期限遵循 Anthropic 的商业数据政策（收到后 30 天内自动删除，若被标记为违反使用政策则最长 2 年 — 第 12 项）。为防止滥用，同意后点击提问框时 <strong>Cloudflare Turnstile</strong> 会根据浏览器信号（IP 地址、浏览器信息等）确认您是真人，Cloudflare 仅在 10 秒内统计同一连接的请求数 — 此时 IP 地址不会原样传递，而是转换为哈希值（SHA-256）后传递。我们既不保存 IP 地址，也不保存该哈希值。请不要在问题中填写姓名 · 联系方式 · 许可证密钥 · API 密钥等个人信息或机密值。如果不使用“提问”，就不会发生这些传输。</li>
         <li>如需直接下载或请求删除保存在许可证服务器中的记录，请按第 11 项的方法联系我们。</li>
       </ul>
 
@@ -158,8 +158,9 @@
       <ul>
         <li><strong>Paddle 收集 · 处理的内容</strong> — 姓名、地址、电子邮箱地址、付款方式信息与支付记录、账单地址、税号、IP 地址、位置信息、设备 · 浏览器信息、同意记录等。这些按<a href="https://www.paddle.com/legal/privacy" rel="noopener" target="_blank">Paddle 隐私政策</a>处理，Paddle 出于法律义务将交易数据保存 5 年。</li>
         <li><strong>传给销售者（也就是我们）的内容</strong> — 购买者的姓名 · 地址 · 电子邮箱地址、购买记录、可在控制面板中查看的交易分析。完整的卡号和安全码不会传过来，也不会共享任何特殊类别的敏感信息。</li>
+        <li><strong>销售者传给 Paddle 的内容</strong> — 开始支付时的支付类型（购买 · 月度订阅 · 续订）、开始支付的位置（应用 · 网站）、语言，以及从应用支付时的应用版本和这台 Mac 的设备 · 安装标识值的哈希值，续订则还有许可证 id。这些值会包含在 Paddle 的支付通知中回到销售者手里，销售者只用它们把这笔支付与该 Mac · 许可证关联起来。</li>
         <li>销售者与 Paddle 各自都是这些数据的<strong>独立数据管理主体</strong>。销售者仅将收到的信息用于签发许可证、核对支付和回应客户咨询，不作其他用途。</li>
-        <li><strong>付款页面的 Paddle 脚本</strong> — 本网站的购买页面和更改付款方式页面（续订付款失败时更改付款方式的页面）会加载 Paddle 的支付脚本（Paddle.js）以打开付款窗口。在此期间，Paddle 按其自身的隐私政策处理浏览器 · 设备信息和 IP 地址。除不用 Cookie 的访问统计脚本（Cloudflare Web Analytics，第 6 项）和仅在点击“提问”提问框时才加载的 Cloudflare Turnstile（第 6 项）外，销售者不在本网站放置其他脚本，也不放置广告 · 跟踪工具。销售者不会在本网站创建 Cookie；Turnstile 为确认您是真人，会在 Cloudflare 的域名（challenges.cloudflare.com）上按 Cloudflare 的政策处理浏览器信息。不打开这两个页面就不会加载 Paddle 脚本。</li>
+        <li><strong>付款页面的 Paddle 脚本</strong> — 本网站的购买页面和更改付款方式页面（续订付款失败时更改付款方式的页面）会加载 Paddle 的支付脚本（Paddle.js）以打开付款窗口。在此期间，Paddle 按其自身的隐私政策处理浏览器 · 设备信息和 IP 地址。除不用 Cookie 的访问统计脚本（Cloudflare Web Analytics，第 6 项）和仅在同意“提问”后点击提问框时才加载的 Cloudflare Turnstile（第 6 项）外，销售者不在本网站放置其他脚本，也不放置广告 · 跟踪工具。销售者不会在本网站创建 Cookie；Turnstile 为确认您是真人，会在 Cloudflare 的域名（challenges.cloudflare.com）上按 Cloudflare 的政策处理浏览器信息。不打开这两个页面就不会加载 Paddle 脚本。</li>
         <li>退款请求请将付款邮箱和订单号发送至 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E9%80%80%E6%AC%BE%E7%94%B3%E8%AF%B7&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a>，销售者会向 Paddle 申请。收据 · 税款等与支付本身有关的咨询，也可通过 Paddle 的客户支持渠道提出。退款标准写在<a href="refund">退款政策</a>中。</li>
         <li>Paddle 代理的销售者条款也一并适用：<a href="https://www.paddle.com/legal/terms" rel="noopener" target="_blank">Paddle 服务条款</a>、<a href="https://www.paddle.com/legal/buyer-terms" rel="noopener" target="_blank">Paddle 购买者条款</a>。</li>
       </ul>
@@ -178,36 +179,73 @@
       <p>ShouArchive 是面向软件开发者的工具，不面向儿童。我们不会在知情的情况下收集未满 14 周岁者的个人信息。</p>
 
       <h2>11. 数据主体的权利</h2>
-      <p>使用者对个人信息享有查阅 · 更正 · 删除 · 限制处理 · 拒绝提供（据此停止处理）的权利。</p>
+      <p>使用者可以要求查阅 · 更正 · 删除个人信息并要求停止处理，也可以撤回同意（韩国《个人信息保护法》第 35 条至第 37 条）。</p>
       <ul>
-        <li><strong>删除 — 许可证服务器中的记录</strong> — 可在<a href="erase">删除个人信息</a>页面自行完成。输入购买邮箱后会收到确认邮件（24 小时内有效）；在邮件链接中点按“删除”，即终止该邮箱的全部许可证、解除所有已注册的 Mac，并删除购买邮箱 · 保存的密钥 · 发送记录 · 确认链接，同时取消更新自动续订。已删除的许可证无法恢复。支付记录（交易 id · 类型 · 时间）依《电子商务法》保存 5 年后删除。</li>
-        <li><strong>查阅 · 更正 · 限制处理</strong>，以及无法使用删除页面时（例如付款邮箱已无法使用）的删除 — 请向 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a> 提出请求。确认身份后，我们会在<strong>收到请求之日起 10 日内</strong>处理完毕并将结果告知您。</li>
+        <li><strong>删除 — 许可证服务器中的记录</strong> — 可在<a href="erase">删除个人信息</a>页面自行完成。输入购买邮箱后会收到确认邮件（24 小时内有效）；在邮件链接中点按“删除”，即终止该邮箱的全部许可证、解除所有已注册的 Mac，并删除购买邮箱 · 保存的密钥 · 发送记录 · 确认链接，同时取消更新自动续订。已删除的许可证无法恢复。支付 · 供应记录（第 6 项）依《电子商务法》保存 5 年后删除（第 14 项）。</li>
+        <li><strong>查阅 · 更正 · 停止处理</strong>，以及无法使用删除页面时（例如付款邮箱已无法使用）的删除 — 请向 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a> 提出请求。确认身份后，我们会在<strong>收到请求之日起 10 日内</strong>处理完毕并将结果告知您。</li>
         <li><strong>Paddle 保存的支付信息</strong> — 按 Paddle 的政策和流程处理。请直接向 <a href="mailto:privacy@paddle.com">privacy@paddle.com</a> 或 <a href="https://paddle.net" rel="noopener" target="_blank">paddle.net</a> 提出请求。</li>
-        <li><strong>可以拒绝的部分</strong> — 许可证验证是使用所购许可证所必需的处理。拒绝后将无法使用由许可证开启的功能。</li>
+        <li><strong>可以拒绝的部分</strong> — 许可证验证是使用所购许可证所必需的处理。拒绝后将无法使用由许可证开启的功能。在应用的设置 › 通用中关闭“发送使用统计”后，就不会发送使用汇总（1.3.2 起）。“提问”的同意可随时通过聊天窗口的“撤回同意”撤回（第 6 项）。</li>
         <li>法定代理人或代理人提出请求时，会先确认授权关系后再处理。</li>
       </ul>
       <p>本政策以<strong>大韩民国个人信息保护法</strong>为依据编写。<strong>如果您所在地区的法律（例如欧盟 · 英国的 GDPR）赋予您比本政策更广泛的权利，我们同样保障这些权利。</strong></p>
 
       <h2>12. 跨境传输</h2>
+      <p>为了与使用者订立并履行合同（许可证 · 密钥与通知邮件 · 支付），销售者将个人信息的处理委托给下列公司或让其保存，并在本政策中公开这些事项（韩国《个人信息保护法》第 28 条之 8 第 1 款第 3 项甲目）。“提问”的问题（Anthropic）和真人确认（Cloudflare Turnstile）在使用前会就境外传输另行征求同意（同法第 28 条之 8 第 1 款第 1 项）。</p>
+      <table>
+      <thead><tr><th>接收方 · 联系方式</th><th>国家</th><th>传输的项目</th><th>目的</th><th>保存 · 使用期限</th></tr></thead>
+      <tbody>
+      <tr><td><strong>Cloudflare, Inc.</strong> — 101 Townsend St., San Francisco, CA 94107, USA · <a href="mailto:privacyquestions@cloudflare.com">privacyquestions@cloudflare.com</a></td><td>美国公司。许可证数据库（Cloudflare D1）位于亚太地区，该地区内的具体国家由 Cloudflare 决定且未公开。请求在离用户较近的 Cloudflare 数据中心处理</td><td>第 5 项的值和第 6 项的记录、下载安装文件的请求、网站访问汇总、“提问”真人确认（Turnstile）的 IP 地址 · 浏览器信息</td><td>运营许可证服务器 · 网站 · 安装文件分发，防止滥用</td><td>第 6 项的期限。已删除的记录最长在 30 天后从数据库恢复用的备份中消失。Turnstile 的保存期限由 Cloudflare 决定，未公开</td></tr>
+      <tr><td><strong>Resend</strong>（Plus Five Five, Inc.）— <a href="mailto:support@resend.com">support@resend.com</a></td><td>美国</td><td>收件邮箱地址、邮件正文（第 6 项）</td><td>发送销售者发出的邮件</td><td>发送后 30 天</td></tr>
+      <tr><td><strong>Anthropic, PBC</strong> — 548 Market St, PMB 90375, San Francisco, CA 94104, USA · <a href="mailto:privacy@anthropic.com">privacy@anthropic.com</a> · Anthropic 在韩国的国内代理人 <a href="mailto:anthropic_privacy@kimchang.com">anthropic_privacy@kimchang.com</a></td><td>美国</td><td>“提问”的问题以及同一对话中之前的问题和回答、界面语言、从应用打开时的应用版本</td><td>回答问题</td><td>收到后 30 天内自动删除。若被标记为违反使用政策则最长 2 年（安全分类分数最长 7 年）</td></tr>
+      <tr><td><strong>Paddle</strong>（第 7 项）— <a href="mailto:privacy@paddle.com">privacy@paddle.com</a></td><td>英国 · 美国</td><td>第 7 项的“销售者传给 Paddle 的内容”</td><td>将支付与该 Mac · 许可证关联</td><td>Paddle 的政策（交易数据 5 年）</td></tr>
+      </tbody>
+      </table>
       <ul>
-        <li><strong>接收方与国家</strong> — 许可证记录由 <strong>Cloudflare, Inc.</strong>（美国）处理，支付信息由 <strong>Paddle</strong>（英国 · 美国，第 7 项）处理，密钥发送邮件由 <strong>Resend, Inc.</strong>（美国）处理。安装文件的下载经由 Cloudflare R2（Cloudflare, Inc.，美国），网站访问统计也由 Cloudflare 处理。“提问”（ShouBill）的问题由 Anthropic, PBC（美国）的 Claude API 处理，真人确认由 Cloudflare, Inc.（美国）的 Turnstile 处理。</li>
-        <li><strong>保存位置</strong> — 许可证记录保存在亚太地区的数据库（<strong>Cloudflare D1</strong>）中，请求在离用户较近的 Cloudflare 数据中心处理。</li>
-        <li><strong>何时 · 如何</strong> — 在激活 · 许可证验证 · 查看已注册 Mac 列表 · 重新获取密钥 · 更换密钥 · 删除个人信息 · 开始支付（购买 · 续订）· 请求管理付款链接时，以及发送第 6 项所列邮件时，通过网络发送。“提问”会在点击提问框时（真人确认）和发送问题时发送。</li>
-        <li><strong>项目 · 目的 · 保存期限</strong> — 与第 5 项和第 6 项所列相同。</li>
-        <li><strong>保护措施</strong> — Cloudflare 遵守数据处理条款（含 EU 标准合同条款），Paddle 作为记录商户按其自身的隐私政策处理支付信息。Anthropic 按商业条款和数据处理附录处理，并且不会将通过 API 收到的内容用于模型训练。</li>
-        <li><strong>拒绝方式与结果</strong> — 不使用许可证时不会发生跨境传输。此时试用期结束后只能使用描述文件管理 · 产物检查 · API 密钥管理 · 历史记录查看。如果不使用“提问”，就不会发生该传输，也可以通过支持邮件提出同样的咨询。</li>
-        <li>发往 Apple · Google 的请求会直接进入各公司的服务器（第 3 项）。</li>
+      <li><strong>何时 · 如何</strong> — 在激活 · 许可证验证 · 查看已注册 Mac 列表 · 重新获取密钥 · 更换密钥 · 删除个人信息 · 开始支付（购买 · 续订）· 请求管理付款链接时，以及发送第 6 项所列邮件时，通过网络发送。“提问”会在同意后点击提问框时（真人确认）和发送问题时发送。所有传输均通过 HTTPS 进行。</li>
+      <li><strong>保护措施</strong> — Cloudflare 遵守数据处理条款（含 EU 标准合同条款），Resend 在数据处理附录中纳入 EU 标准合同条款并参加欧盟-美国数据隐私框架，Paddle 作为记录商户按其自身的隐私政策处理支付信息。Anthropic 按商业条款和数据处理附录处理，并且不会将通过 API 收到的内容用于模型训练。</li>
+      <li><strong>拒绝方式与结果</strong> — 不使用许可证时不会发生跨境传输。此时试用期结束后只能使用描述文件管理 · 产物检查 · API 密钥管理 · 历史记录查看。“提问”在不同意时不会发送，也可以通过支持邮件提出同样的咨询。撤回同意（“撤回同意”）后不再发送，已发送的问题由 Anthropic 按上表的期限删除。</li>
+      <li>发往 Apple · Google 的请求会直接进入各公司的服务器（第 3 项）。</li>
       </ul>
 
-      <h2>13. 变更</h2>
-      <p>如果本政策有变更，新版本会连同新的生效日期一起发布在本页面。如果应用处理数据的方式确实发生了变化，应用的更新说明中也会予以说明。</p>
+      <h2>13. 处理依据</h2>
+      <p>销售者只依据下列依据处理个人信息。基于同意处理的只有“提问”，其余依据无需同意的依据处理。</p>
+      <table>
+      <thead><tr><th>处理</th><th>依据</th></tr></thead>
+      <tbody>
+      <tr><td>许可证的签发 · 验证、Mac 的注册与解除、重新获取 · 更换密钥、将支付与 Mac · 许可证关联、发送密钥 · 通知邮件、处理删除个人信息的申请、用于应对故障的访问记录</td><td>履行合同 — 韩国《个人信息保护法》第 15 条第 1 款第 4 项</td></tr>
+      <tr><td>将支付 · 供应记录保存 5 年（第 6 项）</td><td>法定义务 — 韩国《个人信息保护法》第 15 条第 1 款第 2 项，《电子商务等消费者保护法》第 6 条 · 同法实施令第 6 条第 1 款第 3 项</td></tr>
+      <tr><td>回复咨询邮件</td><td>订立合同过程中的请求或履行合同 — 韩国《个人信息保护法》第 15 条第 1 款第 4 项。退款 · 投诉 · 纠纷相关邮件的保存依《电子商务等消费者保护法》实施令第 6 条第 1 款第 4 项</td></tr>
+      <tr><td>回答“提问”的问题和真人确认</td><td>使用者的同意 — 韩国《个人信息保护法》第 15 条第 1 款第 1 项。向美国传输另行征求同意 — 同法第 28 条之 8 第 1 款第 1 项（第 6 项 · 第 12 项）</td></tr>
+      <tr><td>将销售者的管理操作记录保存 1 年</td><td>采取安全保障措施的义务 — 韩国《个人信息保护法》第 29 条，《个人信息安全保障措施标准》第 8 条</td></tr>
+      </tbody>
+      </table>
+      <p>使用汇总以及下载次数 · 免费期查询次数，只以无法得知是谁的按日期合计数字保留（第 5 项 · 第 9 项）。</p>
 
-      <h2>14. 联系方式</h2>
+      <h2>14. 销毁程序与方法</h2>
+      <ul>
+      <li><strong>程序</strong> — 保存期限已满的记录（第 6 项）由许可证服务器每天一次（韩国时间中午 12 点前后）自动删除。由运营者手动删除的记录（因退款 · 拒付而终止的许可证、超过 5 年的支付 · 供应记录、超过保存期限的咨询邮件）在期限届满后立即删除。如您请求删除，则按第 11 项处理。</li>
+      <li><strong>方法</strong> — 删除数据库中的记录；数据库恢复用备份（Cloudflare D1）中残留的副本最长在 30 天后无法再恢复。邮件会从邮箱和废纸篓中删除。</li>
+      <li><strong>依法律保存的记录</strong> — 支付 · 供应记录（第 6 项）依《电子商务等消费者保护法》实施令第 6 条第 1 款第 3 项保存 5 年，涉及退款 · 投诉 · 纠纷的咨询邮件依同款第 4 项保存 3 年。支付记录与其他记录放在不同的表中，已删除许可证的剩余记录会标记为已删除，不用于此目的之外。</li>
+      </ul>
+
+      <h2>15. 安全保障措施</h2>
+      <ul>
+      <li><strong>管理</strong> — 个人信息只由销售者（代表）一人处理。管理界面必须通过 Cloudflare Access 登录才能打开，服务器会再次核验该登录凭证。管理操作记录（退款 · 终止 · 删除处理等）保存 1 年。</li>
+      <li><strong>技术</strong> — 所有传输均使用 HTTPS。许可证密钥以 AES-256-GCM 加密后保存，解密密钥与数据库分开保存在服务器的机密设置中。设备 · 安装标识值、重新获取 · 更换密钥时使用的邮箱地址、确认链接的值只以哈希值保存。服务器的请求日志已关闭，不保存 IP 地址。保存期限已满的记录每天自动删除（第 14 项）。</li>
+      <li><strong>物理</strong> — 销售者不自设服务器。服务器和数据库在 Cloudflare 的数据中心运行。</li>
+      </ul>
+
+      <h2>16. 变更</h2>
+      <p>如果本政策有变更，新版本会连同新的生效日期一起发布在本页面，并在下方说明变更之处。如果应用处理数据的方式确实发生了变化，应用的更新说明中也会予以说明。如需以前的版本，请联系我们，我们会发送给您。</p>
+      <p><strong>2026年12月16日版的变更之处</strong> — 新增了处理依据（第 13 项）· 销毁程序与方法（第 14 项）· 安全保障措施（第 15 项）。在跨境传输（第 12 项）中写明了各接收方的联系方式 · 项目 · 保存期限。更正了删除后留下的记录、管理操作记录（1 年）、删除个人信息的申请记录（30 天）的保存说明（第 6 项）。新增了销售者传给 Paddle 的值（第 7 项）、关闭使用统计（第 5 项 · 第 11 项，应用 1.3.2）、咨询邮件的保存期限和权益受侵害时的救济机构（第 17 项）。“提问”在使用前会征求同意（第 6 项 · 第 12 项 · 第 13 项）。</p>
+
+      <h2>17. 联系方式</h2>
       <p>有关本政策或应用数据处理的疑问，请发送至 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a>。</p>
       <p><strong>个人信息保护负责人</strong> — 代表 <span data-price="seller.owner">Hyunjin Kang</span> · <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a></p>
-      <p><strong>通过咨询邮件收到的信息</strong> — 您发送至 support@shouarchive.beakbig.com 的邮件（发件地址 · 主题 · 正文 · 附件）仅用于回复咨询和解决问题，并保存在销售者的邮箱中。请勿在附件中包含密钥文件（<code>.p8</code>）或敏感信息。</p>
+      <p><strong>通过咨询邮件收到的信息</strong> — 您发送至 support@shouarchive.beakbig.com 的邮件（发件地址 · 主题 · 正文 · 附件）仅用于回复咨询和解决问题，并保存在销售者的邮箱中，回复完毕之日起满 1 年后删除。涉及退款 · 投诉 · 纠纷的邮件依《电子商务法》保存 3 年（第 14 项）。请勿在附件中包含密钥文件（<code>.p8</code>）或敏感信息。</p>
+      <p><strong>权益受侵害时的救济</strong> — 因个人信息受侵害需要咨询或解决纠纷时，可向下列机构申请。个人信息纠纷调解委员会（无区号）1833-6972（<a href="https://www.kopico.go.kr" rel="noopener" target="_blank">www.kopico.go.kr</a>）· 个人信息侵害举报中心（无区号）118（<a href="https://privacy.kisa.or.kr" rel="noopener" target="_blank">privacy.kisa.or.kr</a>）· 警察厅（无区号）182（<a href="https://ecrm.police.go.kr" rel="noopener" target="_blank">ecrm.police.go.kr</a>）</p>
 
-      <p class="meta">生效日期：2026年12月9日 · 开发者 · 销售者：Beakbig</p>
+      <p class="meta">生效日期：2026年12月16日 · 开发者 · 销售者：Beakbig</p>
     </div>
   </section>
 </main>

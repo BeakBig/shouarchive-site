@@ -1,4 +1,4 @@
-<!-- based-on: 1.3.1 -->
+<!-- based-on: 1.3.2 -->
 # Workflows and CI/CD — in-app guide
 
 This guide describes screens inside the ShouArchive app. It is not a page on the website, so point to the in-app location, not a link.
@@ -32,7 +32,7 @@ Any platform:
 There is no node for other CI services, other cloud builders, Windows or Linux builds, or Slack/Discord messages as a step; messengers are used for result notices and approvals (below). Do not claim any other node type exists.
 
 ## Templates
-In "New Workflow…" choose Built-in Templates, a blank workflow or My Templates. Built-in templates: Ad Hoc Test Distribution, Enterprise Distribution, App Store Upload, Mac Direct Distribution, TestFlight Beta Distribution, Google Play Upload, and three CI/CD ones: Dev Build (new commit on develop or manual: test, compile, Ad Hoc signing, OTA), Beta (new commit on release/* or every day 02:00 or manual: test, compile, App Store signing, inspection, upload, TestFlight) and Release (v* tag or manual: test, compile, App Store signing, inspection, upload, store info, submit for review).
+In "New Workflow…" choose Built-in Templates, a blank workflow or My Templates. Built-in templates: Ad Hoc Test Distribution, Enterprise Distribution, App Store Upload, Mac Direct Distribution, TestFlight Beta Distribution, Google Play Upload, APK Test Distribution (build APK, inspect, Upload Elsewhere), and CI/CD ones for iOS: Dev Build (new commit on develop or manual: test, compile, Ad Hoc signing, OTA), Beta (new commit on release/* or every day 02:00 or manual: test, compile, App Store signing, inspection, upload, TestFlight) and Release (v* tag or manual: test, compile, App Store signing, inspection, upload, store info, submit for review); and for Android (since 1.3.2): Dev Build (CI/CD · Android) (new commit on develop or manual: test, build APK, inspect, Upload Elsewhere), Beta (CI/CD · Android) (new commit on release/* or every day 02:00 or manual: test, build AAB, inspect, Play Upload) and Release (CI/CD · Android) (v* tag or manual: test, build AAB, inspect, Play Upload).
 "Save as Template" (top right of the workflow panel) saves the current workflow under My Templates: nodes, connections, node settings and messenger choice, but not build settings such as the project and signing. A template with the same name is replaced. Deleting a template does not delete workflows made from it.
 
 ## Tags (@tag)
@@ -45,6 +45,12 @@ A workflow can have tags (up to 8; letters, digits and _ - . only), added with t
 - Each node can have "Ask before running"; by default it is off for runs you start by hand. When it asks, the run pauses at that node until someone presses "Confirm and Continue" in the app's Workflows screen, or approves from a messenger. The first answer counts and it is recorded who answered and when.
 - Runs started by a trigger (schedule, commit, tag) always wait for confirmation before uploads and TestFlight (and Run Command); Submit for Review, an external TestFlight group and a Google Play production track always ask. An internal TestFlight upload can skip confirmation only if the node's internal option and the trigger's "internal tests without approval" option are both on.
 - If nobody answers within the waiting time (messenger approval setting, default 1 hour, between 15 minutes and 24 hours), the run stops. Nothing is uploaded without a person.
+- Since 1.3.2 the answers are listed per project under Project › History › Approvals (when, and whether it was answered in the window or in a messenger). The approval window and messenger messages also show which project the run belongs to.
+
+## Empty fields and "Not started" (1.3.2)
+- A required field left empty (for example Upload Elsewhere with no destination chosen) is no longer shown as a warning badge: select the node and its "To do" section lists what to fill in. Starting the run is blocked until it is filled.
+- Such a run is shown as "Not started", separate from failures: no step ran, the notice names the node to fill in and where to fix it (Workflows › that workflow). Fill it in and run again.
+- An upload that keeps retrying without progress is stopped (no progress for several minutes, or three times the file size sent without finishing) and fails with a plain message to check the network and run again.
 
 ## CI/CD (triggers)
 Schedule, branch new commit and tag triggers run without anyone pressing a button, but only when CI/CD is turned on: Tools › CI/CD, switch "Turn On CI/CD". ShouArchive then runs a background runner (a login item, no window) on that Mac, even if the app window is closed.
@@ -52,6 +58,7 @@ Schedule, branch new commit and tag triggers run without anyone pressing a butto
 - CI/CD can be on for one Mac per license. Turning it on in another Mac asks to take over, and the first Mac's CI/CD stops.
 - The runner checks Git for new commits and tags about every 5 minutes (git fetch, without asking for passwords; if Git needs a login it fails and shows the problem). A new commit or tag that matches the branch or tag pattern (up to 10 patterns per trigger; a v1.3.0 tag gives version 1.3.0) starts the workflow on that exact commit. The first time a repository is seen it only records the current state.
 - Runs go through one queue, one at a time. If the same workflow is already waiting, the new run replaces it.
+- Since 1.3.2: if a schedule trigger cannot start 3 times in a row for the same reason, the messenger approvers are asked whether to stop that schedule ("Stop the schedule"); only an approver can stop it, and with no answer the schedule keeps running. The trigger node in the app shows the same question. A stopped schedule shows "Off — could not start 3 times in a row" in the trigger node, with "Turn back on" to restart it.
 - Whoever can push to that repository can make this Mac run the code, so use it on a Mac you trust.
 
 ## Messengers: results, approvals, chat commands

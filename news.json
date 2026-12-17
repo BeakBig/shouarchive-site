@@ -2,6 +2,40 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-16-notes-from-google-play-2026",
+      "platforms": [
+        "android"
+      ],
+      "category": "business",
+      "published": "2026-12-16",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/notes-from-google-play-2026",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/notes-from-google-play-2026?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/notes-from-google-play-2026?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/notes-from-google-play-2026?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/notes-from-google-play-2026?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/notes-from-google-play-2026?hl=es"
+      },
+      "title": {
+        "ko": "Google Play 2026 정리 — 더 넓은 노출 · 더 똑똑한 도구 · 꾸준한 성장",
+        "en": "Notes from Google Play 2026 — broader reach, smarter tools, lasting growth",
+        "ja": "Google Play 2026 のまとめ — より広いリーチ・よりスマートなツール・持続的な成長",
+        "zh-Hans": "Google Play 2026 回顾 — 更广的覆盖、更智能的工具、持久的增长",
+        "zh-Hant": "Google Play 2026 回顧 — 更廣的觸及、更聰明的工具、持續的成長",
+        "es": "Notas de Google Play 2026: mayor alcance, herramientas más inteligentes y crecimiento duradero"
+      },
+      "summary": {
+        "ko": "Google Play 가 2026년 변경을 정리했습니다. Android vitals 의 메모리 지표(익명 RSS + 스왑 · 비트맵)와 메모리 부족 종료 거르기, 올린 앱 번들마다 보이는 DEX 최적화 정보, CSV · Google 시트를 올리면 Gemini 가 언어별 스토어 등록정보를 미리 채우는 기능, 구독 결제 실패 뒤 계정 복구 기간 기본 60일, 앱 안에서 구독을 해지 · 복원하는 API, 준비 지연이 짧아진 Play Integrity API, Play 앱 서명의 양자 내성 암호 지원이 포함됩니다. Play Console 에서 Android vitals 메모리 지표와 앱 번들의 DEX 최적화 안내를 확인하고, 구독을 판다면 계정 복구 기간과 해지 흐름 설정을 살펴보세요.",
+        "en": "Google Play summarized its 2026 changes, including dynamic memory (anonymous RSS + swap) and bitmap metrics in Android vitals with filters for out-of-memory terminations, DEX optimization insights for every uploaded app bundle, store listing localization where Gemini pre-fills each language from an uploaded CSV or Google Sheet, a 60-day default account recovery period for failed subscription payments, an in-app API to cancel or restore subscriptions, lower Play Integrity API warm-up latency, and post-quantum cryptography in Play App Signing. Check the Android vitals memory metrics and the DEX optimization insights for your bundles in Play Console, and if you sell subscriptions, review your account recovery period and cancellation flow.",
+        "ja": "Google Play が 2026 年の変更をまとめました。Android vitals のメモリ指標(匿名 RSS + スワップ・ビットマップ)とメモリ不足による終了の絞り込み、アップロードしたアプリバンドルごとの DEX 最適化の情報、CSV や Google スプレッドシートをアップロードすると Gemini が言語別のストア掲載情報を事前入力する機能、サブスクリプションの支払い失敗後のアカウント保留期間(既定 60 日)、アプリ内でサブスクリプションを解約・復元する API、ウォームアップの遅延が短くなった Play Integrity API、Play アプリ署名の耐量子暗号対応が含まれます。Play Console で Android vitals のメモリ指標とアプリバンドルの DEX 最適化の案内を確認し、サブスクリプションを販売している場合はアカウント保留期間と解約フローの設定を見直してください。",
+        "zh-Hans": "Google Play 总结了 2026 年的变化，包括 Android vitals 中的内存指标（匿名 RSS + 交换空间和位图）及按内存不足终止筛选、每个上传的 App Bundle 的 DEX 优化信息、上传 CSV 或 Google 表格后由 Gemini 预填各语言商店详情的本地化功能、订阅付款失败后默认 60 天的账号恢复期、在应用内取消或恢复订阅的 API、预热延迟更短的 Play Integrity API，以及 Play 应用签名对后量子密码的支持。请在 Play 管理中心查看 Android vitals 的内存指标和 App Bundle 的 DEX 优化提示，如果您销售订阅，请检查账号恢复期和取消流程的设置。",
+        "zh-Hant": "Google Play 整理了 2026 年的變更，包括 Android vitals 中的記憶體指標（匿名 RSS + 交換空間和點陣圖）及依記憶體不足終止篩選、每個上傳的 App Bundle 的 DEX 最佳化資訊、上傳 CSV 或 Google 試算表後由 Gemini 預先填入各語言商店資訊的在地化功能、訂閱付款失敗後預設 60 天的帳戶復原期、在應用程式內取消或恢復訂閱的 API、暖機延遲更短的 Play Integrity API，以及 Play 應用程式簽署對後量子密碼的支援。請在 Play 管理中心查看 Android vitals 的記憶體指標和 App Bundle 的 DEX 最佳化提示，如果您販售訂閱，請檢查帳戶復原期和取消流程的設定。",
+        "es": "Google Play resumió sus cambios de 2026, entre ellos métricas de memoria dinámica (RSS anónima + swap) y de mapas de bits en Android vitals con filtros para cierres por falta de memoria, información de optimización DEX para cada app bundle subido, localización de fichas de Play Store en la que Gemini rellena cada idioma a partir de un CSV o una hoja de Google, un periodo de recuperación de cuenta de 60 días por defecto tras un pago de suscripción fallido, una API para cancelar o restaurar suscripciones dentro de la app, menor latencia de preparación en la API Play Integrity y criptografía poscuántica en la firma de apps de Play. Revisa en Play Console las métricas de memoria de Android vitals y la información de optimización DEX de tus bundles y, si vendes suscripciones, revisa el periodo de recuperación de cuenta y el flujo de cancelación."
+      }
+    },
+    {
       "id": "2026-12-15-os-27-4-betas",
       "platforms": [
         "ios"

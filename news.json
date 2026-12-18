@@ -2,6 +2,67 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-17-android-xr-catalyst-developers",
+      "platforms": [
+        "android"
+      ],
+      "category": "story",
+      "published": "2026-12-17",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/meet-the-developers-shaping-the-next-wave-of-android-xr-apps-2026",
+      "title": {
+        "ko": "Android XR 앱의 다음 물결을 만드는 개발자들",
+        "en": "Meet the developers shaping the next wave of Android XR apps",
+        "ja": "Android XR アプリの次の波をつくる開発者たち",
+        "zh-Hans": "认识正在打造下一波 Android XR 应用的开发者",
+        "zh-Hant": "認識正在打造下一波 Android XR 應用程式的開發者",
+        "es": "Conoce a los desarrolladores que impulsan la próxima ola de apps de Android XR"
+      },
+      "summary": {
+        "ko": "Android XR Developer Catalyst Program 참가 팀들이 유선 XR 안경 · 지능형 안경용 앱(Ling Lang · Fields · Prompt Driven Studio · DeepSight · Breathe 등)을 소개했고, Google Play 에는 Made for XR 앱 · 게임이 200개 넘게 있으며 XR 헤드셋 · 유선 XR 안경 전용 기능을 갖춘 앱은 Made for XR 배지를 받아 Play 홈 · 추천 모음 · 검색에서 더 잘 보입니다. XR 용 앱을 만든다면 AndroidManifest.xml 에 XR 대상 기능을 제대로 선언해 Google Play 가 배지를 자동으로 붙이게 하고, Jetpack XR SDK · Unity · Unreal Engine · Godot 중 하나로 시작해 앱 품질 가이드라인을 확인하세요.",
+        "en": "Teams in the Android XR Developer Catalyst Program showed apps for wired XR glasses and intelligent eyewear (Ling Lang, Fields, Prompt Driven Studio, DeepSight, Breathe and more), Google Play now has more than 200 Made for XR apps and games, and apps with dedicated XR capabilities for headsets and wired XR glasses get the Made for XR badge across the Play homepage, curated collections and search. If you build for XR, declare your XR target features correctly in AndroidManifest.xml so Google Play detects and applies the badge automatically, start with the Jetpack XR SDK, Unity, Unreal Engine or Godot, and check the app quality guidelines.",
+        "ja": "Android XR Developer Catalyst Program の参加チームが有線 XR グラス・インテリジェント アイウェア向けのアプリ(Ling Lang・Fields・Prompt Driven Studio・DeepSight・Breathe など)を紹介し、Google Play には Made for XR のアプリ・ゲームが 200 本以上あり、XR ヘッドセット・有線 XR グラス専用の機能を持つアプリには Made for XR バッジが付いて Play のホーム・特集・検索で見つけやすくなります。XR 向けアプリを作るなら AndroidManifest.xml で XR の対象機能を正しく宣言して Google Play がバッジを自動で付けられるようにし、Jetpack XR SDK・Unity・Unreal Engine・Godot のいずれかで始めてアプリ品質ガイドラインを確認してください。",
+        "zh-Hans": "Android XR Developer Catalyst Program 的参与团队介绍了面向有线 XR 眼镜和智能眼镜的应用（Ling Lang、Fields、Prompt Driven Studio、DeepSight、Breathe 等），Google Play 上已有 200 多款 Made for XR 应用和游戏，具备 XR 头显和有线 XR 眼镜专属功能的应用会获得 Made for XR 徽章，在 Play 首页、精选合集和搜索中更容易被发现。如果您为 XR 开发应用，请在 AndroidManifest.xml 中正确声明 XR 目标功能，让 Google Play 自动识别并添加徽章，并使用 Jetpack XR SDK、Unity、Unreal Engine 或 Godot 开始构建，同时查看应用质量指南。",
+        "zh-Hant": "Android XR Developer Catalyst Program 的參與團隊介紹了適用於有線 XR 眼鏡和智慧眼鏡的應用程式（Ling Lang、Fields、Prompt Driven Studio、DeepSight、Breathe 等），Google Play 上已有超過 200 款 Made for XR 應用程式和遊戲，具備 XR 頭戴式裝置和有線 XR 眼鏡專屬功能的應用程式會獲得 Made for XR 徽章，在 Play 首頁、精選集和搜尋中更容易被找到。如果您為 XR 開發應用程式，請在 AndroidManifest.xml 中正確宣告 XR 目標功能，讓 Google Play 自動偵測並加上徽章，並使用 Jetpack XR SDK、Unity、Unreal Engine 或 Godot 開始建構，同時查看應用程式品質指南。",
+        "es": "Equipos del Android XR Developer Catalyst Program mostraron apps para gafas XR con cable y gafas inteligentes (Ling Lang, Fields, Prompt Driven Studio, DeepSight, Breathe y otras), Google Play ya tiene más de 200 apps y juegos Made for XR, y las apps con funciones XR dedicadas para cascos y gafas XR con cable reciben la insignia Made for XR en la página principal, las colecciones y la búsqueda de Play. Si desarrollas para XR, declara correctamente las funciones XR de destino en AndroidManifest.xml para que Google Play detecte y aplique la insignia automáticamente, empieza con el Jetpack XR SDK, Unity, Unreal Engine o Godot y revisa las directrices de calidad de apps."
+      }
+    },
+    {
+      "id": "2026-12-17-time-based-gc-triggering",
+      "platforms": [
+        "android"
+      ],
+      "category": "platform",
+      "published": "2026-12-17",
+      "deadline": null,
+      "source": "Android",
+      "url": "https://developer.android.com/blog/posts/time-based-garbage-collection-triggering",
+      "urls": {
+        "ko": "https://developer.android.com/blog/posts/time-based-garbage-collection-triggering?hl=ko",
+        "ja": "https://developer.android.com/blog/posts/time-based-garbage-collection-triggering?hl=ja",
+        "zh-Hans": "https://developer.android.com/blog/posts/time-based-garbage-collection-triggering?hl=zh-cn",
+        "zh-Hant": "https://developer.android.com/blog/posts/time-based-garbage-collection-triggering?hl=zh-tw",
+        "es": "https://developer.android.com/blog/posts/time-based-garbage-collection-triggering?hl=es"
+      },
+      "title": {
+        "ko": "시간 기반 가비지 컬렉션 트리거 — Android 18 부터 기본 적용 예정",
+        "en": "Time-based garbage collection triggering — planned as the default on Android 18",
+        "ja": "時間ベースのガベージ コレクション トリガー — Android 18 からデフォルトで有効になる予定",
+        "zh-Hans": "基于时间的垃圾回收触发 — 计划从 Android 18 起默认启用",
+        "zh-Hant": "時間式垃圾回收觸發 — 預計從 Android 18 起預設啟用",
+        "es": "Activación de la recolección de elementos no utilizados basada en el tiempo, prevista por defecto en Android 18"
+      },
+      "summary": {
+        "ko": "ART 가 가비지 컬렉션을 힙 사용률이 아니라 할당한 양과 지난 컬렉션 뒤 흐른 시간으로 시작하는 방식이 Android 18 이상 기기에서 target SDK 와 관계없이 모든 앱에 기본으로 켜질 예정이며, 할당이 많을 때는 힙이 커지고 앱이 한가할 때는 줄어듭니다. 지금 Android 17 Pixel 실기기(에뮬레이터 제외)나 Android 18 베타에서 앱을 시험하고, Perfetto 의 ART 할당 프로파일링으로 할당을 줄이며, System.gc() · Runtime.gc() 호출을 피하고 Runtime.totalMemory() · freeMemory() 로 다음 컬렉션 시점을 짐작하지 마세요.",
+        "en": "ART will start garbage collections based on bytes allocated and the time since the previous collection rather than heap utilization, and this is planned as the default for all apps, regardless of target SDK, on devices running Android 18 and higher, growing the heap during heavy allocation and shrinking it when the app is idle. Test your app now on a physical Pixel running Android 17 (not the emulator) or on Android 18 Beta, reduce allocation churn with Perfetto's ART allocation profiling, avoid System.gc() and Runtime.gc(), and don't use Runtime.totalMemory() or freeMemory() to predict when the next collection runs.",
+        "ja": "ART はヒープ使用率ではなく、割り当て量と前回のコレクションからの経過時間でガベージ コレクションを開始するようになり、Android 18 以降の端末では target SDK に関係なくすべてのアプリでデフォルトになる予定で、割り当てが多いときはヒープが大きくなり、アプリがアイドルのときは小さくなります。Android 17 の Pixel 実機(エミュレータは不可)か Android 18 ベータで今のうちにアプリを試し、Perfetto の ART 割り当てプロファイリングで割り当てを減らし、System.gc()・Runtime.gc() の呼び出しを避け、Runtime.totalMemory()・freeMemory() で次のコレクションの時期を予測しないでください。",
+        "zh-Hans": "ART 将不再按堆利用率，而是按已分配字节数和距上次回收的时间来触发垃圾回收，计划在 Android 18 及更高版本的设备上对所有应用默认启用（与 target SDK 无关），分配频繁时堆会变大，应用空闲时堆会缩小。请现在就在运行 Android 17 的 Pixel 实体设备（不含模拟器）或 Android 18 Beta 上测试应用，用 Perfetto 的 ART 分配分析减少分配抖动，避免调用 System.gc() 和 Runtime.gc()，也不要用 Runtime.totalMemory() 或 freeMemory() 预测下一次回收的时机。",
+        "zh-Hant": "ART 將不再依堆積使用率，而是依已配置位元組數和距上次回收的時間來觸發垃圾回收，預計在 Android 18 以上版本的裝置上對所有應用程式預設啟用（與 target SDK 無關），配置頻繁時堆積會變大，應用程式閒置時會縮小。請現在就在搭載 Android 17 的 Pixel 實體裝置（不含模擬器）或 Android 18 Beta 上測試應用程式，用 Perfetto 的 ART 配置分析減少配置流失，避免呼叫 System.gc() 和 Runtime.gc()，也不要用 Runtime.totalMemory() 或 freeMemory() 預測下一次回收的時機。",
+        "es": "ART empezará las recolecciones de elementos no utilizados según los bytes asignados y el tiempo transcurrido desde la anterior, no según la utilización del montón, y está previsto que sea el comportamiento por defecto para todas las apps, sin importar el target SDK, en dispositivos con Android 18 o posterior: el montón crece cuando hay muchas asignaciones y se reduce cuando la app está inactiva. Prueba tu app ya en un Pixel físico con Android 17 (no en el emulador) o en Android 18 Beta, reduce la rotación de asignaciones con el perfilado de asignaciones de ART en Perfetto, evita System.gc() y Runtime.gc() y no uses Runtime.totalMemory() ni freeMemory() para predecir la próxima recolección."
+      }
+    },
+    {
       "id": "2026-12-16-notes-from-google-play-2026",
       "platforms": [
         "android"

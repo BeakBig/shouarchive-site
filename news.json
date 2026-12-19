@@ -2,6 +2,33 @@
   "version": 1,
   "items": [
     {
+      "id": "2026-12-17-agentic-coding-practice",
+      "platforms": [
+        "ios"
+      ],
+      "category": "tools",
+      "published": "2026-12-17",
+      "deadline": null,
+      "source": "Apple",
+      "url": "https://developer.apple.com/news/?id=35iax50x",
+      "title": {
+        "ko": "에이전틱 코딩 살펴보기 — Tech Talk 5편",
+        "en": "Dive into agentic coding — five tech talks",
+        "ja": "エージェンティック コーディングを深く知る — Tech Talk 全 5 本",
+        "zh-Hans": "深入了解智能体编程 — 5 集技术讲座",
+        "zh-Hant": "深入了解代理式程式設計 — 5 集技術講座",
+        "es": "Sumérgete en la programación agéntica: cinco charlas técnicas"
+      },
+      "summary": {
+        "ko": "Apple 이 코딩 에이전트와 함께 앱을 만드는 법을 다룬 Tech Talk 「Agentic coding practice」 5편을 공개했으며, 의도를 분명히 전하기, 실제 긴 글과 이미지로 시안 시험하기, Xcode 의 실시간 진단 · 미리보기 렌더링을 쓴 계획과 검증, xctrace 와 Xcode 전문 스킬로 앱 멈춤 분석하기, 오래 걸리거나 병렬인 작업으로 넓히기와 맞춤 스킬 평가 · Xcode MCP 서버를 다룹니다. Xcode 에서 코딩 에이전트를 쓰고 있다면 필요한 편을 골라 보세요.",
+        "en": "Apple released Agentic coding practice, a five-part tech talk series on building apps with coding agents, covering how to express intent clearly, prototyping with real content such as long text and real images, planning and validation with Xcode's live diagnostics and preview rendering, analyzing hangs with xctrace and specialist skills in Xcode, and scaling to long-running and parallel tasks, evaluating custom skills and how the Xcode MCP server works. If you use coding agents in Xcode, pick the episodes that match your workflow.",
+        "ja": "Apple がコーディング エージェントと一緒にアプリを作る方法を扱う Tech Talk「Agentic coding practice」全 5 本を公開し、意図を明確に伝える方法、長いテキストや実際の画像を使ったプロトタイプの検証、Xcode のライブ診断とプレビュー レンダリングによる計画と検証、xctrace と Xcode の専門スキルによるハングの分析、長時間・並列タスクへの拡大とカスタム スキルの評価、Xcode MCP サーバーの仕組みを取り上げています。Xcode でコーディング エージェントを使っているなら、必要な回を選んで視聴してください。",
+        "zh-Hans": "Apple 发布了共 5 集的技术讲座“Agentic coding practice”，介绍如何与编码智能体一起开发应用，内容包括清晰表达意图、用长文本和真实图片测试原型、借助 Xcode 的实时诊断和预览渲染进行规划与验证、用 xctrace 和 Xcode 中的专业技能分析卡顿，以及扩展到长时间和并行任务、评估自定义技能和 Xcode MCP 服务器的工作方式。如果您在 Xcode 中使用编码智能体，可以挑选需要的几集观看。",
+        "zh-Hant": "Apple 發布了共 5 集的技術講座「Agentic coding practice」，介紹如何與程式碼代理一起開發 App，內容包括清楚表達意圖、用長文字和真實圖片測試原型、藉助 Xcode 的即時診斷和預覽轉譯進行規劃與驗證、用 xctrace 和 Xcode 中的專業技能分析卡頓，以及擴展到長時間和平行任務、評估自訂技能和 Xcode MCP 伺服器的運作方式。如果您在 Xcode 中使用程式碼代理，可以挑選需要的幾集觀看。",
+        "es": "Apple publicó Agentic coding practice, una serie de cinco charlas técnicas sobre cómo crear apps con agentes de programación, que trata cómo expresar la intención con claridad, probar prototipos con contenido real como textos largos e imágenes reales, planificar y validar con los diagnósticos en vivo y la renderización de vistas previas de Xcode, analizar bloqueos con xctrace y habilidades especializadas de Xcode, y escalar a tareas largas y paralelas, evaluar habilidades personalizadas y cómo funciona el servidor MCP de Xcode. Si usas agentes de programación en Xcode, elige los episodios que se ajusten a tu flujo de trabajo."
+      }
+    },
+    {
       "id": "2026-12-17-android-xr-catalyst-developers",
       "platforms": [
         "android"

@@ -381,4 +381,4 @@ python3 tools/deploy-sandbox.py --dry-run  # 만들기만
 2. **변경 사항 · 업데이트 내역** — `changelog.html`(6개 언어)에 1.3.3 「무료 범위 넓힘 · 올리기 · 설치… 창」을 적고 `python3 tools/sync-releases.py`.
 3. **물어보기 지식** — `chat-knowledge/` 의 `based-on: 1.3.2` 를 1.3.3 으로, `python3 tools/sync-chat-knowledge.py --ref 1.3.3`, `python3 tools/build-chat-context.py`.
 4. **검사** — `python3 tools/check-site.py`, `python3 tools/build-chat-context.py --check`.
-5. 미리 구독 · 라이선스를 이미 산 사람에게 알릴지(약관 183줄 「큰 내용이 바뀌면 … 먼저 알립니다」) — 이번 변경은 이용자에게 쓸 수 있는 기능이 늘어나는 쪽이라 알림이 꼭 필요한지는 사용자가 정한다.
+5. **약관 변경 알림** — 1.3.3 업데이트 내역(앱 · `changelog.html`)과 홈페이지 변경 사항에 「무료 범위 넓힘」을 적는다. 이미 산 사람에게 메일은 보내지 않는다(약관 183줄 「큰 내용이 바뀌면 … 먼저 알립니다」 — 쓸 수 있는 기능이 늘어나는 변경이라 앱 업데이트 안내로 갈음, 2026-12-21 사용자 결정).

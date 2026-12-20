@@ -320,7 +320,7 @@ Paddle 공식 문서(developer.paddle.com · paddle.com/help · paddle.com/legal
 4. [ ] `commercial.checkout`(`https://shouarchive.beakbig.com/checkout`) · `commercial.download`(`.dmg` 주소) · `commercial.download_sha256`(`shasum -a 256 ShouArchive.dmg`) · `commercial.release_date` 를 채운다 → `fill-pricing.py`. 「출시 예정」 안내가 사라지고 구매 · 다운로드 버튼과 SHA-256 줄이 나타나는지 본다.
 5. [ ] `python3 tools/check-site.py` 통과(경고 0건). `python3 tools/localize-nav.py` · `python3 tools/mail-links.py` 도 한 번씩.
 6. [ ] **DMG 호스팅을 정한다** — GitHub Releases(저장소 `BeakBig/…` 의 Release 자산, 다운로드가 GitHub 을 거침) vs Cloudflare R2(판매자 계정, 커스텀 도메인 가능). 정한 뒤 **개인정보 처리방침의 제3자 목록(3 · 9 · 12항)** 에 다운로드 호스트(GitHub, Inc. 또는 Cloudflare R2)와 그때 처리되는 정보(IP · User-Agent 등 접속 기록)를 추가하고, Sparkle 업데이트 목록(`SUFeedURL`)이 같은 곳을 가리키는지 확인한다(W19).
-7. [ ] 법률 문서 세 개의 시행일을 공개하는 날짜로 바꾼다(`terms.html` · `refund.html` · `privacy.html` 의 hero · `p.meta`, 6개 언어).
+7. [ ] 법률 문서 세 개의 시행일을 공개하는 날짜로 바꾼다(`terms.html` · `refund.html` · `privacy.html` 의 hero · `p.meta`, 6개 언어) — 2026-12-20 부터는 `tools/pricing.json` 의 `legal.*` 두 키만 바꾸고 `fill-pricing.py` (아래 「1.3.3 공개 때 함께 할 일」).
 8. [ ] 푸시 뒤 공개 주소에서 확인: `curl -sI https://shouarchive.beakbig.com/checkout | grep -i content-security` 에 CSP 가 보이고, `/checkout` 에서 결제 창이 실제로 열리는지(광고 차단기를 켠 브라우저에서는 「결제 모듈을 불러오지 못했습니다」 가 뜨는지), `/없는주소` 가 404.html 인지.
 9. [ ] **얼리버드(2026-10-30 결정 · 첫 구매 30% · 12/31 까지)** — Paddle 라이브에 할인을 하나 새로 만든다: `type percentage` ·
    `amount 30` · `recur false`(첫 결제만) · 적용 대상 제한 없음 · 만료는 비우거나 2027-01-01 12:00 UTC 보다 늦게. 나라마다 현지
@@ -369,3 +369,16 @@ python3 tools/deploy-sandbox.py --dry-run  # 만들기만
 
 - 「출시 체크리스트」 절의 항목.
 - 저장소 이름을 바꾸면 GitHub Pages 원본 주소가 바뀝니다(Cloudflare 쪽은 영향 없음).
+
+### 1.3.3 공개 때 함께 할 일 (무료 범위 넓히기 · 2026-12-20)
+
+이 브랜치(`feature/free-tier-site`)의 글은 앱 1.3.3 이 지금 앱(1.3.2)보다 넓힌 무료 범위 — 키가 없으면 **앱 빌드(Mac 앱 직접 배포 포함)와 AI 연동만** 잠김 — 를 적은 것이라, **앱 1.3.3 을 공개하는 날 함께** `deploy` 에 합친다. 먼저 나가면 1.3.2 와 맞지 않는다.
+
+1. **시행일** — `tools/pricing.json` 의 `legal.terms_effective` · `legal.privacy_effective` 에 공개하는 날을 언어별로 넣고(`free_period` 와 같은 꼴, ja 는 띄어 씀) `python3 tools/fill-pricing.py` 를 돌린다. 지금은 `null` 이라 아래 자리에 주황색 「[공개일]」(언어별)이 보인다 — 6개 언어 모두:
+   - `terms.html` · `refund.html` — 머리(「시행일 …」)와 바닥 `meta` 줄 (약관 4.3항 · 환불 3항 바뀜. 4.5항 · 환불 뒤 남는 기능도 이 조항을 따름)
+   - `privacy.html` — 머리, 16항 「… 판에서 바뀐 점」 새 줄(12항 「거부 방법과 결과」를 바꾼 것), 바닥 `meta` 줄
+   - 넣은 뒤 `grep -rn 'data-price="legal\.' --include=*.html . | grep placeholder` 가 아무것도 내지 않아야 한다.
+2. **변경 사항 · 업데이트 내역** — `changelog.html`(6개 언어)에 1.3.3 「무료 범위 넓힘 · 올리기 · 설치… 창」을 적고 `python3 tools/sync-releases.py`.
+3. **물어보기 지식** — `chat-knowledge/` 의 `based-on: 1.3.2` 를 1.3.3 으로, `python3 tools/sync-chat-knowledge.py --ref 1.3.3`, `python3 tools/build-chat-context.py`.
+4. **검사** — `python3 tools/check-site.py`, `python3 tools/build-chat-context.py --check`.
+5. 미리 구독 · 라이선스를 이미 산 사람에게 알릴지(약관 183줄 「큰 내용이 바뀌면 … 먼저 알립니다」) — 이번 변경은 이용자에게 쓸 수 있는 기능이 늘어나는 쪽이라 알림이 꼭 필요한지는 사용자가 정한다.

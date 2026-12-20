@@ -46,7 +46,7 @@
       <h1>下载</h1>
       <p>ShouArchive 在本页以 <code>.dmg</code> 文件提供下载。<span data-if="!commercial.download" hidden>价格已经确定，但尚未推出。</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden>尚未开始销售，现在可以先下载并试用 <span data-price="trial_days">14</span> 天。</span></p>
       <div class="note" data-if="free_period.until">
-        <p><strong>免费期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>下载后无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起，只有应用构建（工作流、库、IPA 整理）和 AI 集成需要许可证，上传应用、设备安装、重新签名、OTA 分发和商店分发仍然免费。详情见<a href="pricing">价格</a>。</p>
+        <p><strong>免费期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>下载后无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起，只有应用构建（工作流、库、IPA 整理、Mac 应用直接分发）和 AI 集成需要许可证，上传应用、设备安装、重新签名、OTA 分发和商店分发仍然免费。详情见<a href="pricing">价格</a>。</p>
       </div>
     </div>
   </section>
@@ -103,12 +103,12 @@
       <div class="faq">
         <details open data-if="!free_period.until" hidden>
           <summary>试用结束后购买，需要重新安装吗？</summary>
-          <p>不需要。在试用中的应用里打开「设置 › 许可证」，填入付款后收到的密钥，所有功能就会立即重新开启。设置和记录会原样保留（没有密钥时只锁定应用构建和 AI 集成）。</p>
+          <p>不需要。在试用中的应用里打开「设置 › 许可证」，填入付款后收到的密钥，所有功能就会立即重新开启。设置和记录会原样保留（没有密钥时只锁定应用构建（含 Mac 应用直接分发）和 AI 集成）。</p>
         </details>
 
         <details open data-if="free_period.until">
           <summary>免费期结束后购买，需要重新安装吗？</summary>
-          <p>不需要。在正在使用的应用里打开「设置 › 许可证」，填入付款后收到的密钥，所有功能就会立即重新开启。设置和记录会原样保留（没有密钥时只锁定应用构建和 AI 集成）。</p>
+          <p>不需要。在正在使用的应用里打开「设置 › 许可证」，填入付款后收到的密钥，所有功能就会立即重新开启。设置和记录会原样保留（没有密钥时只锁定应用构建（含 Mac 应用直接分发）和 AI 集成）。</p>
         </details>
 
         <details>

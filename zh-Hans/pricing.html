@@ -46,7 +46,7 @@
       <h1>价格</h1>
       <p>ShouArchive 是在本网站购买使用的应用。<span data-if="!free_period.until" hidden>先用 <span data-price="trial_days">14</span> 天免费体验全部功能，无需付款方式；满意后再购买许可证。</span>这是一款开发者工具，使用您本人的 Apple · Google 开发者账户和证书，构建、签名并分发您自己开发的应用。</p>
       <div class="note" data-if="free_period.until">
-        <p><strong>免费期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起适用下方价格，免费期内使用过的 Mac 也需要许可证才能使用应用构建（工作流、库、IPA 整理）和 AI 集成。如果你在免费期最后 <span data-price="trial_days">14</span> 天内首次启动应用，试用会持续到首次启动后 <span data-price="trial_days">14</span> 天。描述文件管理、产物检查、API 密钥管理、历史记录、上传应用、设备安装、重新签名、OTA 分发和商店分发仍然免费。</p>
+        <p><strong>免费期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起适用下方价格，免费期内使用过的 Mac 也需要许可证才能使用应用构建（工作流、库、IPA 整理、Mac 应用直接分发）和 AI 集成。如果你在免费期最后 <span data-price="trial_days">14</span> 天内首次启动应用，试用会持续到首次启动后 <span data-price="trial_days">14</span> 天。描述文件管理、产物检查、API 密钥管理、历史记录、上传应用、设备安装、重新签名、OTA 分发和商店分发仍然免费。</p>
       </div>
     </div>
   </section>
@@ -63,7 +63,7 @@
           <p class="price-note">无需付款方式，在应用内即可开始。<br>试用结束后也不会自动扣款。</p>
           <ul class="plan-feats">
             <li><strong>全部功能</strong> — 试用期内可使用应用构建 · 工作流 · AI 集成等所有功能</li>
-            <li><strong>试用结束后</strong> — 没有密钥时只锁定应用构建和 AI 集成。上传 · 设备安装 · 重新签名 · OTA 分发 · 商店分发可以继续使用</li>
+            <li><strong>试用结束后</strong> — 没有密钥时只锁定应用构建（含 Mac 应用直接分发）和 AI 集成。上传 · 设备安装 · 重新签名 · OTA 分发 · 商店分发可以继续使用</li>
             <li><strong>之后购买也无缝衔接</strong> — 输入许可证密钥后，其余功能会重新开启</li>
           </ul>
           <div class="plan-actions">
@@ -86,7 +86,7 @@
           <ul class="plan-feats">
             <li><strong>订阅期间全部功能</strong> — 与 ShouArchive 许可证的功能相同</li>
             <li><strong>随时取消</strong> — 在应用的“设置 › 许可证 › 管理付款…”或 Paddle 付款通知邮件中的管理链接取消。取消后仍可使用到当月付款期结束</li>
-            <li><strong>订阅结束后</strong> — 与试用结束时一样，只锁定应用构建和 AI 集成，其他功能可以继续使用。可在应用的“重新订阅…”中用同一密钥重新订阅</li>
+            <li><strong>订阅结束后</strong> — 与试用结束时一样，只锁定应用构建（含 Mac 应用直接分发）和 AI 集成，其他功能可以继续使用。可在应用的“重新订阅…”中用同一密钥重新订阅</li>
             <li><strong>不退款</strong> — 已付款的月份不予退款（<a href="refund">退款政策</a>第 10 项）</li>
             <li data-monthly-presale hidden><strong>提前订阅可全额退款</strong> — <span data-price="monthly.presale.until">2026年12月31日</span> 前申请，退还全部已付金额（<a href="refund">退款政策</a>第 10 项）</li>
             <li><strong>需要 ShouArchive <span data-price="monthly.min_app">1.2.0</span> 或更高版本</strong></li>
@@ -131,7 +131,7 @@
       <div class="section-head">
         <p class="eyebrow violet">功能</p>
         <h2>什么时候能用哪些功能</h2>
-        <p class="lead">试用期间可以使用全部功能。试用结束时如果没有密钥，只锁定应用构建和 AI 集成，上传 · 设备安装 · 重新签名 · OTA 分发 · 商店分发照常可用。月度订阅结束后也一样。</p>
+        <p class="lead">试用期间可以使用全部功能。试用结束时如果没有密钥，只锁定应用构建（含 Mac 应用直接分发）和 AI 集成，上传 · 设备安装 · 重新签名 · OTA 分发 · 商店分发照常可用。月度订阅结束后也一样。</p>
       </div>
       <div class="table-wrap">
         <table class="compare">
@@ -148,7 +148,7 @@
             <tr><th scope="row">期限 · 费用</th><td><span data-price="trial_days">14</span> 天 · 免费<small>无需付款方式 · 不会自动扣款</small></td><td>免费 · 不限期限</td><td>每月 <span data-price="commercial.price_monthly">US$3</span> · 自动扣款<small>可随时取消 · 取消后仍可使用到当月付款期结束</small></td><td>一次性购买 · <span data-price="commercial.price">US$29</span><small>含 1 年更新 · 之后每年 <span data-price="commercial.price_renewal">US$15</span> — 自动续订（可随时关闭）</small></td></tr>
             <tr><th scope="row">始终可用的功能<small>描述文件管理 · 比较、描述文件下载 · 创建 · 设备注册、API 密钥保存 · 管理、产物检查（IPA · APK · AAB）、上传应用、设备安装、重新签名、OTA 分发、商店分发（iOS · Android）</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">历史记录</th><td class="yes">✓</td><td class="yes">查看记录 · 重新签名<small>新构建需要许可证</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">付费功能<small>工作流 · 应用构建 · 任务队列、库 · IPA 整理、AI 集成（MCP）</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">付费功能<small>工作流 · 应用构建 · 任务队列、库 · IPA 整理、Mac 应用直接分发（Developer ID 签名 · 公证 · DMG）、AI 集成（MCP）</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">更新</th><td>试用期间发布的版本</td><td class="no">—</td><td>订阅期间在应用中更新<small>订阅结束后与试用结束后相同</small></td><td>更新期内在应用中更新<small>更新期结束后，此前已发布的版本仍可继续使用</small></td></tr>
             <tr><th scope="row">许可证密钥</th><td class="no">不需要</td><td class="no">不需要</td><td>一个密钥可用于 <span data-price="monthly.devices">4</span> 台 Mac<small>发送到付款时使用的邮箱</small></td><td>一个密钥可用于 <span data-price="commercial.devices">2</span> 台 Mac<small>发送到付款时使用的邮箱</small></td></tr>
           </tbody>

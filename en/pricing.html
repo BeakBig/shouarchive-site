@@ -46,7 +46,7 @@
       <h1>Pricing</h1>
       <p>ShouArchive is an app you buy on this site. <span data-if="!free_period.until" hidden>First try every feature for <span data-price="trial_days">14</span> days with no payment method, then buy a license if you like it. </span>It is a developer tool for building, signing and shipping the apps you make, with your own Apple and Google developer accounts and certificates.</p>
       <div class="note" data-if="free_period.until">
-        <p><strong>Free period through <span data-price="free_period.until">December 31, 2026</span>.</strong> Use every feature without a license. From <span data-price="free_period.paid_from">January 1, 2027</span>, the pricing below applies, and Macs you used during the free period also need a license for app builds, libraries, OTA distribution and store release. If you first opened the app in the last <span data-price="trial_days">14</span> days of the free period, your trial continues until <span data-price="trial_days">14</span> days after that first launch. Profile management, artifact inspection, API key management and viewing history stay free.</p>
+        <p><strong>Free period through <span data-price="free_period.until">December 31, 2026</span>.</strong> Use every feature without a license. From <span data-price="free_period.paid_from">January 1, 2027</span>, the pricing below applies, and Macs you used during the free period also need a license for app builds (workflows, libraries, IPA cleanup) and AI integration. If you first opened the app in the last <span data-price="trial_days">14</span> days of the free period, your trial continues until <span data-price="trial_days">14</span> days after that first launch. Profile management, artifact inspection, API key management, history, app upload, device install, re-signing, OTA distribution and store release stay free.</p>
       </div>
     </div>
   </section>
@@ -62,8 +62,8 @@
           <p class="price">Free</p>
           <p class="price-note">Starts inside the app, no payment method needed.<br>You are not charged automatically when it ends.</p>
           <ul class="plan-feats">
-            <li><strong>Every feature</strong> — building, uploading, installing on devices and store releases, all for the length of the trial</li>
-            <li><strong>After the trial</strong> — even without a key, profile management, file inspection, API key management and viewing history keep working</li>
+            <li><strong>Every feature</strong> — app builds, workflows and AI integration, all for the length of the trial</li>
+            <li><strong>After the trial</strong> — without a key, only app builds and AI integration lock. Uploading, device install, re-signing, OTA distribution and store release keep working</li>
             <li><strong>Buy later, pick up where you left off</strong> — enter a license key and the other features open up again</li>
           </ul>
           <div class="plan-actions">
@@ -86,7 +86,7 @@
           <ul class="plan-feats">
             <li><strong>Every feature while subscribed</strong> — the same features as the ShouArchive license</li>
             <li><strong>Cancel any time</strong> — in the app under Settings › License › "Manage Billing…" or from the management link in Paddle’s billing emails. After you cancel, you keep using it until the end of that month’s billing period</li>
-            <li><strong>When the subscription ends</strong> — as when a trial ends, only profile management, file inspection, API key management and viewing history keep working. You can subscribe again with the same key from "Subscribe Again…" in the app</li>
+            <li><strong>When the subscription ends</strong> — as when a trial ends, only app builds and AI integration lock, and everything else keeps working. You can subscribe again with the same key from "Subscribe Again…" in the app</li>
             <li><strong>No refunds</strong> — months already paid aren’t refunded (<a href="refund">Refund Policy</a>, Section 10)</li>
             <li data-monthly-presale hidden><strong>Early subscriptions: full refund</strong> — ask by <span data-price="monthly.presale.until">December 31, 2026</span> and we refund everything you paid (<a href="refund">Refund Policy</a>, Section 10)</li>
             <li>Works with <strong>ShouArchive <span data-price="monthly.min_app">1.2.0</span> or later</strong></li>
@@ -131,7 +131,7 @@
       <div class="section-head">
         <p class="eyebrow violet">Features</p>
         <h2>What you can use, and when</h2>
-        <p class="lead">During the trial you get every feature. If the trial ends without a key, profile management, file inspection, API key management and viewing history stay. The same applies when a monthly subscription ends.</p>
+        <p class="lead">During the trial you get every feature. If the trial ends without a key, only app builds and AI integration lock; uploading, device install, re-signing, OTA distribution and store release stay. The same applies when a monthly subscription ends.</p>
       </div>
       <div class="table-wrap">
         <table class="compare">
@@ -146,9 +146,9 @@
           </thead>
           <tbody>
             <tr><th scope="row">Period · price</th><td><span data-price="trial_days">14</span> days · free<small>No payment method to start · no automatic charge</small></td><td>Free · no time limit</td><td><span data-price="commercial.price_monthly">US$3</span> a month · charged automatically<small>Cancel any time · works until the end of the paid month</small></td><td>One-time purchase · <span data-price="commercial.price">US$29</span><small>1 year of updates included · then <span data-price="commercial.price_renewal">US$15</span> a year — auto-renews (can be turned off at any time)</small></td></tr>
-            <tr><th scope="row">Always available<small>Profile management · comparison, Download and create profiles · register devices, Save and manage API keys, File inspection (IPA · APK · AAB)</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">History</th><td class="yes">✓</td><td class="yes">View records only</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">Paid features<small>App build · job queue, App upload, Device install, Re-signing · library · IPA cleanup, OTA distribution, Store release (iOS · Android), AI Integration (MCP)</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">Always available<small>Profile management · comparison, Download and create profiles · register devices, Save and manage API keys, File inspection (IPA · APK · AAB), App upload, Device install, Re-signing, OTA distribution, Store release (iOS · Android)</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">History</th><td class="yes">✓</td><td class="yes">View records · re-sign<small>New builds need a license</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">Paid features<small>Workflows · app build · job queue, Library · IPA cleanup, AI Integration (MCP)</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">Updates</th><td>Versions released during the trial</td><td class="no">—</td><td>Inside the app while subscribed<small>When it ends, same as after the trial</small></td><td>Inside the app during your update period<small>When it ends, you keep using every version released until then</small></td></tr>
             <tr><th scope="row">License key</th><td class="no">Not needed</td><td class="no">Not needed</td><td>One key for <span data-price="monthly.devices">4</span> Macs<small>Sent to the email address you paid with</small></td><td>One key for <span data-price="commercial.devices">2</span> Macs<small>Sent to the email address you paid with</small></td></tr>
           </tbody>

@@ -46,7 +46,7 @@
       <h1>価格</h1>
       <p>ShouArchive は、このサイトで購入して使うアプリです。<span data-if="!free_period.until" hidden>まずは <span data-price="trial_days">14</span> 日間、支払い方法の登録なしですべての機能を試し、気に入ったらライセンスをご購入ください。</span>ご本人の Apple・Google の開発者アカウントと証明書で、自分で作ったアプリをビルド・署名・配布する開発者ツールです。</p>
       <div class="note" data-if="free_period.until">
-        <p><strong><span data-price="free_period.until">2026年12月31日</span>までは無料期間です。</strong>ライセンスなしで全機能を使えます。<span data-price="free_period.paid_from">2027年1月1日</span>からは下の料金が適用され、無料期間に使っていた Mac でもアプリビルド・ライブラリ・OTA 配布・ストア配信にはライセンスが必要になります。無料期間の最後の <span data-price="trial_days">14</span> 日以内に初めて起動した場合は、初回起動から <span data-price="trial_days">14</span> 日まで体験期間が続きます。プロファイル管理・ビルド成果物検査・API キー管理・履歴の閲覧は引き続き無料です。</p>
+        <p><strong><span data-price="free_period.until">2026年12月31日</span>までは無料期間です。</strong>ライセンスなしで全機能を使えます。<span data-price="free_period.paid_from">2027年1月1日</span>からは下の料金が適用され、無料期間に使っていた Mac でもアプリビルド（ワークフロー・ライブラリ・IPA 整理）と AI 連携にはライセンスが必要になります。無料期間の最後の <span data-price="trial_days">14</span> 日以内に初めて起動した場合は、初回起動から <span data-price="trial_days">14</span> 日まで体験期間が続きます。プロファイル管理・ビルド成果物検査・API キー管理・履歴と、アプリのアップロード・端末へのインストール・再署名・OTA 配布・ストア配信は引き続き無料です。</p>
       </div>
     </div>
   </section>
@@ -62,8 +62,8 @@
           <p class="price">無料</p>
           <p class="price-note">支払い方法の登録なしで、アプリ内から始められます。<br>終了しても自動で課金されることはありません。</p>
           <ul class="plan-feats">
-            <li><strong>すべての機能</strong> — ビルド・アップロード・端末へのインストール・ストア配信まで、体験期間中はすべて利用可能</li>
-            <li><strong>体験期間の終了後</strong> — キーがなくても、プロファイル管理・ビルド成果物検査・API キー管理・履歴の閲覧は引き続き使えます</li>
+            <li><strong>すべての機能</strong> — アプリビルド・ワークフロー・AI 連携まで、体験期間中はすべて利用可能</li>
+            <li><strong>体験期間の終了後</strong> — キーがないとロックされるのはアプリビルドと AI 連携だけです。アップロード・端末へのインストール・再署名・OTA 配布・ストア配信は引き続き使えます</li>
             <li><strong>あとから購入してもそのまま</strong> — ライセンスキーを入力すると、残りの機能が再び使えるようになります</li>
           </ul>
           <div class="plan-actions">
@@ -86,7 +86,7 @@
           <ul class="plan-feats">
             <li><strong>購読中はすべての機能</strong> — ShouArchive ライセンスと同じ機能をすべて使えます</li>
             <li><strong>いつでも解約</strong> — アプリの「設定 › ライセンス › 支払い管理…」または Paddle の決済案内メールの管理リンクから。解約してもその月の支払い期間が終わるまで使えます</li>
-            <li><strong>購読が終わると</strong> — 体験期間の終了後と同じく、プロファイル管理・ビルド成果物検査・API キー管理・履歴の閲覧だけが残ります。アプリの「再登録…」から同じキーで再登録できます</li>
+            <li><strong>購読が終わると</strong> — 体験期間の終了後と同じく、ロックされるのはアプリビルドと AI 連携だけで、ほかの機能は引き続き使えます。アプリの「再登録…」から同じキーで再登録できます</li>
             <li><strong>返金なし</strong> — 支払い済みの月は返金しません（<a href="refund">返金ポリシー</a> 第 10 項）</li>
             <li data-monthly-presale hidden><strong>先行申し込みは全額返金</strong> — <span data-price="monthly.presale.until">2026年12月31日</span> までにご請求いただければ、お支払いいただいた全額を返金します（<a href="refund">返金ポリシー</a> 第 10 項）</li>
             <li><strong>ShouArchive <span data-price="monthly.min_app">1.2.0</span> 以降</strong>で使えます</li>
@@ -131,7 +131,7 @@
       <div class="section-head">
         <p class="eyebrow violet">機能</p>
         <h2>いつ、何が使えるのか</h2>
-        <p class="lead">体験期間中はすべての機能が使えます。キーなしで体験期間が終わっても、プロファイル管理・ビルド成果物検査・API キー管理・履歴の閲覧はそのまま残ります。月額プランが終わったときも同じです。</p>
+        <p class="lead">体験期間中はすべての機能が使えます。キーなしで体験期間が終わると、ロックされるのはアプリビルドと AI 連携だけで、アップロード・端末へのインストール・再署名・OTA 配布・ストア配信はそのまま使えます。月額プランが終わったときも同じです。</p>
       </div>
       <div class="table-wrap">
         <table class="compare">
@@ -146,9 +146,9 @@
           </thead>
           <tbody>
             <tr><th scope="row">期間 · 料金</th><td><span data-price="trial_days">14</span> 日間 · 無料<small>支払い方法の登録なしで開始 · 自動課金なし</small></td><td>無料 · 期間の制限なし</td><td>月 <span data-price="commercial.price_monthly">US$3</span> · 自動決済<small>いつでも解約可 · 解約後もその月の支払い期間が終わるまで使用可能</small></td><td>1 回の購入 · <span data-price="commercial.price">US$29</span><small>1 年間のアップデート付き · 以降は年 <span data-price="commercial.price_renewal">US$15</span> — 自動更新（いつでも停止可）</small></td></tr>
-            <tr><th scope="row">いつでも使える機能<small>プロファイル管理 · 比較、プロファイルのダウンロード · 作成 · 端末登録、API キーの保存 · 管理、ビルド成果物検査（IPA · APK · AAB）</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">履歴</th><td class="yes">✓</td><td class="yes">記録の閲覧のみ</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">有料機能<small>アプリビルド · ジョブキュー、アプリのアップロード、端末へのインストール、再署名 · ライブラリ · IPA 整理、OTA 配布、ストア配信（iOS · Android）、AI 連携（MCP）</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">いつでも使える機能<small>プロファイル管理 · 比較、プロファイルのダウンロード · 作成 · 端末登録、API キーの保存 · 管理、ビルド成果物検査（IPA · APK · AAB）、アプリのアップロード、端末へのインストール、再署名、OTA 配布、ストア配信（iOS · Android）</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">履歴</th><td class="yes">✓</td><td class="yes">記録の閲覧 · 再署名<small>新しいビルドはライセンスが必要</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">有料機能<small>ワークフロー · アプリビルド · ジョブキュー、ライブラリ · IPA 整理、AI 連携（MCP）</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">アップデート</th><td>体験期間中に公開されたバージョン</td><td class="no">—</td><td>購読中はアプリ内で<small>購読が終わると体験期間の終了後と同じ</small></td><td>アップデート期間中はアプリ内で<small>期間が終わっても、それまでに公開されたバージョンは引き続き使用可能</small></td></tr>
             <tr><th scope="row">ライセンスキー</th><td class="no">不要</td><td class="no">不要</td><td>1 つのキーで Mac <span data-price="monthly.devices">4</span> 台<small>決済したメールアドレスに届きます</small></td><td>1 つのキーで Mac <span data-price="commercial.devices">2</span> 台<small>決済したメールアドレスに届きます</small></td></tr>
           </tbody>

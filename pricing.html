@@ -46,7 +46,7 @@
       <h1>가격</h1>
       <p>ShouArchive 는 이 사이트에서 사서 쓰는 앱입니다. <span data-if="!free_period.until" hidden>먼저 <span data-price="trial_days">14</span>일 동안 결제 수단 없이 모든 기능을 써 보고, 마음에 들면 라이선스를 사세요. </span>본인의 Apple · Google 개발자 계정과 인증서로, 직접 만든 앱을 빌드 · 서명 · 배포하는 개발자 도구입니다.</p>
       <div class="note" data-if="free_period.until">
-        <p><strong><span data-price="free_period.until">2026년 12월 31일</span>까지는 무료 기간입니다.</strong> 라이선스 없이 모든 기능을 씁니다. <span data-price="free_period.paid_from">2027년 1월 1일</span>부터는 아래 요금이 적용되어, 그동안 쓰던 Mac 도 앱 빌드 · 라이브러리 · OTA 배포 · 스토어 배포에는 라이선스가 필요합니다. 무료 기간 마지막 <span data-price="trial_days">14</span>일 안에 처음 실행했다면 처음 실행한 때부터 <span data-price="trial_days">14</span>일까지 체험이 이어집니다. 프로파일 관리 · 산출물 검사 · API 키 관리 · 히스토리 보기는 계속 무료입니다.</p>
+        <p><strong><span data-price="free_period.until">2026년 12월 31일</span>까지는 무료 기간입니다.</strong> 라이선스 없이 모든 기능을 씁니다. <span data-price="free_period.paid_from">2027년 1월 1일</span>부터는 아래 요금이 적용되어, 그동안 쓰던 Mac 도 앱 빌드(워크플로 · 라이브러리 · IPA 정리)와 AI 연동에는 라이선스가 필요합니다. 무료 기간 마지막 <span data-price="trial_days">14</span>일 안에 처음 실행했다면 처음 실행한 때부터 <span data-price="trial_days">14</span>일까지 체험이 이어집니다. 프로파일 관리 · 산출물 검사 · API 키 관리 · 히스토리와 앱 업로드 · 기기 설치 · 다시 서명 · OTA 배포 · 스토어 배포는 계속 무료입니다.</p>
       </div>
     </div>
   </section>
@@ -62,8 +62,8 @@
           <p class="price">무료</p>
           <p class="price-note">결제 수단 없이 앱 안에서 시작합니다.<br>끝나도 자동으로 결제되지 않습니다.</p>
           <ul class="plan-feats">
-            <li><strong>모든 기능</strong> — 빌드 · 업로드 · 기기 설치 · 스토어 배포까지 체험 기간 동안 전부</li>
-            <li><strong>체험이 끝난 뒤</strong> — 키가 없어도 프로파일 관리 · 산출물 검사 · API 키 관리 · 히스토리 보기는 계속 씁니다</li>
+            <li><strong>모든 기능</strong> — 앱 빌드 · 워크플로 · AI 연동까지 체험 기간 동안 전부</li>
+            <li><strong>체험이 끝난 뒤</strong> — 키가 없으면 앱 빌드와 AI 연동만 잠깁니다. 업로드 · 기기 설치 · 다시 서명 · OTA 배포 · 스토어 배포는 계속 씁니다</li>
             <li><strong>나중에 사도 그대로</strong> — 라이선스 키를 넣으면 나머지 기능이 다시 열립니다</li>
           </ul>
           <div class="plan-actions">
@@ -86,7 +86,7 @@
           <ul class="plan-feats">
             <li><strong>구독하는 동안 모든 기능</strong> — ShouArchive 라이선스와 같은 기능을 모두 씁니다</li>
             <li><strong>언제든 해지</strong> — 앱의 설정 › 라이선스 › 「결제 관리…」 또는 Paddle 결제 안내 메일의 관리 링크에서. 해지해도 그 달 결제 기간이 끝날 때까지 씁니다</li>
-            <li><strong>구독이 끝나면</strong> — 체험이 끝났을 때처럼 프로파일 관리 · 산출물 검사 · API 키 관리 · 히스토리 보기만 남습니다. 앱의 「다시 구독…」 으로 같은 키로 다시 구독할 수 있습니다</li>
+            <li><strong>구독이 끝나면</strong> — 체험이 끝났을 때처럼 앱 빌드와 AI 연동만 잠기고, 나머지 기능은 계속 씁니다. 앱의 「다시 구독…」 으로 같은 키로 다시 구독할 수 있습니다</li>
             <li><strong>환불 없음</strong> — 결제한 달은 환불하지 않습니다 (<a href="refund">환불 정책</a> 10항)</li>
             <li data-monthly-presale hidden><strong>미리 구독은 전액 환불</strong> — <span data-price="monthly.presale.until">2026년 12월 31일</span>까지 요청하면 결제한 금액을 모두 환불합니다 (<a href="refund">환불 정책</a> 10항)</li>
             <li><strong>ShouArchive <span data-price="monthly.min_app">1.2.0</span> 이상</strong>에서 쓸 수 있습니다</li>
@@ -131,7 +131,7 @@
       <div class="section-head">
         <p class="eyebrow violet">기능</p>
         <h2>언제 무엇을 쓸 수 있나요</h2>
-        <p class="lead">체험 중에는 모든 기능을 씁니다. 키 없이 체험이 끝나도 프로파일 관리 · 산출물 검사 · API 키 관리 · 히스토리 보기는 그대로 남습니다. 월 구독이 끝났을 때도 같습니다.</p>
+        <p class="lead">체험 중에는 모든 기능을 씁니다. 키 없이 체험이 끝나면 앱 빌드와 AI 연동만 잠기고, 업로드 · 기기 설치 · 다시 서명 · OTA 배포 · 스토어 배포는 그대로 씁니다. 월 구독이 끝났을 때도 같습니다.</p>
       </div>
       <div class="table-wrap">
         <table class="compare">
@@ -146,9 +146,9 @@
           </thead>
           <tbody>
             <tr><th scope="row">기간 · 요금</th><td><span data-price="trial_days">14</span>일 · 무료<small>결제 수단 없이 시작 · 자동 결제 없음</small></td><td>무료 · 기간 제한 없음</td><td>매달 <span data-price="commercial.price_monthly">US$3</span> · 자동 결제<small>언제든 해지 · 해지해도 그 달 결제 기간 끝까지 씀</small></td><td>1회 구매 · <span data-price="commercial.price">US$29</span><small>업데이트 1년 포함 · 그 뒤 1년에 <span data-price="commercial.price_renewal">US$15</span> — 자동 갱신(언제든 끌 수 있음)</small></td></tr>
-            <tr><th scope="row">항상 쓰는 기능<small>프로파일 관리 · 비교, 프로파일 다운로드 · 생성 · 기기 등록, API 키 저장 · 관리, 산출물 검사 (IPA · APK · AAB)</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">히스토리</th><td class="yes">✓</td><td class="yes">기록 보기만</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">유료 기능<small>앱 빌드 · 작업 대기열, 앱 업로드, 기기 설치, 다시 서명 · 라이브러리 · IPA 정리, OTA 배포, 스토어 배포 (iOS · Android), AI 연동 (MCP)</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">항상 쓰는 기능<small>프로파일 관리 · 비교, 프로파일 다운로드 · 생성 · 기기 등록, API 키 저장 · 관리, 산출물 검사 (IPA · APK · AAB), 앱 업로드, 기기 설치, 다시 서명, OTA 배포, 스토어 배포 (iOS · Android)</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">히스토리</th><td class="yes">✓</td><td class="yes">기록 보기 · 다시 서명<small>새 빌드는 라이선스</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">유료 기능<small>워크플로 · 앱 빌드 · 작업 대기열, 라이브러리 · IPA 정리, AI 연동 (MCP)</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">업데이트</th><td>체험 중 나온 버전</td><td class="no">—</td><td>구독하는 동안 앱 안에서<small>구독이 끝나면 체험이 끝난 뒤와 같음</small></td><td>업데이트 기간 동안 앱 안에서<small>기간이 끝나도 그때까지 나온 버전은 계속 씀</small></td></tr>
             <tr><th scope="row">라이선스 키</th><td class="no">필요 없음</td><td class="no">필요 없음</td><td>키 하나로 Mac <span data-price="monthly.devices">4</span>대<small>결제한 이메일로 받습니다</small></td><td>키 하나로 Mac <span data-price="commercial.devices">2</span>대<small>결제한 이메일로 받습니다</small></td></tr>
           </tbody>

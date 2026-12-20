@@ -46,7 +46,7 @@
       <h1>價格</h1>
       <p>ShouArchive 是在本網站購買使用的 App。<span data-if="!free_period.until" hidden>請先在 <span data-price="trial_days">14</span> 天內不需付款方式試用所有功能，滿意後再購買授權。</span>這是一套開發者工具，以您本人的 Apple · Google 開發者帳號與憑證，建置、簽署並發佈您自己開發的 App。</p>
       <div class="note" data-if="free_period.until">
-        <p><strong>免費期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>無需授權即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起適用下方價格，免費期間使用過的 Mac 也需要授權才能使用 App 建置、資源庫、OTA 發佈與商店發佈。若你在免費期最後 <span data-price="trial_days">14</span> 天內首次啟動 App，試用會持續到首次啟動後 <span data-price="trial_days">14</span> 天。描述檔管理、產物檢查、API 金鑰管理與檢視歷史記錄仍然免費。</p>
+        <p><strong>免費期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>無需授權即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起適用下方價格，免費期間使用過的 Mac 也需要授權才能使用 App 建置（工作流程、資源庫、IPA 整理）與 AI 整合。若你在免費期最後 <span data-price="trial_days">14</span> 天內首次啟動 App，試用會持續到首次啟動後 <span data-price="trial_days">14</span> 天。描述檔管理、產物檢查、API 金鑰管理、歷史記錄、App 上傳、裝置安裝、重新簽署、OTA 發佈與商店發佈仍然免費。</p>
       </div>
     </div>
   </section>
@@ -62,8 +62,8 @@
           <p class="price">免費</p>
           <p class="price-note">不需付款方式，直接在 App 內開始。<br>結束後也不會自動扣款。</p>
           <ul class="plan-feats">
-            <li><strong>所有功能</strong> — 建置 · 上傳 · 裝置安裝到商店發佈，試用期間全部可用</li>
-            <li><strong>試用結束後</strong> — 即使沒有金鑰，描述檔管理 · 產物檢查 · API 金鑰管理 · 歷史記錄檢視仍可繼續使用</li>
+            <li><strong>所有功能</strong> — App 建置 · 工作流程 · AI 整合，試用期間全部可用</li>
+            <li><strong>試用結束後</strong> — 沒有金鑰時只鎖定 App 建置與 AI 整合。上傳 · 裝置安裝 · 重新簽署 · OTA 發佈 · 商店發佈仍可繼續使用</li>
             <li><strong>之後再買也沒關係</strong> — 輸入授權金鑰後，其餘功能會重新開放</li>
           </ul>
           <div class="plan-actions">
@@ -86,7 +86,7 @@
           <ul class="plan-feats">
             <li><strong>訂閱期間所有功能</strong> — 與 ShouArchive 授權的功能相同</li>
             <li><strong>隨時取消</strong> — 在 App 的「設定」›「授權」›「管理付款…」或 Paddle 付款通知郵件中的管理連結取消。取消後仍可使用到當月付款期間結束</li>
-            <li><strong>訂閱結束後</strong> — 與試用結束時一樣，只保留描述檔管理 · 產物檢查 · API 金鑰管理 · 歷史記錄檢視。可在 App 的「重新訂閱…」以同一組金鑰重新訂閱</li>
+            <li><strong>訂閱結束後</strong> — 與試用結束時一樣，只鎖定 App 建置與 AI 整合，其他功能仍可繼續使用。可在 App 的「重新訂閱…」以同一組金鑰重新訂閱</li>
             <li><strong>不退款</strong> — 已付款的月份不予退款（<a href="refund">退款政策</a>第 10 項）</li>
             <li data-monthly-presale hidden><strong>提前訂閱可全額退款</strong> — <span data-price="monthly.presale.until">2026年12月31日</span> 前申請，退還全部已付金額（<a href="refund">退款政策</a>第 10 項）</li>
             <li><strong>需要 ShouArchive <span data-price="monthly.min_app">1.2.0</span> 或更新版本</strong></li>
@@ -131,7 +131,7 @@
       <div class="section-head">
         <p class="eyebrow violet">功能</p>
         <h2>什麼時候能用哪些功能</h2>
-        <p class="lead">試用期間可使用所有功能。即使試用結束時沒有金鑰，描述檔管理 · 產物檢查 · API 金鑰管理 · 歷史記錄檢視仍會保留。月訂閱結束後也一樣。</p>
+        <p class="lead">試用期間可使用所有功能。試用結束時若沒有金鑰，只鎖定 App 建置與 AI 整合，上傳 · 裝置安裝 · 重新簽署 · OTA 發佈 · 商店發佈照常可用。月訂閱結束後也一樣。</p>
       </div>
       <div class="table-wrap">
         <table class="compare">
@@ -146,9 +146,9 @@
           </thead>
           <tbody>
             <tr><th scope="row">期間 · 費用</th><td><span data-price="trial_days">14</span> 天 · 免費<small>不需付款方式 · 不會自動扣款</small></td><td>免費 · 無期限</td><td>每月 <span data-price="commercial.price_monthly">US$3</span> · 自動扣款<small>可隨時取消 · 取消後仍可使用到當月付款期間結束</small></td><td>一次購買 · <span data-price="commercial.price">US$29</span><small>含 1 年更新 · 之後每年 <span data-price="commercial.price_renewal">US$15</span> — 自動續訂（可隨時關閉）</small></td></tr>
-            <tr><th scope="row">隨時可用的功能<small>描述檔管理 · 比較、描述檔下載 · 建立 · 裝置註冊、API 金鑰儲存 · 管理、產物檢查（IPA · APK · AAB）</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">歷史記錄</th><td class="yes">✓</td><td class="yes">僅檢視記錄</td><td class="yes">✓</td><td class="yes">✓</td></tr>
-            <tr><th scope="row">付費功能<small>App 建置 · 工作佇列、App 上傳、裝置安裝、重新簽署 · 資源庫 · IPA 整理、OTA 發佈、商店發佈（iOS · Android）、AI 整合（MCP）</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">隨時可用的功能<small>描述檔管理 · 比較、描述檔下載 · 建立 · 裝置註冊、API 金鑰儲存 · 管理、產物檢查（IPA · APK · AAB）、App 上傳、裝置安裝、重新簽署、OTA 發佈、商店發佈（iOS · Android）</small></th><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">歷史記錄</th><td class="yes">✓</td><td class="yes">檢視記錄 · 重新簽署<small>新建置需要授權</small></td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            <tr><th scope="row">付費功能<small>工作流程 · App 建置 · 工作佇列、資源庫 · IPA 整理、AI 整合（MCP）</small></th><td class="yes">✓</td><td class="no">—</td><td class="yes">✓</td><td class="yes">✓</td></tr>
             <tr><th scope="row">更新</th><td>試用期間推出的版本</td><td class="no">—</td><td>訂閱期間在 App 內更新<small>訂閱結束後與試用結束後相同</small></td><td>更新期間內在 App 內更新<small>期間結束後，在那之前推出的版本仍可繼續使用</small></td></tr>
             <tr><th scope="row">授權金鑰</th><td class="no">不需要</td><td class="no">不需要</td><td>一組金鑰可用於 <span data-price="monthly.devices">4</span> 台 Mac<small>寄送到付款時的電子郵件</small></td><td>一組金鑰可用於 <span data-price="commercial.devices">2</span> 台 Mac<small>寄送到付款時的電子郵件</small></td></tr>
           </tbody>

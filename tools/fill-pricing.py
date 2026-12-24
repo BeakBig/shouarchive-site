@@ -6,7 +6,7 @@
   가격 텍스트   <span data-price="commercial.price">US$29</span>
   링크          <a data-src="commercial.checkout" href="#">구매하기</a>
   출시 여부     <p data-live-hide>출시 예정입니다</p> / <p data-live-show>지금 살 수 있습니다</p>
-  Paddle 설정   <div id="paddle-config" data-env="sandbox" data-token="" data-price-license="" data-price-updates="" hidden></div>
+  Paddle 설정   <div id="paddle-config" data-env="sandbox" data-token="" data-price-perpetual="" hidden></div>
   판매일        <div id="sale-config" data-monthly-from="2027-01-01" hidden></div>   (월 구독 — assets/nav.js)
 
 - data-price: JSON 값이 있으면 그 값으로 바꾸고, 자리 표시였다면 class="placeholder"(주황색)를 뗀다.
@@ -25,9 +25,9 @@
               키 앞에 ! 를 붙이면 반대(비어 있을 때만 보임), 공백으로 여러 개를 적으면 모두 맞을 때만 보인다 —
               data-if="commercial.download !commercial.checkout" 은 「내려받기는 열렸고 판매는 아직」 일 때만 보인다.
               data-live-hide / data-live-show 와 한 요소에 같이 쓰지 않는다(둘 다 hidden 을 정한다).
-- id="paddle-config": data-env · data-token · data-price-license · data-price-updates · data-price-monthly · data-license-api ·
+- id="paddle-config": data-env · data-token · data-price-perpetual · data-price-monthly · data-license-api ·
               data-discount · data-discount-last-day · data-monthly-from 을 pricing.json 의 paddle.environment 가 고른 묶음
-              (paddle.sandbox · paddle.production — client_token · price_license · price_updates · price_monthly · early_bird_discount)과
+              (paddle.sandbox · paddle.production — client_token · price_perpetual · price_monthly · early_bird_discount)과
               paddle.license_api · early_bird.last_day · monthly.first_day 로
               매번 다시 쓴다. paddle.checkout_open 이 false 면 data-token 을 비워 결제를 막고, early_bird.percent 가 비면
               data-discount 를 비운다
@@ -61,29 +61,17 @@ def paddle_attrs(cfg):
     early = cfg.get('early_bird') or {}
     return (('data-env', env),
             ('data-token', active.get('client_token') if paddle.get('checkout_open') else ''),
-            ('data-price-license', active.get('price_license')),
-            ('data-price-updates', active.get('price_updates')),
+            ('data-price-perpetual', active.get('price_perpetual')),
             ('data-price-monthly', active.get('price_monthly')),
             ('data-license-api', paddle.get('license_api')),
             ('data-discount', active.get('early_bird_discount') if early.get('percent') else ''),
             ('data-discount-last-day', early.get('last_day')),
-            ('data-monthly-from', (cfg.get('monthly') or {}).get('first_day'))) + presale_attrs(cfg)
-
-
-def presale_attrs(cfg):
-    """미리 구독 기간 (속성, 값) — monthly.presale.first_day · last_day. 쓰는 Paddle 묶음에 월 구독 가격 id 가 없으면
-    빈 값(구독 버튼만 열리고 결제는 못 여는 일이 없게)."""
-    paddle = cfg.get('paddle') or {}
-    active = paddle.get(paddle.get('environment')) or {}
-    presale = (cfg.get('monthly') or {}).get('presale') or {}
-    on = bool(active.get('price_monthly')) and bool(presale.get('first_day')) and bool(presale.get('last_day'))
-    return (('data-presale-from', presale.get('first_day') if on else ''),
-            ('data-presale-until', presale.get('last_day') if on else ''))
+            ('data-monthly-from', (cfg.get('monthly') or {}).get('first_day')))
 
 
 def sale_attrs(cfg):
-    """#sale-config 에 쓸 (속성, 값) — 월 구독 판매 시작일 · 미리 구독 기간 (assets/nav.js 가 읽는다)."""
-    return (('data-monthly-from', (cfg.get('monthly') or {}).get('first_day')),) + presale_attrs(cfg)
+    """#sale-config 에 쓸 (속성, 값) — 월 구독 판매 시작일 (assets/nav.js 가 읽는다)."""
+    return (('data-monthly-from', (cfg.get('monthly') or {}).get('first_day')),)
 
 
 def load():

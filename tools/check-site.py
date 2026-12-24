@@ -445,6 +445,15 @@ def check_sandbox_warning():
         warn('결제', 'tools/pricing.json', '공개 결제 페이지가 샌드박스입니다(paddle.environment=sandbox 또는 client_token 이 test_). '
              '출시 전에 production 토큰으로 바꾸고 서버의 샌드박스 라이선스 · 결제 · Mac 기록을 정리할 것 — README 「출시 체크리스트」')
 
+def check_perpetual_price():
+    """쓰는 묶음에 영구 라이선스 가격 id(price_perpetual)가 비었거나 월 구독과 같으면 경고 — 구매 페이지가 결제를 열지 않는다."""
+    paddle = json.load(open(os.path.join(ROOT, 'tools', 'pricing.json'), encoding='utf-8')).get('paddle') or {}
+    active = paddle.get(paddle.get('environment')) or {}
+    price = active.get('price_perpetual')
+    if paddle.get('checkout_open') and (not price or price == active.get('price_monthly')):
+        warn('결제', 'tools/pricing.json', 'paddle.%s.price_perpetual 이 비어 있거나 월 구독 가격과 같습니다 — 영구 라이선스를 살 수 없습니다. '
+             'Paddle 에서 US$29 1회 가격을 만들고 라이선스 서버와 같은 id 를 넣을 것 — README 「1.3.3 공개 때 함께 할 일」' % paddle.get('environment'))
+
 def check_release_notes(feed):
     """news.json 의 ShouArchive 업데이트 내역이 변경 사항 페이지(6개 언어)와 같은지 — 원본은 changelog.html, 맞추기는 tools/sync-releases.py"""
     import importlib.util
@@ -543,6 +552,7 @@ check_hidden_rule()
 check_sizes()
 check_deploy_files()
 check_sandbox_warning()
+check_perpetual_price()
 check_news()
 
 for line in warnings:

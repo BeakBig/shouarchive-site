@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>결제 수단 바꾸기 — ShouArchive</title>
-  <meta name="description" content="ShouArchive 업데이트 자동 갱신의 결제 수단을 바꿉니다(결제는 Paddle 이 판매대행으로 처리).">
+  <meta name="description" content="ShouArchive 월 구독의 결제 수단을 바꿉니다(결제는 Paddle 이 판매대행으로 처리).">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="결제 수단 바꾸기 — ShouArchive">
-  <meta property="og:description" content="ShouArchive 업데이트 갱신의 결제 수단을 바꿉니다.">
+  <meta property="og:description" content="ShouArchive 월 구독의 결제 수단을 바꿉니다.">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="ko_KR">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
@@ -44,22 +44,22 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>결제 수단 바꾸기</h1>
-      <p>업데이트 자동 갱신(1년에 <span data-price="commercial.price_renewal">US$15</span>) 결제가 되지 않았다는 메일의 버튼으로 오셨다면, 이 페이지 위에 Paddle 의 결제 수단 변경 창이 열립니다.</p>
+      <p>월 구독(한 달에 <span data-price="commercial.price_monthly">US$3</span>) 결제가 되지 않았다는 메일의 버튼으로 오셨다면, 이 페이지 위에 Paddle 의 결제 수단 변경 창이 열립니다.</p>
     </div>
   </section>
 
   <section class="doc">
     <div class="wrap">
-      <div id="paddle-config" data-env="production" data-token="live_a0bd4c8c7e9363e43927f1bbc7b" data-price-license="pri_01m5h1dgzqa0txf61e02e647kk" data-price-updates="pri_01m5h1gf3grpcq2ez2s572wwxf" hidden data-license-api="https://license.beakbig.com" data-discount="dsc_01m668tcg6xt2be9nrq4yzzg0g" data-discount-last-day="2026-12-31" data-price-monthly="pri_01m74znys84yfqtvve8c6rhs54" data-monthly-from="2027-01-01" data-presale-from="" data-presale-until=""></div>
+      <div id="paddle-config" data-env="production" data-token="live_a0bd4c8c7e9363e43927f1bbc7b" data-price-perpetual="" hidden data-license-api="https://license.beakbig.com" data-discount="dsc_01m668tcg6xt2be9nrq4yzzg0g" data-discount-last-day="2026-12-31" data-price-monthly="pri_01m74znys84yfqtvve8c6rhs54" data-monthly-from="2027-01-01"></div>
       <div class="note" id="billing-blocked" hidden>
         <p>결제 모듈을 불러오지 못했습니다. 광고 차단기를 끄고 새로고침하거나, 아래의 다른 방법으로 결제 수단을 바꿔 주세요.</p>
       </div>
 
       <h2>알아 두기</h2>
       <ul>
-        <li>결제 수단 변경과 갱신 결제는 판매대행 Paddle 이 처리합니다. 카드 정보는 판매자에게 오지 않습니다.</li>
+        <li>결제 수단 변경과 구독 결제는 판매대행 Paddle 이 처리합니다. 카드 정보는 판매자에게 오지 않습니다.</li>
         <li>Paddle 결제 안내 메일의 관리 링크나 앱의 설정 › 라이선스 › 「결제 관리…」 에서도 결제 수단을 바꿀 수 있습니다.</li>
-        <li>갱신 결제가 끝내 되지 않아도 ShouArchive 는 그대로 쓸 수 있습니다. 업데이트 기간만 늘어나지 않고, 나중에 앱에서 다시 갱신할 수 있습니다.</li>
+        <li>결제가 끝내 되지 않아 구독이 해지되면, 결제된 기간이 끝난 뒤 AI 연동이 잠기고 CI/CD 자동 실행은 하루 5번까지가 됩니다. 나머지 기능은 계속 쓰고, 앱의 「다시 구독…」 으로 같은 키로 다시 구독할 수 있습니다.</li>
         <li>문의는 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-BILL%5D%20%EB%AC%B8%EC%9D%98&amp;body=%0A%0A%0A---%0A%EB%B3%B4%EB%82%B8%20%ED%8E%98%EC%9D%B4%EC%A7%80%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fbilling%20%28W-BILL%29">support@shouarchive.beakbig.com</a> 으로 보내 주세요.</li>
       </ul>
     </div>

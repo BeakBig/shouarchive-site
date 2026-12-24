@@ -5,7 +5,7 @@ This guide describes screens inside the ShouArchive app. It is not a page on the
 
 ## What a workflow is
 A workflow is a chain of nodes on a canvas that ShouArchive runs one after another on this Mac: for example test, compile, sign, make an IPA, inspect, upload, fill in store info, submit. Each workflow belongs to a registered project. Open it from Project › Workflows (the project menu), then "New Workflow…" to create one: pick the project, then a template.
-Workflows, app builds and CI/CD need no license (from ShouArchive 1.3.3); only AI integration (MCP) does. Creating or running workflows through an AI tool is part of AI integration.
+Workflows and app builds need no license (from ShouArchive 1.3.3). CI/CD works without a license too, with up to 5 automatic runs a day; a license removes that limit. AI integration (MCP) needs a license. Creating or running workflows through an AI tool is part of AI integration.
 Nodes use the same build, signing and store code as the rest of the app, with the keys registered in the app. Starting a workflow by hand: "Run from Start" runs everything with the current project folder (or committed code); "Run with Values…" is described below.
 
 ## Node types
@@ -56,7 +56,10 @@ A workflow can have tags (up to 8; letters, digits and _ - . only), added with t
 ## CI/CD (triggers)
 Schedule, branch new commit and tag triggers run without anyone pressing a button, but only when CI/CD is turned on: Tools › CI/CD, switch "Turn On CI/CD". ShouArchive then runs a background runner (a login item, no window) on that Mac, even if the app window is closed.
 - The Mac must be awake: these triggers run while the Mac with CI/CD turned on is awake. A schedule missed while asleep runs once afterwards.
-- CI/CD can be on for one Mac per license. Turning it on in another Mac asks to take over, and the first Mac's CI/CD stops.
+- With a license, unlimited CI/CD is for one Mac per license. Turning it on in another Mac asks to take over, and the first Mac's CI/CD stops. A Mac without a license can also turn CI/CD on (up to 5 automatic runs a day).
+- Free limit without a license (from ShouArchive 1.3.3): runs started automatically by a trigger (schedule, new commit on a branch, tag) are free up to 5 a day on each Mac, counted across all workflows, by that Mac's date. From the 6th on the run is skipped, the reason is left in the run history, and skipped runs are not made up later.
+- Not counted: runs started by hand, by a messenger command or through AI integration, runs that could not start, and runs whose approval was declined. Steps and automatic retries within one run count as 1. Counted: runs that stopped because nobody answered the approval, and runs that stopped partway.
+- No limit with a license (perpetual or monthly), during the 14-day trial, or during a free period.
 - The runner checks Git for new commits and tags about every 5 minutes (git fetch, without asking for passwords; if Git needs a login it fails and shows the problem). A new commit or tag that matches the branch or tag pattern (up to 10 patterns per trigger; a v1.3.0 tag gives version 1.3.0) starts the workflow on that exact commit. The first time a repository is seen it only records the current state.
 - Runs go through one queue, one at a time. If the same workflow is already waiting, the new run replaces it.
 - Since 1.3.2: if a schedule trigger cannot start 3 times in a row for the same reason, the messenger approvers are asked whether to stop that schedule ("Stop the schedule"); only an approver can stop it, and with no answer the schedule keeps running. The trigger node in the app shows the same question. A stopped schedule shows "Off — could not start 3 times in a row" in the trigger node, with "Turn back on" to restart it.

@@ -122,27 +122,23 @@ def published_version():
 def facts():
     cfg = json.load(open(os.path.join(ROOT, 'tools', 'pricing.json'), encoding='utf-8'))
     c, fp, eb, mo = cfg['commercial'], cfg.get('free_period') or {}, cfg.get('early_bird') or {}, cfg.get('monthly') or {}
-    pre = mo.get('presale') or {}
     en = lambda v: (v or {}).get('en') if isinstance(v, dict) else v
     lines = [
         '- Currency: %s. Prices exclude tax.' % cfg.get('currency'),
-        '- First purchase (perpetual license + 1 year of updates): %s. Renewal of updates: %s per year (auto-renewing, can be turned off any time).'
-        % (c.get('price'), c.get('price_renewal')),
+        '- One-time purchase (perpetual license, future updates included): %s. There is no renewal fee and no automatic charge.' % c.get('price'),
+        '- A license is needed only for AI integration (MCP) and for more than 5 automatic CI/CD runs a day (from ShouArchive 1.3.3); everything else is free.',
         '- One license key works on %s Macs at the same time.' % c.get('devices'),
-        '- Full refund within %s days of payment (first purchase and update renewals).' % c.get('refund_days'),
+        '- Full refund within %s days of payment (license purchase).' % c.get('refund_days'),
         '- Free trial: %s days, no payment method needed.' % cfg.get('trial_days'),
     ]
     if fp.get('until'):
         lines.append('- Free period: every feature is free without a license until %s. Paid features need a license from %s.'
                      % (en(fp['until']), en(fp.get('paid_from'))))
     if eb.get('percent'):
-        lines.append('- Early bird: %s off the first purchase (%s) until %s (renewal price unchanged).' % (eb['percent'], eb.get('price'), en(eb.get('until'))))
+        lines.append('- Early bird: %s off the license purchase (%s) until %s.' % (eb['percent'], eb.get('price'), en(eb.get('until'))))
     if mo.get('first_day') and c.get('price_monthly'):
         lines.append('- Monthly subscription: %s per month on up to %s Macs, no perpetual right, no refund (cancel only), sold from %s; needs app %s or later.'
                      % (c['price_monthly'], mo.get('devices'), en(mo.get('from')), mo.get('min_app')))
-    if pre.get('first_day') and pre.get('last_day'):
-        lines.append('- Pre-subscription: %s per month for the first %s months until %s, then the regular price from %s; full refund until %s.'
-                     % (pre.get('price'), pre.get('months'), en(pre.get('until')), en(pre.get('next_bill')), en(pre.get('until'))))
     lines.append('- Support email: support@shouarchive.beakbig.com (a person replies within a day).')
     return '\n'.join(lines)
 

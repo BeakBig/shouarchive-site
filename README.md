@@ -13,12 +13,12 @@ ShouArchive(macOS) 의 소개 · 지원 · 개인정보 처리방침 페이지�
 | `index.html` · `pricing.html` · `download.html` | 한국어 랜딩 · 가격(체험 · 구매 후 기능표) · 다운로드 |
 | `support.html` · `privacy.html` · `terms.html` · `refund.html` | 한국어 지원(FAQ) · 개인정보 처리방침 · 이용약관 · 환불 정책 |
 | `changelog.html` | 한국어 변경 사항(2026-10-26) — 버전마다 바뀐 점만 적는다(가격 · 라이선스 · 출시 예정 같은 안내는 넣지 않는다). 새 버전을 낼 때마다 맨 위에 `<h2 id="v<버전>">` 항목을 6개 언어로 더한다(그 버전의 Sparkle 릴리스 노트와 같은 내용 · 출시 날짜는 제목 줄에 직접). 바닥 메뉴 · 다운로드 페이지에서 링크 |
-| `checkout.html` | 한국어 구매 페이지 — Paddle 의 「기본 결제 링크(default payment link)」. 「구매하기」 는 라이선스 서버에 결제를 만들고(`/v1/web/checkout`, 실패하면 예전처럼 가격 id 로) Paddle.js 오버레이를 엽니다. `?_ptxn=` 거래(라이선스 서버가 만든 갱신 · 앱 안 구매)는 Paddle.js 가 스스로 엽니다. 결제가 끝나면(`checkout.completed`) 「결제를 확인하고 있습니다」 카드(앱과 같은 Lottie 퍼즐 로딩 — 못 불러오면 도는 원)를 띄우고 `#claim` 확인 값으로 키를 받아 와 「ShouArchive 에서 열기」 · 「키 복사」 를 보여 주고, 앱에서 시작한 결제(`from=app`)면 앱을 바로 엽니다. 1분(2초 간격)이 지나도 키가 없으면 「결제는 완료되었습니다 — 메일함 · 스팸함을 확인하고, 안 오면 support@shouarchive.beakbig.com 으로」 안내(`checkout-slow`)로 바꾸고, 페이지를 열어 둔 동안 5초 간격으로 5분 더 확인해 준비되면 키를 보여 줍니다. 갱신(`#kind=renewal`)은 기간 연장 안내. **월 구독(2026-11-02)** — 가격 페이지의 「구독하기」 는 `checkout?plan=monthly` 로 와서 월 구독 문구(`data-plan-monthly`)와 「구독하기」(`/v1/web/checkout` 에 `plan: "monthly"`, 서버에 닿지 못하면 월 구독 가격 하나로 — 영구 항목 · 얼리버드 없음)를 보이고, 판매일 전 · 가격 id 가 없거나 서버가 `403 not_on_sale` 이면 「아직 구독할 수 없습니다」(`#checkout-monthly-soon`). 앱의 「다시 구독…」(`#kind=monthly&from=app`)은 「월 구독을 다시 시작했습니다」, 완료 화면의 키가 월 구독(`plan`)이면 월 구독 안내 한 줄을 더한다. 서버가 키를 보관하지 않거나 확인 값이 맞지 않으면 메일 안내. `?done=1`(예전 successUrl)도 메일 안내. 메뉴에는 넣지 않습니다 |
+| `checkout.html` | 한국어 구매 페이지 — Paddle 의 「기본 결제 링크(default payment link)」. 「구매하기」 는 라이선스 서버에 결제를 만들고(`/v1/web/checkout`, 서버에 닿지 못하면 영구 라이선스 가격 id 하나로 — 서버가 거절하거나 `price_perpetual` 이 비어 있으면 「지금은 라이선스 결제를 열 수 없습니다」(`#checkout-unavailable`)) Paddle.js 오버레이를 엽니다. `?_ptxn=` 거래(라이선스 서버가 만든 앱 안 구매 · 다시 구독)는 Paddle.js 가 스스로 엽니다. 결제가 끝나면(`checkout.completed`) 「결제를 확인하고 있습니다」 카드(앱과 같은 Lottie 퍼즐 로딩 — 못 불러오면 도는 원)를 띄우고 `#claim` 확인 값으로 키를 받아 와 「ShouArchive 에서 열기」 · 「키 복사」 를 보여 주고, 앱에서 시작한 결제(`from=app`)면 앱을 바로 엽니다. 1분(2초 간격)이 지나도 키가 없으면 「결제는 완료되었습니다 — 메일함 · 스팸함을 확인하고, 안 오면 support@shouarchive.beakbig.com 으로」 안내(`checkout-slow`)로 바꾸고, 페이지를 열어 둔 동안 5초 간격으로 5분 더 확인해 준비되면 키를 보여 줍니다. **월 구독(2026-11-02)** — 가격 페이지의 「구독하기」 는 `checkout?plan=monthly` 로 와서 월 구독 문구(`data-plan-monthly`)와 「구독하기」(`/v1/web/checkout` 에 `plan: "monthly"`, 서버에 닿지 못하면 월 구독 가격 하나로 — 영구 항목 · 얼리버드 없음)를 보이고, 판매일 전 · 가격 id 가 없거나 서버가 `403 not_on_sale` 이면 「아직 구독할 수 없습니다」(`#checkout-monthly-soon`). 앱의 「다시 구독…」(`#kind=monthly&from=app`)은 「월 구독을 다시 시작했습니다」, 완료 화면의 키가 월 구독(`plan`)이면 월 구독 안내 한 줄을 더한다. 서버가 키를 보관하지 않거나 확인 값이 맞지 않으면 메일 안내. `?done=1`(예전 successUrl)도 메일 안내. 메뉴에는 넣지 않습니다 |
 | `activate.html` | 메일의 「앱에서 바로 등록하기」 링크가 여는 중계 페이지 — `#key=` 의 키를 보여 주고 `shouarchive://activate?key=…` 로 앱을 엽니다(Mac 데스크톱에서만 저절로, 휴대폰에서는 버튼만). 키는 `#` 뒤라 서버로 가지 않고, 읽은 뒤 주소에서 지웁니다. 메뉴에 넣지 않고 검색에서 뺍니다(`noindex`) |
 | `license.html` | 키 다시 받기 — 구매 이메일을 받아 라이선스 서버(`/v1/licenses/resend`)에 보냅니다. 서버는 늘 같은 답을 주고 구매 이메일로만 같은 키를 보냅니다. 메뉴에 넣지 않습니다(`noindex`, 메일 · 지원 FAQ · 앱에서 링크) |
 | `rotate.html` | 키 바꾸기(2026-10-17) — 키가 남에게 알려진 것 같을 때. 그냥 열면 구매 이메일을 받아 확인 메일을 요청하고(`/v1/licenses/rotate`), 메일의 링크(`#token=`)로 열면 「키 바꾸기」 단추를 보여 줍니다 — **단추를 눌러야** 바뀝니다(`/v1/licenses/rotate/confirm`, 메일 보안 검사기가 링크를 미리 열어도 그대로). 새 키는 페이지에 보여 주지 않고 구매 이메일로만 갑니다. 확인 값은 읽은 뒤 주소에서 지웁니다. 쓴 · 만료된 링크면 안내와 함께 요청 양식을 보여 줍니다. 새 Mac 등록 알림 메일의 「내가 아니라면」 링크도 여기로 옵니다. `noindex` |
-| `erase.html` | 개인정보 삭제(2026-10-20) — `rotate.html` 과 같은 두 모드. 그냥 열면 구매 이메일을 받아 확인 메일을 요청하고(`/v1/privacy/erase`, 구매 여부와 상관없이 같은 답), 메일의 링크(`#token=`, 24시간)로 열면 삭제되는 내용 목록과 「삭제」 단추를 보여 줍니다 — **단추를 눌러야** 지워집니다(`/v1/privacy/erase/confirm` → `{ status: erased, licenses }`). 그 이메일의 모든 라이선스 해지 · 등록된 Mac 해제 · 구매 이메일 · 보관한 키 · 발송 기록 · 확인 링크 삭제 · 업데이트 구독 해지. 결제 기록(거래 id · 종류 · 시각)은 전자상거래법상 5년 보관, Paddle 이 가진 정보는 Paddle(privacy@paddle.com · paddle.net)에 따로. 쓴 · 만료된 링크(`erase_not_found` · `erase_expired`)면 안내와 함께 요청 양식. 확인 값은 읽은 뒤 주소에서 지웁니다. `noindex`, 메뉴에 넣지 않고 개인정보 처리방침 6 · 11항과 지원 FAQ 에서 링크 |
-| `billing.html` | 결제 수단 바꾸기(2026-10-23) — Paddle **Retain 결제 복구**용. 업데이트 자동 갱신 결제가 실패하면 Retain 이 고객에게 결제 수단을 바꾸라는 메일을 보내는데, Retain 설정(Step 4 「Configure Paddle.js」)은 결제 · 가격 페이지가 **아닌** 공개 페이지에 Paddle.js 가 있는지 주소로 확인한다(리다이렉트 · 쿼리 · 로그인 없이). 그 페이지가 이것 — Paddle.js 를 불러와 `#paddle-config` 값으로 초기화만 하고(`license.js` 의 `billing`), 복구 링크로 열리면 Paddle.js 가 변경 창을 스스로 띄운다. `pwCustomer` 는 넘기지 않는다(로그인한 고객이 없다 · 결정 41). 홈에 넣지 않은 것은 홈 방문자 모두에게 Paddle 스크립트를 싣지 않으려고 — 개인정보 처리방침 7항은 「구매 페이지와 결제 수단 바꾸기 페이지」 에서만 불러온다고 적는다. Retain 확인에 넣는 주소는 `https://shouarchive.beakbig.com/en/billing`(Retain 메일이 영어). 메뉴에 넣지 않고 `noindex` |
+| `erase.html` | 개인정보 삭제(2026-10-20) — `rotate.html` 과 같은 두 모드. 그냥 열면 구매 이메일을 받아 확인 메일을 요청하고(`/v1/privacy/erase`, 구매 여부와 상관없이 같은 답), 메일의 링크(`#token=`, 24시간)로 열면 삭제되는 내용 목록과 「삭제」 단추를 보여 줍니다 — **단추를 눌러야** 지워집니다(`/v1/privacy/erase/confirm` → `{ status: erased, licenses }`). 그 이메일의 모든 라이선스 해지 · 등록된 Mac 해제 · 구매 이메일 · 보관한 키 · 발송 기록 · 확인 링크 삭제 · 월 구독 해지. 결제 기록(거래 id · 종류 · 시각)은 전자상거래법상 5년 보관, Paddle 이 가진 정보는 Paddle(privacy@paddle.com · paddle.net)에 따로. 쓴 · 만료된 링크(`erase_not_found` · `erase_expired`)면 안내와 함께 요청 양식. 확인 값은 읽은 뒤 주소에서 지웁니다. `noindex`, 메뉴에 넣지 않고 개인정보 처리방침 6 · 11항과 지원 FAQ 에서 링크 |
+| `billing.html` | 결제 수단 바꾸기(2026-10-23) — Paddle **Retain 결제 복구**용. 월 구독 결제가 실패하면 Retain 이 고객에게 결제 수단을 바꾸라는 메일을 보내는데, Retain 설정(Step 4 「Configure Paddle.js」)은 결제 · 가격 페이지가 **아닌** 공개 페이지에 Paddle.js 가 있는지 주소로 확인한다(리다이렉트 · 쿼리 · 로그인 없이). 그 페이지가 이것 — Paddle.js 를 불러와 `#paddle-config` 값으로 초기화만 하고(`license.js` 의 `billing`), 복구 링크로 열리면 Paddle.js 가 변경 창을 스스로 띄운다. `pwCustomer` 는 넘기지 않는다(로그인한 고객이 없다 · 결정 41). 홈에 넣지 않은 것은 홈 방문자 모두에게 Paddle 스크립트를 싣지 않으려고 — 개인정보 처리방침 7항은 「구매 페이지와 결제 수단 바꾸기 페이지」 에서만 불러온다고 적는다. Retain 확인에 넣는 주소는 `https://shouarchive.beakbig.com/en/billing`(Retain 메일이 영어). 메뉴에 넣지 않고 `noindex` |
 | `404.html` | 없는 주소에 Cloudflare 가 404 로 돌려주는 페이지(`wrangler.jsonc` 의 `not_found_handling: "404-page"`, GitHub Pages 도 루트 `404.html` 을 씀). 어느 경로에서든 열리므로 주소는 절대 주소이고, 6개 언어 안내가 한 페이지에 있습니다. 언어판이 없고 `localize-nav.py` 가 건드리지 않습니다 |
 | `en/` · `ja/` · `zh-Hans/` · `zh-Hant/` · `es/` | 영어 · 일본어 · 중국어 간체 · 번체 · 스페인어판 (같은 열세 페이지) |
 | `_headers` | Cloudflare Workers 정적 자산의 응답 헤더 규칙 — 모든 경로에 `X-Content-Type-Options: nosniff` · `Referrer-Policy: strict-origin-when-cross-origin` · `X-Frame-Options: DENY` · `Permissions-Policy` · `Content-Security-Policy`(`default-src 'self'`, 스크립트는 자기 사이트 · Paddle CDN · Cloudflare Web Analytics 비컨(`static.cloudflareinsights.com`, 보고는 `connect-src` 의 `cloudflareinsights.com`), 결제 창 `frame-src` 는 `*.paddle.com`, `connect-src` 는 라이선스 서버와 `*.paddle.com`, 스타일만 `'unsafe-inline'`, `frame-ancestors 'none'`). **인라인 `<script>` 는 막히므로 두지 않습니다** — 언어 전환은 `assets/nav.js`, 라이선스 페이지는 `assets/license.js` 의 `data-page` 로 실행하고 `check-site.py` 가 인라인 스크립트를 잡습니다. 파일 자체는 서빙되지 않고 `.assetsignore` 에 넣으면 안 됩니다. 라이선스 서버 주소를 바꾸면 `connect-src` 도 고칩니다 |
@@ -155,7 +155,7 @@ python3 tools/check-site.py      # 6개 언어 × 14개 페이지 구조 · 링�
 | `data-live-hide` / `data-live-show` | 출시 전에만 보이는 문장 / 공개된 뒤에 보이는 문장. 공개 여부는 `commercial.checkout` 이 채워져 있는지로 판단합니다 |
 | `<a class="btn mac-only" data-src="commercial.download_link">` | 내려받기 단추 (2026-10-31). `download_link` 는 `pricing.json` 에 적지 않고 `fill-pricing.py` 가 `paddle.license_api` + `/download/latest` 로 만든다 — 라이선스 서버가 **날짜별 다운로드 수만** 세고(IP 등은 남기지 않는다, 개인정보 처리방침) `/download/file`(지금 DMG)로 보낸다. `_redirects` 의 고정 주소 `/download/latest` 도 같은 길을 거친다. 앱 자동 업데이트는 DMG 로 바로 간다 |
 | `<p data-if="commercial.download_sha256" hidden>SHA-256: …</p>` | 그 키의 값이 비어 있으면(`null` · `""`) 숨기고, 채워지면 보이는 줄. 다운로드 페이지의 SHA-256 줄에 씁니다 — 안의 `data-price` 자리는 평소 규칙대로 채워지지만 줄이 숨겨져 보이지 않습니다. 키 앞에 `!` 를 붙이면 반대(비어 있을 때만 보임), 공백으로 여러 개를 적으면 모두 맞을 때만 보입니다 — `data-if="commercial.download !commercial.checkout"` 은 내려받기는 열렸고 판매는 아직일 때만 보이는 문장입니다. `data-live-hide` · `data-live-show` 와 한 요소에 같이 쓰지 않습니다 |
-| `<div id="paddle-config" data-env data-token data-price-license data-price-updates data-price-monthly data-license-api data-monthly-from hidden>` | `checkout.html` · `billing.html` 의 Paddle.js 설정과 라이선스 서버 주소 · 월 구독 판매일. 실행할 때마다 `paddle.*` · `monthly.first_day` 값으로 속성을 다시 씁니다(값을 바꿔 다시 실행하면 그대로 반영) |
+| `<div id="paddle-config" data-env data-token data-price-perpetual data-price-monthly data-license-api data-monthly-from hidden>` | `checkout.html` · `billing.html` 의 Paddle.js 설정과 라이선스 서버 주소 · 월 구독 판매일. 실행할 때마다 `paddle.*` · `monthly.first_day` 값으로 속성을 다시 씁니다(값을 바꿔 다시 실행하면 그대로 반영) |
 | `<div id="sale-config" data-monthly-from hidden>` + `data-monthly-open` / `data-monthly-soon` | 월 구독 판매일(2026-11-02) — `fill-pricing.py` 가 `monthly.first_day` 를 넣고 `assets/nav.js` 가 방문자의 날짜로 판매일부터 `data-monthly-open`(「구독하기」 · 안내 줄)을 보이고 `data-monthly-soon`(「판매 시작」 안내)을 숨긴다. HTML 기본값은 판매 전 모양 — `data-monthly-open` 요소에는 `hidden` 을 붙여 둔다(스크립트가 없어도 판매 전처럼 보인다). 판매일에 따로 배포할 필요가 없다 |
 | `data-plan-monthly` / `data-plan-perpetual` | `checkout.html` 의 요금제별 문구 — `assets/license.js` 가 `?plan=monthly` · `#kind=monthly` 면 월 구독 문구를, 아니면 영구 문구를 보인다. 월 구독 쪽에 `hidden` 을 붙여 둔다 |
 
@@ -163,14 +163,14 @@ python3 tools/check-site.py      # 6개 언어 × 14개 페이지 구조 · 링�
 
 | 키 | 뜻 |
 | --- | --- |
-| `commercial.price` · `price_renewal` | 처음 구매(라이선스 + 업데이트 1년, US$29) · 업데이트 1년 갱신(US$15, 자동 갱신). 세금 별도 |
+| `commercial.price` | 영구 라이선스 한 번 구매(US$29, 이후 업데이트 포함 · 갱신 결제 없음). 세금 별도 |
 | `commercial.devices` · `refund_days` | 라이선스 하나로 쓰는 Mac 수(2) · 결제 후 전액 환불 기간(14일) |
 | `commercial.price_monthly` · `monthly.first_day` · `monthly.from` · `monthly.min_app` | 월 구독(2026-11-02 · 앱 1.0.9) — 한 달 요금(US$3) · 판매 시작일(`2027-01-01`, 라이선스 서버 `MONTHLY_SALE_FIRST_DAY` · 앱 `LicenseMonthlyPlan.saleFirstDay` 와 같은 날) · 그 날의 언어별 표기 · 월 구독 키를 쓸 수 있는 앱 버전(1.0.9) |
 | `commercial.release_date` | 출시일 — 아직 `null` |
 | `commercial.checkout` · `download` · `download_sha256` | 구매 페이지 주소(보통 `/checkout`) · `.dmg` 주소 · 그 파일의 SHA-256(64자 hex, `null` 이면 다운로드 페이지의 SHA-256 줄이 숨겨짐 — DMG 를 올릴 때마다 `download` 와 함께 바꾼다). `checkout` 이 채워지면 출시(판매 시작)로 봅니다 — 「출시 예정」 안내가 사라지고 구매 · 다운로드 버튼이 나타납니다 |
 | `paddle.environment` | `sandbox` 또는 `production` — 아래 두 묶음 중 페이지에 쓸 것. 출시 때는 이 한 줄만 바꾼다(라이선스 서버의 `PADDLE_ENVIRONMENT` 와 같게) |
 | `paddle.checkout_open` | `false` 면 어느 묶음이든 client token 을 페이지에 넣지 않는다 — `checkout.html` 은 「결제를 아직 열지 않았습니다」만, `billing.html` 은 Paddle.js 를 열지 않는다(2026-10-25 부터 구매 막음). 결제 시험 · 판매를 열 때 `true` |
-| `paddle.sandbox` · `paddle.production` | 환경마다 따로 두는 값 묶음 — `client_token`(Paddle **client-side token**, `test_…` / `live_…`) · `price_license` · `price_updates`(가격 id `pri_…` — 라이선스 US$14 1회 · 업데이트 1년 US$15 매년 자동 갱신, 처음 구매 화면에 둘을 함께 넣어 합계 US$29. 라이선스 서버에 닿지 못할 때만 이 값으로 직접 엽니다) · `price_monthly`(월 구독 US$3 · 매달 — Paddle 에 만들기 전에는 빈 값, 비어 있으면 구매 페이지가 월 구독을 열지 않는다) · `early_bird_discount`(얼리버드 할인 id `dsc_…`, 아래 `early_bird`) |
+| `paddle.sandbox` · `paddle.production` | 환경마다 따로 두는 값 묶음 — `client_token`(Paddle **client-side token**, `test_…` / `live_…`) · `price_perpetual`(가격 id `pri_…` — 영구 라이선스 US$29 1회 · 자동 갱신 없음, 라이선스 서버의 `SANDBOX_PRICE_PERPETUAL` · `PRODUCTION_PRICE_PERPETUAL` 과 같은 값. 비어 있으면 구매 페이지가 결제를 열지 않고, 라이선스 서버에 닿지 못할 때만 이 값으로 직접 엽니다) · `price_monthly`(월 구독 US$3 · 매달 — Paddle 에 만들기 전에는 빈 값, 비어 있으면 구매 페이지가 월 구독을 열지 않는다) · `early_bird_discount`(얼리버드 할인 id `dsc_…`, 아래 `early_bird`) |
 | `paddle.license_api` | 라이선스 서버 주소(`https://license.beakbig.com`) — 결제 완료 화면이 키를 받아 오고 사이트 결제를 만듭니다. 라이선스 서버의 `SITE_ORIGINS` 에 이 사이트 주소가 있어야 브라우저가 부를 수 있습니다(CORS). `activate.html` · `license.html` · `rotate.html` 은 `assets/license.js` 의 기본값을 쓰므로 주소를 바꾸면 거기도 고칩니다 |
 | `seller.reg_no` · `owner` · `address` · `phone` · `mail_order` | 페이지 바닥 사업자 정보와 이용약관 2항. 사업자등록번호(613-40-01820)만 정해졌고 나머지는 `null`(주황색 자리 표시) |
 | `contact.email` | 문의 주소 `support@shouarchive.beakbig.com` |
@@ -192,16 +192,17 @@ python3 tools/check-site.py      # 6개 언어 × 14개 페이지 구조 · 링�
 | 정한 내용 | 들어간 곳 |
 | --- | --- |
 | 판매자 — 상호 비그빅(Beakbig) · 사업자등록번호 613-40-01820(간이과세자) · support@shouarchive.beakbig.com | 이용약관 2항 · 모든 페이지 바닥 |
-| 요금 — 처음 구매 US$29(라이선스 + 업데이트 1년, Mac 2대), 업데이트 갱신 1년 US$15(자동 갱신 · 언제든 끄기), 기간 안에 나온 버전은 영구 사용, 기간 뒤 버전은 갱신해야 설치, 끊긴 뒤 갱신하면 결제일부터 1년 | 가격 페이지 · 이용약관 1 · 3.2 · 4항 |
-| 월 구독 (2026-11-02 Jin) — US$3/월(세금 별도) · Mac 2대 · 영구 권리 없음(결제된 기간만 유료 기능(AI 연동), 끝나면 체험이 끝난 상태) · 2027-01-01 판매(방문자의 날짜로 자동으로 열림) · 언제든 해지(그 달 결제 기간 끝까지) · **환불 없음 · 해지만**(다만 사는 나라의 법 · Paddle 환불 정책에 따른 환불은 그대로, 환불되면 구독 즉시 끝) · 결제 실패는 Paddle 재시도 동안 유지 · chargeback 은 키 해지 · 영구로 바꾸기는 따로 구매 · ShouArchive 1.0.9 이상 | 가격 페이지 · 구매 페이지 · 이용약관 1 · 3.2 · 4.5 · 5항 · 환불 정책 1 · 10항 |
-| 체험 — 14일, 결제 수단 없이 앱 안에서 시작, 자동 결제 없음. 키 없이 끝나면 **계속 쓰는 것** = 프로파일 관리(다운로드 · 만들기 · 기기 포함) · 산출물 검사 · API 키 관리 · 히스토리(기록 보기 · 다시 서명) · 앱 업로드 · 기기 설치 · 다시 서명 · OTA 배포 · 스토어 배포, **잠기는 것** = AI 연동(MCP) 하나 (2026-10-20 검토 D4 · W4 → 앱 1.3.3 에서 무료 범위 넓힘 · 2026-12-20 → 빌드 · 라이브러리 · IPA 정리 · Mac 앱 직접 배포까지 무료 · 2026-12-24). 워크플로 · 앱 빌드 · 작업 대기열 · 라이브러리 · IPA 정리 · Mac 앱 직접 배포도 기간 제한 없이 무료 | 가격 페이지 · 다운로드 FAQ · 지원 FAQ · 이용약관 1 · 4.3항 · 환불 정책 3항 · 개인정보 12항 |
+| 요금 — 영구 라이선스 한 번 구매 US$29(Mac 2대, 이후 업데이트 포함). 갱신 결제 · 자동 결제 없음(사용자 2026-12-25 — 그전의 「업데이트 1년 + 매년 US$15 자동 갱신」 판매를 없앰). 새 버전은 라이선스와 상관없이 설치 | 가격 페이지 · 이용약관 1 · 3.2 · 4항 |
+| CI/CD 자동 실행(사용자 2026-12-25 · 앱 1.3.3) — 라이선스가 없으면 트리거(일정 · 브랜치 새 커밋 · 태그)로 시작한 실행이 Mac 마다 하루 5번까지 무료(워크플로 합산 · 그 Mac 의 날짜). 직접 누른 실행 · 메신저 명령 · AI 연동으로 시작한 실행은 세지 않음. 라이선스가 있으면 제한 없음(라이선스 하나에 Mac 한 대), 14일 체험 · 무료 기간에도 제한 없음 | 가격 페이지 · 이용약관 3.2 · 4.3항 · 지원 FAQ · 첫 화면 |
+| 월 구독 (2026-11-02 Jin) — US$3/월(세금 별도) · Mac 4대 · 영구 권리 없음(결제된 기간만 유료 기능(AI 연동 · CI/CD 자동 실행 무제한), 끝나면 체험이 끝난 상태) · 2027-01-01 판매(방문자의 날짜로 자동으로 열림) · 언제든 해지(그 달 결제 기간 끝까지) · **환불 없음 · 해지만**(다만 사는 나라의 법 · Paddle 환불 정책에 따른 환불은 그대로, 환불되면 구독 즉시 끝) · 결제 실패는 Paddle 재시도 동안 유지 · chargeback 은 키 해지 · 영구로 바꾸기는 따로 구매 · ShouArchive 1.0.9 이상 | 가격 페이지 · 구매 페이지 · 이용약관 1 · 3.2 · 4.5 · 5항 · 환불 정책 1 · 10항 |
+| 체험 — 14일, 결제 수단 없이 앱 안에서 시작, 자동 결제 없음. 키 없이 끝나면 **계속 쓰는 것** = 프로파일 관리(다운로드 · 만들기 · 기기 포함) · 산출물 검사 · API 키 관리 · 히스토리(기록 보기 · 다시 서명) · 앱 업로드 · 기기 설치 · 다시 서명 · OTA 배포 · 스토어 배포, **라이선스가 필요한 것** = AI 연동(MCP)과 하루 5번을 넘는 CI/CD 자동 실행 (2026-10-20 검토 D4 · W4 → 앱 1.3.3 에서 무료 범위 넓힘 · 2026-12-20 → 빌드 · 라이브러리 · IPA 정리 · Mac 앱 직접 배포까지 무료 · 2026-12-24 → CI/CD 자동 실행은 하루 5번까지 무료 · 2026-12-25). 워크플로 · 앱 빌드 · 작업 대기열 · 라이브러리 · IPA 정리 · Mac 앱 직접 배포도 기간 제한 없이 무료 | 가격 페이지 · 다운로드 FAQ · 지원 FAQ · 이용약관 1 · 4.3항 · 환불 정책 3항 · 개인정보 12항 |
 | 약관 동의 — 앱의 설정 › 라이선스에 약관 · 처리방침 · 환불 정책 링크가 있고, 결제 · 체험 시작 · 계속 사용으로 동의한 것으로 봄 | 이용약관 1항 |
 | 만 14세 이상(14세 미만은 법정대리인 동의), 지역 제한 없음(Paddle 판매 불가 지역 제외) | 이용약관 3.1항 |
 | 라이선스당 Mac 2대 | 이용약관 3.2항 |
 | 가격은 세금 별도 표시, 결제 시 Paddle 이 지역에 맞춰 자동 계산 | 이용약관 4.1항 · 가격 페이지 |
-| 환불 — 처음 구매 · 갱신 모두 결제 후 14일 안 전액(한국 전자상거래법 청약철회 7일보다 넓게). 처음 구매 환불 = 라이선스 해지 · 등록된 Mac 모두 해제 · 자동 갱신(구독) 해지. 갱신 환불 = 업데이트 기간을 **갱신 전 날짜로** 되돌림(라이선스 · Mac 그대로). 부분 환불(세금만 등)은 영향 없음. chargeback — 처음 구매면 해지(Mac 은 남아 번복 시 자동 복구), 갱신 결제면 기간만 되돌리고 자동 갱신 끔(D6 (나)). 14일 뒤는 법이 정한 경우 외 환불 없음. **요청은 support@shouarchive.beakbig.com 으로 결제 이메일 + 주문 번호가 1순위**(판매자가 Paddle 에 바로 요청), paddle.net 은 2순위 — 앱의 「해지 방법…」 창도 같은 순서 | 환불 정책 2 · 4 – 9항 · 이용약관 5 · 13항 · 지원 FAQ · 구매 페이지 |
+| 환불 — 영구 라이선스는 결제 후 14일 안 전액(한국 전자상거래법 청약철회 7일보다 넓게). 환불 = 라이선스 해지 · 등록된 Mac 모두 해제. 부분 환불(세금만 등)은 영향 없음. chargeback 이면 해지(Mac 은 남아 번복 시 자동 복구). 14일 뒤는 법이 정한 경우 외 환불 없음. **요청은 support@shouarchive.beakbig.com 으로 결제 이메일 + 주문 번호가 1순위**(판매자가 Paddle 에 바로 요청), paddle.net 은 2순위 — 앱의 「해지 방법…」 창도 같은 순서 | 환불 정책 2 · 4 – 9항 · 이용약관 5 · 13항 · 지원 FAQ · 구매 페이지 |
 | 책임 상한 — 최근 12개월 동안 고객이 낸 금액까지. 고의 · 중대한 과실은 제한하지 않음 | 이용약관 10.2항 |
-| 자동 갱신 — 갱신 7일 전에 결제 이메일과 앱에서 알림. 끄기는 언제든 Paddle 결제 안내 메일의 관리 링크 **또는 앱의 설정 › 라이선스 › 「결제 관리…」**(서버 `/v1/licenses/manage`), 꺼도 앱은 계속 씀. 요금 변경은 최소 30일 전에 결제 이메일과 앱 안내로 알리고 다음 갱신부터(W13). 위반은 이메일로 알린 뒤 정지 — 정지된 라이선스로는 앱이 잠기고 시정되면 되살림 | 이용약관 4.4 · 11항 · 환불 정책 6항 · 가격 · 구매 페이지 |
+| 자동 결제 — 월 구독만. 끄기는 언제든 Paddle 결제 안내 메일의 관리 링크 **또는 앱의 설정 › 라이선스 › 「결제 관리…」**(서버 `/v1/licenses/manage`). 위반은 이메일로 알린 뒤 정지 — 정지된 라이선스로는 유료 기능을 쓸 수 없고 시정되면 되살림 | 이용약관 4.5 · 11항 · 환불 정책 6항 · 가격 · 구매 페이지 |
 | 준거법 — 대한민국 법, 1심 관할은 판매자 주소지 관할 법원, 중재 조항 없음, 소비자가 사는 나라의 강행 소비자 보호 규정 그대로 적용 | 이용약관 12항 |
 | 개인정보 권리 처리 기한 — 요청을 받은 날부터 10일 이내 · 적용 관할은 대한민국 개인정보 보호법, 사는 지역의 법(예: EU · 영국 GDPR)이 더 넓은 권리를 주면 그 권리도 보장 | 개인정보 처리방침 11항 |
 | 개인정보 5항 「사용자 이름 · 기기에 직접 붙인 이름은 쓰지 않습니다」 — 확정했습니다. 기기 식별값이 이미 해시된 값이라 사실과 맞습니다 | 개인정보 처리방침 5항 |
@@ -210,11 +211,11 @@ python3 tools/check-site.py      # 6개 언어 × 14개 페이지 구조 · 링�
 | 저장 방식 — 기기 · 설치 식별값은 HMAC-SHA256 해시만. 라이선스 키는 조회용 SHA-256 해시와 함께 같은 키를 다시 보내려고 AES-256-GCM 암호문으로 보관(열쇠는 DB 밖 Workers secret — 2026-10-16 결정, 이전 「해시만」 문구를 고침). 결제 확인 값 · 키 다시 받기 이메일은 해시만. Mac 모델명 · 앱 버전 · 구매 이메일은 원문 그대로. 저장하지 않는 것(IP · 요청 헤더와 본문 · macOS 버전 · 이름/주소 · 카드 번호 · 마케팅 동의 · 사용 통계)도 5항에 있음 | 개인정보 처리방침 5항 (시행일 2026-10-17) |
 | 보관 기간 — 접근 기록 30일(시각 · 동작 · 결과 · 라이선스 id · 기기 해시 · 앱 버전 · 짧은 사유, IP 없음) · 결제 알림 처리 기록 90일 · 키 발송 기록 365일 · 발급 대기 7일 · 결제 확인 기록 30일 · 다른 Mac 해제 기록 30일 · 키 다시 받기 요청 1일은 매일 자동 삭제, 라이선스 · 기기 · 이메일은 라이선스가 있는 동안 보관하고 환불 · chargeback 으로 해지된 뒤 2년(또는 삭제 요청 시) 삭제 또는 익명화 | 개인정보 처리방침 5 · 6항 |
 | 개인정보 삭제 — `erase.html` 에서 구매 이메일 확인 뒤 본인이 직접(모든 라이선스 해지 · Mac 해제 · 이메일 · 키 · 발송 기록 · 확인 링크 삭제 · 구독 해지). 결제 기록(거래 id · 종류 · 시각)만 전자상거래법상 5년 보관. Paddle 이 가진 정보는 Paddle(privacy@paddle.com · paddle.net)에 따로. 열람 · 정정과 삭제 페이지를 쓸 수 없는 경우는 support@ 로 10일 이내 | 개인정보 처리방침 6 · 11항 · 지원 FAQ · `erase.html` |
-| 보내는 메일 종류 — 라이선스 키 · 키 다시 받기 · 키 바꾸기 확인 · 새 키 · 새 Mac 등록 알림 · 갱신 결제 안내 · 갱신 7일 전 안내 · 갱신 요금 변경 예고 · 개인정보 삭제 확인(마케팅 메일 없음). 개인정보 보호책임자 대표 강현진 · support@shouarchive.beakbig.com. 문의 메일로 받은 내용은 답변 · 문제 해결에만 쓰고 판매자 메일함에 보관 | 개인정보 처리방침 6 · 14항 |
+| 보내는 메일 종류 — 라이선스 키 · 키 다시 받기 · 키 바꾸기 확인 · 새 키 · 새 Mac 등록 알림 · 중복 구독 취소 안내 · 개인정보 삭제 확인(마케팅 메일 없음). 개인정보 보호책임자 대표 강현진 · support@shouarchive.beakbig.com. 문의 메일로 받은 내용은 답변 · 문제 해결에만 쓰고 판매자 메일함에 보관 | 개인정보 처리방침 6 · 14항 |
 | Cloudflare — 라이선스 서버와 사이트는 Cloudflare 가 전송 · 보안 목적으로 처리하며 판매자는 Cloudflare 요청 로그를 끄고 IP 를 저장하지 않음(D3 (가)). Paddle 은 Paddle.com Market Limited(영국 런던), 미국 거래는 Paddle.com Inc. — 7항에 한 번만 적고 다른 곳은 「Paddle(7항)」. 구매 페이지의 Paddle.js 가 처리하는 정보 고지. 앱은 `os_version` 을 더 보내지 않음 | 개인정보 처리방침 5 · 6 · 7 · 12항 |
 | 키 발송 이메일 서비스 — Resend, Inc.(미국) | 개인정보 처리방침 6 · 12항 · 이용약관 7항 |
 | 라이선스 등록 — 결제 완료 화면 · 메일의 등록 링크(사이트 중계 `/activate#key=` → 앱 확인 창) · 앱의 「키 입력…」(구매 이메일 + 키) · 앱에서 결제한 Mac 은 「자동 확인」. 결제만으로 Mac 이 등록되지 않음. 자리가 가득 차면 등록된 Mac(모델명 · 등록일 · 마지막 사용일)에서 해제(다른 Mac 해제는 30일에 3번). 키 다시 받기는 구매 이메일로만 같은 키 | 지원 FAQ · 구매 페이지 · 개인정보 처리방침 5항 |
-| 국외 이전 — Cloudflare(미국) · Paddle(영국), 활성화 · 확인 · 결제 때 네트워크로. 저장 위치는 서버가 있는 미국과 데이터베이스의 아시아 · 태평양 지역. 보호 조치와 거부 방법(라이선스를 쓰지 않으면 이전 없음, AI 연동은 체험 기간 뒤 잠김) | 개인정보 처리방침 12항 |
+| 국외 이전 — Cloudflare(미국) · Paddle(영국), 활성화 · 확인 · 결제 때 네트워크로. 저장 위치는 서버가 있는 미국과 데이터베이스의 아시아 · 태평양 지역. 보호 조치와 거부 방법(라이선스를 쓰지 않으면 이전 없음, AI 연동은 체험 기간 뒤 잠기고 CI/CD 자동 실행은 하루 5번까지) | 개인정보 처리방침 12항 |
 | 좌석 해제 — 다른 Mac 으로 옮길 때 설정 › 라이선스 의 「해제」로 자리를 돌려준 뒤 새 Mac 에서 키 입력. Mac 이름이나 네트워크가 바뀌어도 같은 Mac 으로 계산 | 이용약관 3.2항 |
 | 정지 통지 — 구매에 쓴 이메일 주소로 알림, 문의는 support@shouarchive.beakbig.com | 이용약관 11항 |
 
@@ -222,7 +223,7 @@ python3 tools/check-site.py      # 6개 언어 × 14개 페이지 구조 · 링�
 
 - [ ] **대표자 · 사업장 주소 · 전화번호 · 통신판매업 신고번호** — `pricing.json` 의 `seller.owner` · `address` · `phone` · `mail_order` 를 채우고 `fill-pricing.py` 실행 (모든 페이지 바닥 · 이용약관 2항)
 - [ ] **출시일** — `commercial.release_date`
-- [ ] **Paddle client-side token · 가격 id 두 개** — `paddle.*` (채우기 전에는 구매 페이지가 「결제를 아직 열지 않았습니다」)
+- [ ] **Paddle client-side token · 가격 id** — `paddle.*` (client-side token 을 채우기 전에는 「결제를 아직 열지 않았습니다」, `price_perpetual` 을 채우기 전에는 「지금은 라이선스 결제를 열 수 없습니다」)
 - [ ] 「광고 · 추적 · 행동 분석 SDK 없음」 — 근거 자료가 없어 남겼습니다 (개인정보 5항)
 - [ ] 공유 범위 — 「라이선스 서버와 Paddle 외에는 넘기지 않는다」는 문장을 근거 자료로 확정할 수 없어 남겼습니다 (개인정보 9항 — 라이선스 서버 · Resend · Paddle 로 고쳐 두었고, 문장 확정만 남음)
 - [ ] 출시 시 실제 지원 범위 — 빌드 · 업로드 · 기기 설치가 어디까지 지원하는지 (이용약관 3.3항)
@@ -237,7 +238,7 @@ Paddle 공식 문서(developer.paddle.com · paddle.com/help · paddle.com/legal
 | Paddle 가 요구하는 것 | 이 사이트 | 상태 |
 | --- | --- | --- |
 | 상품 · 서비스 설명 | `index.html` · `pricing.html` | ✅ |
-| 가격 정보 또는 가격 페이지 | `pricing.html` (체험 · 라이선스 카드, 체험 중 / 체험이 끝난 뒤 / 구매 후 기능표, 처음 구매 · 업데이트 갱신) | ✅ |
+| 가격 정보 또는 가격 페이지 | `pricing.html` (체험 · 라이선스 카드, 체험 중 / 체험이 끝난 뒤 / 구매 후 기능표, 한 번 구매 · 월 구독) | ✅ |
 | 구매에 포함된 주요 기능 | `pricing.html` 비교표 · `index.html` | ✅ |
 | 이용약관 (Terms) | `terms.html` (+ 영문 등 6개 언어) | ⚠️ 초안 |
 | 환불 정책 (Refund Policy) | `refund.html` (+ 6개 언어) | ⚠️ 초안 · Paddle 표준 정책(`https://www.paddle.com/legal/refund-policy`)보다 불리해선 안 됨 |
@@ -252,23 +253,23 @@ Paddle 공식 문서(developer.paddle.com · paddle.com/help · paddle.com/legal
 
 - [ ] **Paddle 계정 만들기 · 도메인 심사 신청** — `shouarchive.beakbig.com`(그리고 결제 링크를 열 도메인)을 제출해야 그 도메인에서만 결제를 시작할 수 있습니다. 심사 결과에 따라 Paddle 이 페이지의 문구 수정을 요구할 수 있습니다.
   - https://www.paddle.com/help/start/account-verification · https://developer.paddle.com/build/go-live-checklist
-- [ ] **제품 · 가격 등록** — 상품 설명 · 세금 분류(`tax_category`, 기본값 `standard`) · 라이선스 가격(US$14, 1회) · 업데이트 가격(US$15, 1년마다 반복). 체험은 Paddle 이 아니라 앱이 처리하므로 Paddle 가격에 `trial_period` 를 넣지 않습니다. 가격 id 두 개를 `paddle.price_license` · `price_updates` 에 넣습니다.
+- [ ] **제품 · 가격 등록** — 상품 설명 · 세금 분류(`tax_category`, 기본값 `standard`) · 영구 라이선스 가격(US$29, 1회 — 반복 없음) · 월 구독 가격(US$3, 매달 반복). 체험은 Paddle 이 아니라 앱이 처리하므로 Paddle 가격에 `trial_period` 를 넣지 않습니다. 가격 id 를 `paddle.<환경>.price_perpetual` · `price_monthly` 와 라이선스 서버 설정에 넣습니다.
   - https://developer.paddle.com/build/products/create-products-prices · https://developer.paddle.com/build/trials/create-trial
-- [ ] **기본 결제 링크 · 공개 설정 넣기** — Paddle › Checkout settings 의 기본 결제 링크(default payment link)를 `https://shouarchive.beakbig.com/checkout` 으로 정합니다. 라이선스 서버가 만든 거래(`?_ptxn=…`)는 이 페이지에서 Paddle.js 가 열고, 그냥 들어온 방문자에게는 「구매하기」 버튼(라이선스 + 업데이트 두 항목, 오버레이 결제)을 보여 줍니다. client-side token 은 `paddle.sandbox` · `paddle.production` 의 `client_token` 에 두고, 실서비스로 바꿀 때는 `paddle.environment` 를 `production` 으로 바꾸고(`paddle.checkout_open` 이 `true` 여야 결제가 열림), 판매를 열 때 `commercial.checkout` 에 구매 페이지 주소를 넣습니다.
+- [ ] **기본 결제 링크 · 공개 설정 넣기** — Paddle › Checkout settings 의 기본 결제 링크(default payment link)를 `https://shouarchive.beakbig.com/checkout` 으로 정합니다. 라이선스 서버가 만든 거래(`?_ptxn=…`)는 이 페이지에서 Paddle.js 가 열고, 그냥 들어온 방문자에게는 「구매하기」 버튼(영구 라이선스 한 항목, 오버레이 결제)을 보여 줍니다. client-side token 은 `paddle.sandbox` · `paddle.production` 의 `client_token` 에 두고, 실서비스로 바꿀 때는 `paddle.environment` 를 `production` 으로 바꾸고(`paddle.checkout_open` 이 `true` 여야 결제가 열림), 판매를 열 때 `commercial.checkout` 에 구매 페이지 주소를 넣습니다.
   - https://developer.paddle.com/build/transactions/default-payment-link
 - [ ] **다운로드 링크(.dmg) 넣기** — 승인된 도메인에 파일을 올리고 `commercial.download` 에 경로를 넣습니다.
 - [ ] **세금 표시 방식 정하기** — 가격에 세금을 포함(유럽형) / 별도(미국형) / 지역에 따라 자동 중 고릅니다. **Paddle 의무가 아니라 판매자 선택**입니다.
   - https://www.paddle.com/help/sell/tax/do-you-support-tax-inclusiveexclusive-pricing · https://developer.paddle.com/changelog/2025/automatic-tax-inclusive-exclusive-prices
 - [ ] **정산 통화 정하기** — 고객이 지불할 통화와 정산 통화는 달라도 됩니다(고객은 지원 통화 어느 것으로든 결제 가능). 단 결제 통화별 최소 금액이 있습니다(USD 0.70 등).
   - https://www.paddle.com/help/start/set-up-paddle/how-do-i-change-my-default-(balance)-currency · https://developer.paddle.com/concepts/sell/supported-currencies
-- [ ] **자동 갱신 끄기 경로 확인** — 업데이트 갱신은 Paddle 에서 반복 결제(subscription)로 처리되므로, Paddle 이 보내는 안내 메일과 고객 포털에 취소 링크가 이미 들어 있습니다. 앱의 설정 › 라이선스 › 「결제 관리…」 는 라이선스 서버(`/v1/licenses/manage`)에서 그 포털 링크를 받아 엽니다 — 문서(약관 4.4 · 환불 6항 · 가격 · 구매 페이지)가 두 경로를 함께 적고 있으니 포털 링크가 실제로 열리는지 확인합니다.
+- [ ] **월 구독 해지 경로 확인** — 월 구독은 Paddle 에서 반복 결제(subscription)로 처리되므로, Paddle 이 보내는 안내 메일과 고객 포털에 취소 링크가 이미 들어 있습니다. 앱의 설정 › 라이선스 › 「결제 관리…」 는 라이선스 서버(`/v1/licenses/manage`)에서 그 포털 링크를 받아 엽니다 — 문서(약관 4.5 · 환불 6항 · 가격 페이지)가 두 경로를 함께 적고 있으니 포털 링크가 실제로 열리는지 확인합니다.
   - https://developer.paddle.com/build/subscriptions/cancel-subscriptions
 
 ### Paddle 가 정해 둔 사실 — 문서와 어긋나면 안 되는 것
 
 - **Paddle 이 판매대행(Merchant of Record)입니다.** 고객은 Paddle 로부터 구매하고, 결제 수단 확인 · 세금 계산· 부과 · 영수증 발행 · 환불 처리를 Paddle 이 합니다. 판매자는 **고객에게 따로 청구서를 발행하거나 대금을 요구할 수 없습니다**(MSA 10.1). 여기 문서들은 그에 맞췄습니다.
   - https://www.paddle.com/legal/terms · https://www.paddle.com/help/sell/tax/how-paddle-handles-vat-on-your-behalf
-- **반복 결제(업데이트 갱신)는 자동 갱신됩니다.** 고객이 끄기 전까지 같은 기간으로 계속 결제됩니다. 가격 인상 시에는 고지하고, 법이 요구하면 동의를 받습니다.
+- **반복 결제(월 구독)는 자동 갱신됩니다.** 고객이 끄기 전까지 같은 기간으로 계속 결제됩니다. 가격 인상 시에는 고지하고, 법이 요구하면 동의를 받습니다.
   - https://www.paddle.com/legal/buyer-terms
 - **환불은 Paddle 이 최종 결정합니다.** 기본 정책은 「거래일로부터 14일 이내 요청 시 Paddle 이 재량으로 환불할 수 있으나 요청만으로 보장되지는 않으며, 법이 요구하는 경우 외에는 환불 불가」입니다. 지역별 법정 최소 기간(한국·브라질·중국 7일, EU/영국/스위스·터키·이스라엘 14일, 캐나다 7일, 싱가포르 5일)이 이보다 우선합니다. 환불되면 그 기간의 제품 접근은 종료됩니다. **저희 환불 정책은 Paddle 의 정책보다 불리해지면 안 됩니다.**
   - https://www.paddle.com/legal/refund-policy
@@ -278,9 +279,9 @@ Paddle 공식 문서(developer.paddle.com · paddle.com/help · paddle.com/legal
   - https://developer.paddle.com/changelog/2026/subscription-consent-requirements
 - **Paddle 의 체험은 가격에 붙는 항목이고 반복 결제가 필수입니다.** 이 판매 방식은 Paddle 체험을 쓰지 않습니다 — 14일 체험은 앱과 라이선스 서버가 결제 수단 없이 처리합니다.
   - https://developer.paddle.com/concepts/subscriptions/trials
-- **한 결제 화면에 1회 가격과 반복 가격을 함께 넣을 수 있습니다.** 처음 구매는 라이선스(1회) + 업데이트(1년 반복) 두 항목입니다. 반복 항목끼리는 결제 주기가 같아야 합니다.
+- **영구 라이선스와 월 구독은 따로 결제합니다.** 영구 라이선스는 1회 가격 하나, 월 구독은 매달 반복 가격 하나 — 한 결제 화면에 함께 넣지 않습니다.
   - https://developer.paddle.com/build/products/create-products-prices
-- **Paddle 은 라이선스 키를 발급해 주지 않습니다.** 다운로드 링크와 라이선스 발급은 판매자 쪽에서 직접 처리해야 합니다(웹훅으로 거래 · 반복 결제 상태를 받아 라이선스를 발급하고 업데이트 기간을 늘림). 여기 문서들은 그 전제로 「라이선스 서버」를 두었습니다.
+- **Paddle 은 라이선스 키를 발급해 주지 않습니다.** 다운로드 링크와 라이선스 발급은 판매자 쪽에서 직접 처리해야 합니다(웹훅으로 거래 · 반복 결제 상태를 받아 라이선스를 발급하고 월 구독의 결제된 기간을 늘림). 여기 문서들은 그 전제로 「라이선스 서버」를 두었습니다.
   - https://developer.paddle.com/build/subscriptions/provision-access-webhooks
 
 ### 인라인 체크아웃을 쓸 경우 (이 사이트는 오버레이 결제를 씀 — 해당 없음)
@@ -370,15 +371,16 @@ python3 tools/deploy-sandbox.py --dry-run  # 만들기만
 - 「출시 체크리스트」 절의 항목.
 - 저장소 이름을 바꾸면 GitHub Pages 원본 주소가 바뀝니다(Cloudflare 쪽은 영향 없음).
 
-### 1.3.3 공개 때 함께 할 일 (무료 범위 넓히기 · 2026-12-20)
+### 1.3.3 공개 때 함께 할 일 (무료 범위 넓히기 · 2026-12-20 · 갱신 없는 구매 2026-12-25)
 
-이 브랜치(`feature/free-tier-site`)의 글은 앱 1.3.3 이 지금 앱(1.3.2)보다 넓힌 무료 범위 — 키가 없으면 **AI 연동(MCP)만** 잠김 — 를 적은 것이라, **앱 1.3.3 을 공개하는 날 함께** `deploy` 에 합친다. 먼저 나가면 1.3.2 와 맞지 않는다.
+이 브랜치(`feature/free-tier-site`)의 글은 앱 1.3.3 이 지금 앱(1.3.2)보다 넓힌 무료 범위 — 키가 없으면 **AI 연동(MCP)이 잠기고 CI/CD 자동 실행은 하루 5번까지** — 와 갱신 없는 US$29 한 번 구매를 적은 것이라, **앱 1.3.3 을 공개하는 날 함께** `deploy` 에 합친다. 먼저 나가면 1.3.2 와 맞지 않는다.
 
+0. **새 가격 id** — Paddle(sandbox · production)에 영구 라이선스 US$29 1회 가격을 만들고(값은 라이선스 서버 README 「영구 price 만들기」), 라이선스 서버 `SANDBOX_PRICE_PERPETUAL` · `PRODUCTION_PRICE_PERPETUAL` 과 이 저장소 `tools/pricing.json` 의 `paddle.sandbox.price_perpetual` · `paddle.production.price_perpetual` 에 **같은 id** 를 넣고 `python3 tools/fill-pricing.py`. 비어 있으면 구매 페이지가 결제를 열지 않는다(check-site 가 경고). 예전 가격(US$14 + 매년 US$15)은 이 사이트를 배포한 뒤 보관(archive)한다 — 그전 사이트의 예비 길이 그 가격을 직접 연다.
 1. **시행일** — `tools/pricing.json` 의 `legal.terms_effective` · `legal.privacy_effective` 에 공개하는 날을 언어별로 넣고(`free_period` 와 같은 꼴, ja 는 띄어 씀) `python3 tools/fill-pricing.py` 를 돌린다. 지금은 `null` 이라 아래 자리에 주황색 「[공개일]」(언어별)이 보인다 — 6개 언어 모두:
    - `terms.html` · `refund.html` — 머리(「시행일 …」)와 바닥 `meta` 줄 (약관 1 · 3.2 · 4.3 · 4.5 · 11항, 환불 3 · 4 · 5 · 10항 바뀜)
    - `privacy.html` — 머리, 16항 「… 판에서 바뀐 점」 새 줄(12항 「거부 방법과 결과」를 바꾼 것), 바닥 `meta` 줄
    - 넣은 뒤 `grep -rn 'data-price="legal\.' --include=*.html . | grep placeholder` 가 아무것도 내지 않아야 한다.
-2. **변경 사항 · 업데이트 내역** — `changelog.html`(6개 언어)에 1.3.3 「무료 범위 넓힘 · 올리기 · 설치… 창」을 적고 `python3 tools/sync-releases.py`.
+2. **변경 사항 · 업데이트 내역** — `changelog.html`(6개 언어)에 1.3.3 「무료 범위 넓힘 · CI/CD 자동 실행 하루 5번(라이선스가 있으면 제한 없음) · 업데이트 갱신 없앰 · 올리기 · 설치… 창」을 적고 `python3 tools/sync-releases.py`.
 3. **물어보기 지식** — `chat-knowledge/` 의 `based-on: 1.3.2` 를 1.3.3 으로, `python3 tools/sync-chat-knowledge.py --ref 1.3.3`, `python3 tools/build-chat-context.py`.
 4. **검사** — `python3 tools/check-site.py`, `python3 tools/build-chat-context.py --check`.
-5. **약관 변경 알림** — 1.3.3 업데이트 내역(앱 · `changelog.html`)과 홈페이지 변경 사항에 「무료 범위 넓힘」을 적는다. 이미 산 사람에게 메일은 보내지 않는다(약관 183줄 「큰 내용이 바뀌면 … 먼저 알립니다」 — 쓸 수 있는 기능이 늘어나는 변경이라 앱 업데이트 안내로 갈음, 2026-12-21 사용자 결정). (2026-12-24: 이 결정은 빌드 · 라이브러리 · IPA 정리 · Mac 앱 직접 배포까지 무료가 되기 전의 것이라 사용자에게 다시 묻는 중 — 답이 올 때까지 결정은 그대로.)
+5. **약관 변경 알림** — 1.3.3 업데이트 내역(앱 · `changelog.html`)과 홈페이지 변경 사항에 적는다. 판매된 라이선스가 없어 메일 · 환불 안내 없음(사용자 2026-12-25).

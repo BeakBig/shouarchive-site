@@ -375,7 +375,7 @@ python3 tools/deploy-sandbox.py --dry-run  # 만들기만
 
 이 브랜치(`feature/free-tier-site`)의 글은 앱 1.3.3 이 지금 앱(1.3.2)보다 넓힌 무료 범위 — 키가 없으면 **AI 연동(MCP)이 잠기고 CI/CD 자동 실행은 하루 5번까지** — 와 갱신 없는 US$29 한 번 구매를 적은 것이라, **앱 1.3.3 을 공개하는 날 함께** `deploy` 에 합친다. 먼저 나가면 1.3.2 와 맞지 않는다.
 
-0. **새 가격 id** — Paddle(sandbox · production)에 영구 라이선스 US$29 1회 가격을 만들고(값은 라이선스 서버 README 「영구 price 만들기」), 라이선스 서버 `SANDBOX_PRICE_PERPETUAL` · `PRODUCTION_PRICE_PERPETUAL` 과 이 저장소 `tools/pricing.json` 의 `paddle.sandbox.price_perpetual` · `paddle.production.price_perpetual` 에 **같은 id** 를 넣고 `python3 tools/fill-pricing.py`. 비어 있으면 구매 페이지가 결제를 열지 않는다(check-site 가 경고). 예전 가격(US$14 + 매년 US$15)은 이 사이트를 배포한 뒤 보관(archive)한다 — 그전 사이트의 예비 길이 그 가격을 직접 연다.
+0. **새 가격 id** — Paddle(sandbox · production)에 영구 라이선스 US$29 1회 가격을 만들고(값은 라이선스 서버 README 「영구 price 만들기」), 라이선스 서버 `SANDBOX_PRICE_PERPETUAL` · `PRODUCTION_PRICE_PERPETUAL` 과 이 저장소 `tools/pricing.json` 의 `paddle.sandbox.price_perpetual` · `paddle.production.price_perpetual` 에 **같은 id** 를 넣고 `python3 tools/fill-pricing.py`. 비어 있으면 구매 페이지가 결제를 열지 않는다(check-site 가 경고). 예전 가격(US$14 + 매년 US$15)은 이 사이트를 배포한 뒤 보관(archive)한다 — 그전 사이트의 예비 길이 그 가격을 직접 연다. **sandbox 는 만들어 두 저장소에 넣었다(2026-12-25) — production 만 남았다.**
 1. **시행일** — `tools/pricing.json` 의 `legal.terms_effective` · `legal.privacy_effective` 에 공개하는 날을 언어별로 넣고(`free_period` 와 같은 꼴, ja 는 띄어 씀) `python3 tools/fill-pricing.py` 를 돌린다. 지금은 `null` 이라 아래 자리에 주황색 「[공개일]」(언어별)이 보인다 — 6개 언어 모두:
    - `terms.html` · `refund.html` — 머리(「시행일 …」)와 바닥 `meta` 줄 (약관 1 · 3.2 · 4.3 · 4.5 · 11항, 환불 3 · 4 · 5 · 10항 바뀜)
    - `privacy.html` — 머리, 16항 「… 판에서 바뀐 점」 새 줄(12항 「거부 방법과 결과」를 바꾼 것), 바닥 `meta` 줄

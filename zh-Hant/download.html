@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下載 — ShouArchive</title>
-  <meta name="description" content="ShouArchive 下載。macOS 15 或以上版本 · 以 .dmg 直接發佈 · 至 2026年12月31日，所有功能免費。">
+  <meta name="description" content="ShouArchive 下載。macOS 15 或以上版本 · 以 .dmg 直接發佈 · 只有 AI 整合和每天超過 5 次的 CI/CD 自動執行需要授權，至 2026年12月31日所有功能免費。">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="下載 — ShouArchive">
-  <meta property="og:description" content="以 .dmg 直接發佈 · 至 2026年12月31日，所有功能免費。">
+  <meta property="og:description" content="以 .dmg 直接發佈 · 至 2026年12月31日，所有功能免費 · 之後建置 · 簽署 · 商店發佈仍然免費。">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="zh_TW">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -46,7 +46,7 @@
       <h1>下載</h1>
       <p>ShouArchive 會在本頁面以 <code>.dmg</code> 檔案提供下載。<span data-if="!commercial.download" hidden>價格已經確定，但尚未推出。</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden>尚未開始販售，現在可以先下載並試用 <span data-price="trial_days">14</span> 天。</span></p>
       <div class="note" data-if="free_period.until">
-        <p><strong>免費期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>下載後無需授權即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起需要授權，詳情請見<a href="pricing">價格</a>。</p>
+        <p><strong>免費期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>下載後無需授權即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起，只有 AI 整合（MCP）和每天超過 5 次的 CI/CD 自動執行需要授權，工作流程、App 建置、App 上傳、裝置安裝、商店發佈等其他功能仍然免費（自 ShouArchive 1.3.3 起）。詳情請見<a href="pricing">價格</a>。</p>
       </div>
     </div>
   </section>
@@ -57,14 +57,14 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>即將推出</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until" hidden>下載後試用 <span data-price="trial_days">14</span> 天 · 滿意再以 <span data-price="commercial.price">US$29</span> 購買</p>
-          <p class="plan-for" data-if="free_period.until">下載後免費使用至 <span data-price="free_period.until">2026年12月31日</span> · 之後以 <span data-price="commercial.price">US$29</span> 購買</p>
+          <p class="plan-for" data-if="!free_period.until" hidden>下載即可免費使用 · AI 整合和無限次 CI/CD 自動執行在試用 <span data-price="trial_days">14</span> 天後需 <span data-price="commercial.price">US$29</span> 授權</p>
+          <p class="plan-for" data-if="free_period.until">下載後所有功能免費使用至 <span data-price="free_period.until">2026年12月31日</span> · 之後仍免費，僅 AI 整合和無限次 CI/CD 自動執行需 <span data-price="commercial.price">US$29</span> 授權</p>
           <ul class="plan-feats">
             <li><strong>安裝檔</strong> — 在本頁面下載 <code>.dmg</code>。<span data-if="!commercial.download" hidden>會在推出時一併上架。</span></li>
-            <li data-if="!free_period.until" hidden><strong>試用</strong> — 下載並執行後，<span data-price="trial_days">14</span> 天試用會立即開始。不需要付款方式。</li>
+            <li data-if="!free_period.until" hidden><strong>試用</strong> — 下載並執行後，<span data-price="trial_days">14</span> 天試用會立即開始，所有功能不受限制。不需要付款方式。</li>
             <li data-if="free_period.until"><strong>免費期</strong> — 至 <span data-price="free_period.until">2026年12月31日</span>，下載並執行後不需授權即可使用所有功能。不需要付款方式。</li>
-            <li><strong>授權</strong> — 付款後透過電子郵件收到的授權金鑰，請輸入到「設定」›「授權」。一組金鑰可用於 <span data-price="commercial.devices">2</span> 台 Mac。</li>
-            <li><strong>更新</strong> — 在更新期間內，於 App 內檢查並安裝。期間結束後，在那之前推出的版本仍可繼續使用。</li>
+            <li><strong>授權</strong> — 要使用 AI 整合，或讓 CI/CD 每天自動執行超過 5 次，請在「設定」›「授權」輸入付款後以電子郵件收到的授權金鑰。一組金鑰可用於 <span data-price="commercial.devices">2</span> 台 Mac。</li>
+            <li><strong>更新</strong> — 在 App 內檢查並安裝新版本，不需要授權。</li>
           </ul>
           <div class="plan-actions">
             <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">下載（.dmg）</a>
@@ -76,7 +76,7 @@
           <p class="plan-foot" data-if="commercial.download !commercial.checkout !free_period.until" hidden>尚未開始販售。現在可以先下載試用，開始販售時會在<a href="pricing">價格頁面</a>公布。</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout free_period.until" hidden>尚未開始販售。現在是免費期，下載後即可使用所有功能，開始販售時會在<a href="pricing">價格頁面</a>公布。</p>
           <p class="plan-foot" data-if="commercial.download">檔案在開放下載之前，已經完成簽章並通過 <code>Gatekeeper</code> 檢查。若發生無法開啟檔案的情況，請告知<a href="support">支援</a>。</p>
-          <p class="plan-foot" data-if="commercial.download_sha256">SHA-256: <code><span data-price="commercial.download_sha256">c74b55138785bc30b16b39b40b1984d829e2a99d3330240fe89ec6c122327ee5</span></code></p>
+          <p class="plan-foot" data-if="commercial.download_sha256">SHA-256: <code><span data-price="commercial.download_sha256">bfeab169026bac4269ae961db92978fa50ed2ab7456fdfea0560ca3d760f759f</span></code></p>
           <p class="plan-foot">各版本的更新內容請見<a href="changelog">更新紀錄</a>。</p>
         </article>
 
@@ -103,12 +103,12 @@
       <div class="faq">
         <details open data-if="!free_period.until" hidden>
           <summary>試用結束後才購買，需要重新安裝嗎？</summary>
-          <p>不需要。在試用中的 App 的「設定」›「授權」輸入付款後收到的金鑰，所有功能就會立即重新開放。設定與記錄會原封不動保留並可檢視（新工作須在購買後執行）。</p>
+          <p>不需要。在試用中的 App 的「設定」›「授權」輸入付款後收到的金鑰，AI 整合就會立即重新開放，CI/CD 自動執行的每日限制也會解除。設定與記錄會原封不動保留（沒有金鑰時 AI 整合會鎖定，CI/CD 自動執行每天最多 5 次）。</p>
         </details>
 
         <details open data-if="free_period.until">
           <summary>免費期結束後才購買，需要重新安裝嗎？</summary>
-          <p>不需要。在使用中的 App 的「設定」›「授權」輸入付款後收到的金鑰，所有功能就會立即重新開放。設定與記錄會原封不動保留並可檢視（新工作須在購買後執行）。</p>
+          <p>不需要。在使用中的 App 的「設定」›「授權」輸入付款後收到的金鑰，AI 整合就會立即重新開放，CI/CD 自動執行的每日限制也會解除。設定與記錄會原封不動保留（沒有金鑰時 AI 整合會鎖定，CI/CD 自動執行每天最多 5 次）。</p>
         </details>
 
         <details>

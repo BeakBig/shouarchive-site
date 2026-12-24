@@ -13,6 +13,7 @@
 sandbox 값
   pricing.json  paddle.environment = sandbox · checkout_open = true · license_api = sandbox 라이선스 서버
                 commercial.checkout = 이 사이트의 /checkout (구매 버튼이 보인다 — 출시 화면 미리보기)
+                영구 라이선스 가격 id 는 paddle.sandbox.price_perpetual (비어 있으면 구매 페이지가 안내만 보인다)
                 월 구독 가격 id 는 paddle.sandbox.price_monthly (비어 있으면 월 구독을 열지 않는다) · --monthly-from 이면 monthly.first_day
   _headers      connect-src 에 sandbox 라이선스 서버 · X-Robots-Tag noindex (검색에 안 나오게)
   license.js    「앱에서 바로 등록」 링크를 shouarchive-sandbox:// 로 — 앱 Debug 빌드만 받아 「sandbox 서버」 로 바꿔 등록한다
@@ -51,7 +52,6 @@ def main():
     args = sys.argv[1:]
     dry = '--dry-run' in args
     monthly_from = args[args.index('--monthly-from') + 1] if '--monthly-from' in args[:-1] else None
-    presale_from = args[args.index('--presale-from') + 1] if '--presale-from' in args[:-1] else None
     commit = subprocess.run(['git', 'rev-parse', '--short', 'HEAD'], cwd=ROOT, check=True,
                             capture_output=True, text=True).stdout.strip()
     if subprocess.run(['git', 'status', '--porcelain'], cwd=ROOT, capture_output=True, text=True).stdout.strip():
@@ -72,8 +72,6 @@ def main():
     cfg['commercial']['checkout'] = SITE + '/checkout'
     if monthly_from:
         cfg['monthly']['first_day'] = monthly_from
-    if presale_from:   # 미리 구독 시작일을 sandbox 판에서만 앞당긴다 (staging 서버의 MONTHLY_PRESALE_FIRST_DAY 와 맞춘다)
-        cfg['monthly']['presale']['first_day'] = presale_from
     json.dump(cfg, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
 
     run([sys.executable, os.path.join(out, 'tools', 'fill-pricing.py')], out)
@@ -114,7 +112,8 @@ def main():
         sys.exit('node_modules 가 없습니다 — 저장소 루트에서 npm install 을 먼저 실행하세요')
     os.symlink(os.path.join(ROOT, 'node_modules'), os.path.join(out, 'node_modules'))
 
-    run([sys.executable, '-B', os.path.join(out, 'tools', 'check-site.py')], out,
+    # 시험용이라 공개 전에 채울 값(시행일 · 운영 가격 id)은 경고로만 본다
+    run([sys.executable, '-B', os.path.join(out, 'tools', 'check-site.py'), '--dev'], out,
         env=dict(os.environ, SKIP_CHAT_CONTEXT_CHECK='1'))
 
     if dry:

@@ -168,13 +168,7 @@
   /** 월 구독을 지금 열 수 있나 — 가격 id(data-price-monthly)가 있고 판매일(data-monthly-from)이 방문자의 날짜로 왔다 */
   function monthlyOpen(cfg) {
     if (!cfg.priceMonthly) return false;
-    return monthlyPresale(cfg) || (/^\d{4}-\d{2}-\d{2}$/.test(cfg.monthlyFrom || '') && localDay() >= cfg.monthlyFrom);
-  }
-
-  /** 미리 구독 기간인가 (2026-11-11) — data-presale-from ~ data-presale-until, 방문자의 날짜로 둘 다 포함 (assets/nav.js 와 같은 규칙) */
-  function monthlyPresale(cfg) {
-    var day = /^\d{4}-\d{2}-\d{2}$/, today = localDay();
-    return day.test(cfg.presaleFrom || '') && day.test(cfg.presaleUntil || '') && today >= cfg.presaleFrom && today <= cfg.presaleUntil;
+    return /^\d{4}-\d{2}-\d{2}$/.test(cfg.monthlyFrom || '') && localDay() >= cfg.monthlyFrom;
   }
 
   /** 월 구독(?plan=monthly · #kind=monthly)이면 [data-plan-monthly] 문구를, 아니면 [data-plan-perpetual] 문구를 보인다 */
@@ -194,11 +188,10 @@
     // 앱에서 시작한 결제는 서버가 # 뒤에 확인 값(claim)과 종류를 붙여 준다
     var claim = hash.get('claim');
     var fromApp = hash.get('from') === 'app';
-    var renewal = hash.get('kind') === 'renewal';
     // 월 구독 (2026-11-02) — 가격 페이지의 「구독하기」(?plan=monthly) · 앱의 「다시 구독…」(#kind=monthly) — 영구 문구 대신 월 구독 문구
     var resubscribe = hash.get('kind') === 'monthly';
     var monthly = params.get('plan') === 'monthly' || hash.get('plan') === 'monthly' || resubscribe;
-    // 앱의 「라이선스 추가 구매…」 — 이미 라이선스가 있는 것을 알고 왔으니 갱신 · 추가 구매를 다시 묻지 않는다
+    // 앱의 「라이선스 추가 구매…」 — 이미 라이선스가 있는 것을 알고 왔으니 다시 묻지 않는다
     var addIntent = hash.get('intent') === 'add';
     var transactionId = params.get('_ptxn');
     fitPlan(monthly);
@@ -238,7 +231,7 @@
         if (event.name === 'checkout.completed') {
           completed((event.data && event.data.transaction_id) || transactionId);
         }
-        // 결제 창에서 이메일을 넣었다 (2026-11-11) — 월 구독 결제: 이미 구독 중이면 결제 전에 막는다 · 영구 결제: 이미 라이선스가 있으면 갱신 · 추가 구매를 고르게 한다
+        // 결제 창에서 이메일을 넣었다 (2026-11-11) — 월 구독 결제: 이미 구독 중이면 결제 전에 막는다 · 영구 결제: 이미 라이선스가 있으면 알리고 추가 구매인지 묻는다
         // sandbox 확인(11/11): 이벤트 이름은 길마다 다르다(checkout.customer.created · checkout.updated …) — 이름 대신 「고객이 붙었다」 로 본다. 고객마다 한 번만 묻는다
         var customerId = event.data && event.data.customer && event.data.customer.id;
         if (customerId && customerId !== checkedCustomer) {
@@ -251,15 +244,15 @@
     show('checkout-closed', false);
 
     /*
-     * 이미 라이선스가 있는 구매자 — 막지 않고 고르게 한다. 이메일은 보내지 않는다(거래 id + 확인 값으로 서버가 Paddle 에서 고객을 읽는다).
-     * 갱신 결제 · 앱의 「라이선스 추가 구매…」 · 확인 값이 없는 예비 길 · 이미 고른 뒤에는 묻지 않는다.
+     * 이미 라이선스가 있는 구매자 — 막지 않고 추가 구매인지 묻는다. 이메일은 보내지 않는다(거래 id + 확인 값으로 서버가 Paddle 에서 고객을 읽는다).
+     * 앱의 「라이선스 추가 구매…」 · 확인 값이 없는 예비 길 · 이미 고른 뒤에는 묻지 않는다.
      * 서버에 닿지 못하면 그대로 둔다 — 결제하면 지금처럼 라이선스가 하나 더 생긴다.
      */
     var forkDone = addIntent || monthly;   // 월 구독 결제에서는 묻지 않는다
     var checkedCustomer = null;
     var purchaseId = null;
     function checkOwned(id) {
-      if (forkDone || renewal || !claim || !id) return;
+      if (forkDone || !claim || !id) return;
       post('/v1/web/checkout/check', { transaction_id: id, claim: claim })
         .then(function (result) {
           if (!result || !result.owned || forkDone) return;
@@ -272,28 +265,7 @@
         .catch(function () { /* 묻지 못함 — 결제를 막지 않는다 */ });
     }
 
-    var renewButton = byId('checkout-renew');
     var addButton = byId('checkout-add');
-    if (renewButton) renewButton.addEventListener('click', function () {
-      if (!purchaseId) return;
-      renewButton.disabled = true;
-      show('checkout-auto-renew', false);
-      show('checkout-fork-failed', false);
-      show('checkout-limit', false);
-      // 업데이트 기간 연장 — 쓰던 라이선스의 갱신 결제를 새로 받아 연다. 끝나면 「연장했습니다」 안내 (키는 그대로)
-      post('/v1/web/checkout/renew', { transaction_id: purchaseId, claim: claim })
-        .then(function (result) {
-          renewal = true;
-          transactionId = result.transaction_id;
-          show('checkout-owned', false);
-          Paddle.Checkout.open({ transactionId: transactionId });
-        })
-        .catch(function (error) {
-          var code = error && error.code;
-          show(code === 'auto_renew_active' ? 'checkout-auto-renew' : code === 'checkout_limit' ? 'checkout-limit' : 'checkout-fork-failed', true);
-        })
-        .then(function () { renewButton.disabled = false; });
-    });
     if (addButton) addButton.addEventListener('click', function () {
       if (!purchaseId) return;
       // 라이선스 추가 구매 — 열려 있던 첫 구매 결제를 그대로 다시 연다. 끝나면 새 키가 나온다
@@ -304,10 +276,10 @@
     });
     // (앱에서 시작한 ?_ptxn= 결제에서도 버튼이 살아 있도록 아래 return 보다 앞에 둔다)
 
-    // ?_ptxn= (라이선스 서버가 만든 앱 구매 · 갱신 · 다시 구독 거래) 이면 Paddle.js 가 결제 화면을 스스로 연다.
+    // ?_ptxn= (라이선스 서버가 만든 앱 구매 · 다시 구독 거래) 이면 Paddle.js 가 결제 화면을 스스로 연다.
     if (transactionId) return;
     if (monthly) { openMonthly(); return; }
-    if (!cfg.priceLicense || !cfg.priceUpdates) { show('checkout-closed', true); return; }
+    if (!cfg.pricePerpetual) { show('checkout-unavailable', true); return; }   // 영구 라이선스 가격 id 가 아직 없다 — 다른 가격으로 열지 않는다
     show('checkout-buy', true);
 
     byId('checkout-open').addEventListener('click', function () {
@@ -323,12 +295,11 @@
         .catch(function (error) {
           // 시간당 결제 만들기 상한(409 checkout_limit) — 잠시 뒤 다시 누르라고 안내하고 결제 창은 열지 않는다
           if (error && error.code === 'checkout_limit') { show('checkout-limit', true); return; }
-          // 라이선스 서버에 닿지 못하면 예전처럼 연다 — 키는 메일로만 받는다
+          // 서버가 거절했다(403 not_on_sale 등) — 결제 창을 직접 열지 않는다. 서버에 닿지 못한 때만 아래 예비 길로 연다
+          if (error && error.code) { show('checkout-buy', false); show('checkout-unavailable', true); return; }
+          // 라이선스 서버에 닿지 못하면 영구 라이선스 가격 하나로 연다 — 키는 메일로만 받는다
           claim = null;
-          var settings = { items: [
-            { priceId: cfg.priceLicense, quantity: 1 },
-            { priceId: cfg.priceUpdates, quantity: 1 }
-          ] };
+          var settings = { items: [{ priceId: cfg.pricePerpetual, quantity: 1 }] };
           // 얼리버드 — 서버가 붙이는 할인을 이 예비 길에서도 붙인다
           var discount = earlyBirdDiscount(cfg);
           if (discount) settings.discountId = discount;
@@ -358,8 +329,6 @@
               show('checkout-monthly-soon', true);
               return;
             }
-            // 미리 구독 기간에는 예비 길로 열지 않는다 — 할인과 다음 결제일은 서버만 붙일 수 있어, 그대로 열면 제값이 바로 결제된다
-            if (monthlyPresale(cfg)) { show('checkout-limit', true); return; }
             // 라이선스 서버에 닿지 못하면 월 구독 가격 하나로 연다 — 영구 라이선스 항목 · 얼리버드 할인은 넣지 않는다. 키는 메일로만 받는다
             claim = null;
             Paddle.Checkout.open({ items: [{ priceId: cfg.priceMonthly, quantity: 1 }] });
@@ -390,7 +359,6 @@
       // Paddle 의 완료 화면을 잠깐 보여 준 뒤 닫고, 이 페이지의 안내로 넘어간다
       setTimeout(function () { try { Paddle.Checkout.close(); } catch (e) { /* 이미 닫힘 */ } }, 1500);
       show('checkout-owned', false);
-      if (renewal) { show('checkout-renewed', true); return; }
       if (resubscribe) { show('checkout-resubscribed', true); return; }   // 같은 키 · 같은 Mac 으로 월 구독을 다시 시작
       if (!claim || !id) { show('checkout-done', true); return; }
       show('checkout-processing', true);

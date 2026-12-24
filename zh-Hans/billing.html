@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>更改付款方式 — ShouArchive</title>
-  <meta name="description" content="更改 ShouArchive 更新自动续订的付款方式（付款由代理销售商 Paddle 处理）。">
+  <meta name="description" content="更改 ShouArchive 按月订阅的付款方式（付款由代理销售商 Paddle 处理）。">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="更改付款方式 — ShouArchive">
-  <meta property="og:description" content="更改 ShouArchive 更新续订的付款方式。">
+  <meta property="og:description" content="更改 ShouArchive 按月订阅的付款方式。">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -44,22 +44,22 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>更改付款方式</h1>
-      <p>如果您是通过“更新自动续订（每年 <span data-price="commercial.price_renewal">US$15</span>）付款未成功”邮件中的按钮来到这里，Paddle 的付款方式更改窗口会在本页面上方打开。</p>
+      <p>如果您是通过“按月订阅（每月 <span data-price="commercial.price_monthly">US$3</span>）付款未成功”邮件中的按钮来到这里，Paddle 的付款方式更改窗口会在本页面上方打开。</p>
     </div>
   </section>
 
   <section class="doc">
     <div class="wrap">
-      <div id="paddle-config" data-env="production" data-token="live_a0bd4c8c7e9363e43927f1bbc7b" data-price-license="pri_01m5h1dgzqa0txf61e02e647kk" data-price-updates="pri_01m5h1gf3grpcq2ez2s572wwxf" hidden data-license-api="https://license.beakbig.com" data-discount="dsc_01m668tcg6xt2be9nrq4yzzg0g" data-discount-last-day="2026-12-31" data-price-monthly="pri_01m74znys84yfqtvve8c6rhs54" data-monthly-from="2027-01-01" data-presale-from="" data-presale-until=""></div>
+      <div id="paddle-config" data-env="production" data-token="live_a0bd4c8c7e9363e43927f1bbc7b" data-price-perpetual="pri_01mameatpbatpt9mvb7hk3z353" hidden data-license-api="https://license.beakbig.com" data-discount="dsc_01m668tcg6xt2be9nrq4yzzg0g" data-discount-last-day="2026-12-31" data-price-monthly="pri_01m74znys84yfqtvve8c6rhs54" data-monthly-from="2027-01-01"></div>
       <div class="note" id="billing-blocked" hidden>
         <p>无法加载付款模块。请关闭广告拦截器后重新加载，或使用下方的其他方式更改付款方式。</p>
       </div>
 
       <h2>须知</h2>
       <ul>
-        <li>付款方式的更改和续订付款由代理销售商 Paddle 处理。您的卡信息不会传给卖家。</li>
+        <li>付款方式的更改和订阅付款由代理销售商 Paddle 处理。您的卡信息不会传给卖家。</li>
         <li>您也可以通过 Paddle 付款通知邮件中的管理链接，或应用中的“设置 › 许可证 › 管理付款…”更改付款方式。</li>
-        <li>即使续订付款最终未能完成，ShouArchive 仍可照常使用。只是更新期不会延长，之后可以在应用中重新续订。</li>
+        <li>如果付款最终未能完成、订阅被取消，已付款的期间结束后 AI 集成会锁定，CI/CD 自动运行每天最多 5 次。其他功能可以继续使用，并可通过应用中的“重新订阅…”用同一密钥重新订阅。</li>
         <li>如有疑问，请发送邮件至 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-BILL%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fbilling%20%28W-BILL%29">support@shouarchive.beakbig.com</a>。</li>
       </ul>
     </div>

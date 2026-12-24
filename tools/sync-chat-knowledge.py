@@ -51,6 +51,8 @@ AREAS = [
     ('AgentStoreAppInfo', 'App Store app info: categories, age rating, privacy policy URL, review details, release'),
     ('AgentTestFlight', 'TestFlight builds, test notes, beta review, testers'),
     ('AgentTestFlightGroups', 'TestFlight groups and build expiry'),
+    ('AgentOfferCodes', 'App Store subscription offer codes (free coupons)'),
+    ('AgentLibraries', 'Library lookup: licenses, vulnerabilities, latest versions'),
     ('AgentPlayStore', 'Google Play: checklist, listing, images, contact, data safety, track release'),
     ('AgentPlayStoreMore', 'Google Play: status, reviews, tracks, deleting images'),
     ('AgentHistory', 'Build history, dev notes, to-dos'),

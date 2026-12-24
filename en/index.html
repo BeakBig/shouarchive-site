@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive: a Mac app for shipping iOS and Android apps</title>
-  <meta name="description" content="Chain build, signing, store submission and file uploads into one workflow. Keys stay in this Mac's Keychain. Requires macOS 15 or later · every feature free through December 31, 2026.">
+  <meta name="description" content="Chain build, signing, store submission and file uploads into one workflow. Keys stay in this Mac's Keychain. Requires macOS 15 or later · only AI integration and more than 5 automatic CI/CD runs a day need a license, and every feature is free through December 31, 2026.">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -52,7 +52,7 @@
       <label class="lang-switch"><span class="visually-hidden">Language</span><select class="lang-select" aria-label="Language"><option value="../">한국어</option><option value="../en/" selected>English</option><option value="../ja/">日本語</option><option value="../zh-Hans/">简体中文</option><option value="../zh-Hant/">繁體中文</option><option value="../es/">Español</option></select></label>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Download · <span data-price="trial_days">14</span>-day trial</span><span data-if="free_period.until">Free download</span></a>
+      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Free download</span><span data-if="free_period.until">Free download</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -62,11 +62,11 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="pricing"><span data-if="free_period.until">Every feature free through <span data-price="free_period.until">December 31, 2026</span></span><span data-if="!free_period.until" hidden><span data-price="trial_days">14</span>-day trial, no payment method</span><span class="muted pill__more">See pricing</span></a>
+        <a class="pill" href="pricing"><span data-if="free_period.until">Every feature free through <span data-price="free_period.until">December 31, 2026</span></span><span data-if="!free_period.until" hidden>Build, sign and publish for free</span><span class="muted pill__more">See pricing</span></a>
         <h1 id="hero-h">A Mac app for shipping iOS and Android apps</h1>
         <p class="hero__lead">Chain build, signing, store submission and file uploads into one workflow. Keys stay in this Mac's Keychain. Works on macOS 15 or later.</p>
         <div class="btn-row">
-          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Download · <span data-price="trial_days">14</span>-day trial</span><span data-if="free_period.until">Free download</span></a>
+          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Free download</span><span data-if="free_period.until">Free download</span></a>
           <a class="btn btn--secondary" href="#features">See the workflow</a>
         </div>
         <p class="mac-note" data-if="commercial.download">ShouArchive is a Mac app. Open this page on your Mac to download it.</p>
@@ -87,7 +87,7 @@
         <div class="span-6 start-7 stack-4">
           <ol class="chain" aria-label="Node order"><li>Project</li><li>Test</li><li>Compile</li><li>Signing</li><li>Distribution File</li><li>Inspect</li><li>Upload</li></ol>
           <p class="feature-lede">Put Command nodes before or after the build to run your own scripts. Files a command creates are passed on to the next node.</p>
-          <p>With CI/CD on, workflows run on a schedule, on new commits or on tags, and only while your Mac is awake. Results and approval buttons go to Slack, Discord or Telegram.</p>
+          <p>With CI/CD on, workflows run on a schedule, on new commits or on tags, and only while your Mac is awake. Results and approval buttons go to Slack, Discord or Telegram. Runs that start automatically are free up to 5 a day, with no limit if you have a license.</p>
         </div>
       </div>
       <div class="app-shot fill" data-video-box>
@@ -254,7 +254,7 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>Which Macs does it run on?</h3><p>macOS 15 Sequoia or later. It is a universal app that supports both Apple Silicon and Intel.</p></div>
-          <div class="faq__item"><h3>How much does it cost?</h3><p>One-time purchase for <span data-price="commercial.price">US$29</span>.<span data-if="free_period.until"> Through <span data-price="free_period.until">December 31, 2026</span> you can use every feature without a license, from app builds to OTA and store distribution.</span><span data-if="!free_period.until" hidden> You can try it for <span data-price="trial_days">14</span> days without a payment method.</span><span data-if="early_bird.percent commercial.checkout"> The early-bird <span data-price="early_bird.percent">30%</span> discount applies to a first purchase through <span data-price="early_bird.until">December 31, 2026</span>; the renewal price stays the same.</span></p></div>
+          <div class="faq__item"><h3>How much does it cost?</h3><p>The license is a one-time purchase of <span data-price="commercial.price">US$29</span>, with future updates included. You need it for AI integration (MCP) and for more than 5 automatic CI/CD runs a day; everything else is free without a license (from ShouArchive 1.3.3).<span data-if="free_period.until"> Through <span data-price="free_period.until">December 31, 2026</span> you can use every feature without a license or limits.</span><span data-if="!free_period.until" hidden> For the first <span data-price="trial_days">14</span> days you can try every feature without limits or a payment method.</span><span data-if="early_bird.percent commercial.checkout"> The early-bird <span data-price="early_bird.percent">30%</span> discount applies to a first purchase through <span data-price="early_bird.until">December 31, 2026</span>.</span></p></div>
           <div class="faq__item"><h3>Do I need an App Store Connect API key?</h3><p>No, it is optional. You need it to download or create profiles, register devices and distribute to the store.</p></div>
           <div class="faq__item"><h3>Where are keys and tokens stored?</h3><p>In the macOS Keychain. AI tools cannot read, add or delete key values; they only get the results.</p></div>
           <div class="faq__item faq__item--desk"><h3>Which languages are supported?</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español. Six languages in all.</p></div>
@@ -271,7 +271,7 @@
           <h2 id="get-h">Download ShouArchive for free</h2>
           <p class="t-small muted">macOS 15 Sequoia or later · Apple Silicon · Intel · 6 languages<span data-if="free_period.until"> · Every feature free through <span data-price="free_period.until">December 31, 2026</span></span></p>
         </div>
-        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>Download · <span data-price="trial_days">14</span>-day trial</span><span data-if="free_period.until">Free download</span></a>
+        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>Free download</span><span data-if="free_period.until">Free download</span></a>
         <p class="mac-note" data-if="commercial.download">ShouArchive is a Mac app. Open this page on your Mac to download it.</p>
       </div>
       <div class="get-art span-6 start-7"><img class="get-icon" src="../assets/icon-512.webp" alt="ShouArchive app icon" width="512" height="512" loading="lazy" decoding="async"></div>

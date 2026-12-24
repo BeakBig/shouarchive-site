@@ -128,6 +128,10 @@ header.nav nav.nav > a:hover::before, header.nav nav.nav > a:focus-visible::befo
   box-shadow: 0 1px 0 color-mix(in oklab, var(--ground-ink) 10%, transparent), 0 24px 60px -24px rgb(11 16 64 / .45);
 }
 .hero-shot > video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+/* 첫 화면 창 바탕은 포스터 잉크, 맨 위에 앱 화면과 같은 줄무늬 띠 한 줄 */
+.hero--centred .hero__window {
+  background: repeating-linear-gradient(115deg, #3ec0f0 0 18px, #0b1040 18px 24px, #e6007e 24px 42px, #0b1040 42px 48px, #8be000 48px 66px, #0b1040 66px 72px, #1b3fe0 72px 90px, #0b1040 90px 96px) 0 0 / 100% 12px no-repeat, #0b1040;
+}
 /* 영상 재생 · 멈춤 단추 (44px, 화면 위 오른쪽 — 히어로 창의 아래는 흐려지므로) */
 .video-toggle {
   position: absolute; right: 12px; top: 12px; z-index: 6; display: grid; place-items: center;

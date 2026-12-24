@@ -100,7 +100,7 @@
 
         <details>
           <summary>Where is the API key stored, and where is it sent?</summary>
-          <p>The <code>.p8</code> file stays wherever you keep it; the app only remembers a reference to it (a security-scoped bookmark). Request tokens are signed on your Mac, and the key itself is never sent anywhere — the app talks only to Apple's App Store Connect API (<code>api.appstoreconnect.apple.com</code>). Removing a key in the app does not delete the <code>.p8</code> file.</p>
+          <p>The <code>.p8</code> file stays wherever you keep it; the app only remembers a reference to it (a security-scoped bookmark). Request tokens are signed on your Mac, and the key itself is never sent anywhere — only the signed token goes to Apple's App Store Connect API (<code>api.appstoreconnect.apple.com</code>). Removing a key in the app does not delete the <code>.p8</code> file.</p>
         </details>
 
         <details>
@@ -122,7 +122,7 @@
 
         <details>
           <summary>Does inspecting a file change it or upload it?</summary>
-          <p>No. The file is <strong>read only</strong>: the original is never modified, no result file is written next to it, and nothing is sent to any server. Results are shown in the app window only.</p>
+          <p>No. The file is <strong>read only</strong>: the original is never modified, no result file is written next to it, and nothing is sent to any server. Results are shown in the app window only. Only when you press “Look Up” for libraries are values such as the names and versions of the libraries you selected sent to public repositories, and only those confirmed to be public to OSV (Privacy Policy, Section 3).</p>
         </details>
 
         <details>
@@ -146,12 +146,12 @@
 
         <details>
           <summary>How much is it, and what's included?</summary>
-          <p>The first purchase is <span data-price="commercial.price">US$29</span> (plus tax) and includes the license and 1 year of updates. One license key works on <span data-price="commercial.devices">2</span> Macs. Profile management, API keys, artifact inspection, history, app build, job queue, app upload, device installation, re-signing, library, IPA cleanup, OTA distribution and store publishing are all included. What you can use during the trial, after the trial and after purchase is summarized in the table on the <a href="pricing">pricing page</a>.</p>
+          <p>You need the license to use AI integration (MCP) or more than 5 automatic CI/CD runs a day. It is a one-time purchase of <span data-price="commercial.price">US$29</span> (plus tax), with future updates included. One license key works on <span data-price="commercial.devices">2</span> Macs. Profile management, API keys, artifact inspection, history, workflows, app builds, job queue, libraries, IPA cleanup, direct distribution of Mac apps, app upload, device installation, re-signing, OTA distribution and store publishing are free without a license (from ShouArchive 1.3.3). What you can use during the trial, after the trial and after purchase is summarized in the table on the <a href="pricing">pricing page</a>.</p>
         </details>
 
         <details data-live-hide hidden>
           <summary>When can I buy it?</summary>
-          <p>The price is set — <span data-price="commercial.price">US$29</span> for the first purchase (1 year of updates included), then <span data-price="commercial.price_renewal">US$15</span> a year for updates (plus tax). Purchases open on January 1, 2027. <span data-if="commercial.download !free_period.until" hidden>You can already get it from the <a href="download">Download page</a> and try it for <span data-price="trial_days">14</span> days. </span><span data-if="commercial.download free_period.until">You can already get it from the <a href="download">Download page</a> and use every feature free through <span data-price="free_period.until">December 31, 2026</span>. </span>If you have questions, write to <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-SUP%5D%20inquiry&amp;body=macOS%20version%3A%20%0AApp%20version%3A%20%0AWhat%20did%20you%20do%2C%20and%20what%20happened%3F%0A%0A%28Attach%20a%20screenshot%20or%20the%20error%20text%20if%20you%20can.%20No%20need%20to%20send%20IPA%2C%20APK%2C%20profile%20or%20key%20files.%29%0A%0A%0A---%0ASent%20from%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fen%2Fsupport%20%28W-SUP%29">support@shouarchive.beakbig.com</a>.</p>
+          <p>The price is set — a one-time purchase of <span data-price="commercial.price">US$29</span> with future updates included (plus tax). Purchases open on January 1, 2027. <span data-if="commercial.download !free_period.until" hidden>You can already get it from the <a href="download">Download page</a> and try it for <span data-price="trial_days">14</span> days. </span><span data-if="commercial.download free_period.until">You can already get it from the <a href="download">Download page</a> and use every feature free through <span data-price="free_period.until">December 31, 2026</span>. </span>If you have questions, write to <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-SUP%5D%20inquiry&amp;body=macOS%20version%3A%20%0AApp%20version%3A%20%0AWhat%20did%20you%20do%2C%20and%20what%20happened%3F%0A%0A%28Attach%20a%20screenshot%20or%20the%20error%20text%20if%20you%20can.%20No%20need%20to%20send%20IPA%2C%20APK%2C%20profile%20or%20key%20files.%29%0A%0A%0A---%0ASent%20from%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fen%2Fsupport%20%28W-SUP%29">support@shouarchive.beakbig.com</a>.</p>
         </details>
 
         <details>
@@ -175,23 +175,30 @@
         </details>
 
         <details>
-          <summary>Does the app stop working when my update period ends?</summary>
-          <p>No. Once you buy it, it is yours to keep. Features added during your update period keep working after the period ends, and you can install new versions at any time. Only features added after it ends require renewing updates (<span data-price="commercial.price_renewal">US$15</span> a year) to unlock. Renewal is automatic (we notify you 7 days before by email and in the app) and you can turn it off at any time from the management link in Paddle's billing emails or under Settings › License › "Manage Billing…"; if you renew again after the period has ended, a new year starts from that payment date.</p>
+          <summary>Do I have to pay more to get updates?</summary>
+          <p>No. You buy the license once and keep using it, with future updates included. There is no renewal fee and nothing is charged automatically. You can install new versions at any time, even without a license. The monthly subscription gives you the same features while you subscribe and is charged automatically every month.</p>
+        </details>
+
+        <details>
+          <summary>How many automatic CI/CD runs are free each day?</summary>
+          <p>Without a license, workflow runs started automatically by a trigger (a schedule, a new commit on a branch or a tag) are free up to 5 a day on each Mac. Runs of all your workflows are counted together, and a day follows the date on that Mac. From the 6th run on, the workflow doesn’t run and the reason is left in the run history. Skipped runs are not made up later.</p>
+          <p><strong>Not counted</strong> — runs you start yourself, runs started by a messenger command or through AI integration, runs that couldn’t start, and runs whose approval was declined. <strong>Counted</strong> — runs that stopped because nobody answered the approval, and runs that stopped partway. The steps and automatic retries within one run count as 1.</p>
+          <p>With a license (perpetual or monthly) there is no limit, on one Mac per license. A Mac without a license can also turn CI/CD on (5 runs a day). There is no limit during the <span data-price="trial_days">14</span>-day trial or the free period through <span data-price="free_period.until">December 31, 2026</span>.</p>
         </details>
 
         <details>
           <summary>What happens when the trial ends?</summary>
-          <p>The <span data-price="trial_days">14</span>-day trial starts without a payment method, so nothing is charged automatically when it ends. If the trial ends without a license key, you can keep using profile management (including download, creation and device registration), artifact inspection, API key management and history (viewing records only); app build, job queue, app upload, device installation, re-signing, library, IPA cleanup, OTA distribution and store publishing reopen once you buy and enter the key in Settings › License.</p>
+          <p>The <span data-price="trial_days">14</span>-day trial starts without a payment method, so nothing is charged automatically when it ends. If the trial ends without a license key, AI integration (MCP) locks and automatic CI/CD runs are limited to 5 a day; you can keep using profile management (including download, creation and device registration), artifact inspection, API key management, history, workflows, app builds, job queue, libraries, IPA cleanup, direct distribution of Mac apps, app upload, device installation, re-signing, OTA distribution and store publishing (from ShouArchive 1.3.3). Once you buy and enter the key in Settings › License, AI integration reopens and the run limit is lifted.</p>
         </details>
 
         <details data-if="free_period.until">
           <summary>How long is the free period?</summary>
-          <p>Through <span data-price="free_period.until">December 31, 2026</span>. Until then you can use every feature without a license. From <span data-price="free_period.paid_from">January 1, 2027</span>, app build, job queue, app upload, device install, re-signing, libraries, IPA cleanup, OTA distribution and store release need a license, while profile management, artifact inspection, API key management and viewing history stay available. If you first opened the app in the last <span data-price="trial_days">14</span> days of the free period, your trial continues until <span data-price="trial_days">14</span> days after that first launch. The app reminds you 7 days before the end and on the last day.</p>
+          <p>Through <span data-price="free_period.until">December 31, 2026</span>. Until then you can use every feature without a license. From <span data-price="free_period.paid_from">January 1, 2027</span>, only AI integration (MCP) and more than 5 automatic CI/CD runs a day need a license, while profile management, artifact inspection, API key management, history, workflows, app builds, job queue, libraries, IPA cleanup, direct distribution of Mac apps, app upload, device install, re-signing, OTA distribution and store release stay available (from ShouArchive 1.3.3). If you first opened the app in the last <span data-price="trial_days">14</span> days of the free period, your trial continues until <span data-price="trial_days">14</span> days after that first launch. The app reminds you 7 days before the end and on the last day.</p>
         </details>
 
         <details>
           <summary>How do I get a refund?</summary>
-          <p>Both the first purchase and update renewals are refunded in full within <span data-price="commercial.refund_days">14</span> days of payment. Send your payment email and order number (on the Paddle receipt) to <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-SUP%5D%20Refund%20request&amp;body=%0A%0A%0A---%0ASent%20from%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fen%2Fsupport%20%28W-SUP%29">support@shouarchive.beakbig.com</a> and the seller requests the refund from Paddle right away — this is the fastest way. You can also ask Paddle directly through the link in the receipt email or at <a href="https://paddle.net" rel="noopener" target="_blank">paddle.net</a>. The app shows the same instructions under Settings › License › "How to cancel…". The full terms are in the <a href="refund">Refund Policy</a>.</p>
+          <p>The license is refunded in full within <span data-price="commercial.refund_days">14</span> days of payment. Send your payment email and order number (on the Paddle receipt) to <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-SUP%5D%20Refund%20request&amp;body=%0A%0A%0A---%0ASent%20from%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fen%2Fsupport%20%28W-SUP%29">support@shouarchive.beakbig.com</a> and the seller requests the refund from Paddle right away — this is the fastest way. You can also ask Paddle directly through the link in the receipt email or at <a href="https://paddle.net" rel="noopener" target="_blank">paddle.net</a>. The app shows the same instructions under Settings › License › "How to cancel…". The full terms are in the <a href="refund">Refund Policy</a>.</p>
         </details>
 
         <details>

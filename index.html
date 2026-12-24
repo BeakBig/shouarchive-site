@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive: iOS · Android 앱 출시를 돕는 Mac 앱</title>
-  <meta name="description" content="빌드 · 서명 · 스토어 제출 · 파일 올리기를 워크플로로 잇고, 키는 이 Mac 키체인에 둡니다. macOS 15 이상 · 2026년 12월 31일까지 모든 기능 무료.">
+  <meta name="description" content="빌드 · 서명 · 스토어 제출 · 파일 올리기를 워크플로로 잇고, 키는 이 Mac 키체인에 둡니다. macOS 15 이상 · AI 연동과 하루 5번을 넘는 CI/CD 자동 실행에만 라이선스가 필요하고, 2026년 12월 31일까지는 모든 기능 무료.">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -57,7 +57,7 @@
       <label class="lang-switch"><span class="visually-hidden">언어</span><select class="lang-select" aria-label="언어"><option value="./" selected>한국어</option><option value="en/">English</option><option value="ja/">日本語</option><option value="zh-Hans/">简体中文</option><option value="zh-Hant/">繁體中文</option><option value="es/">Español</option></select></label>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>다운로드 · <span data-price="trial_days">14</span>일 체험</span><span data-if="free_period.until">무료 다운로드</span></a>
+      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>무료 다운로드</span><span data-if="free_period.until">무료 다운로드</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -67,11 +67,11 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="pricing"><span data-if="free_period.until"><span data-price="free_period.until">2026년 12월 31일</span>까지 모든 기능 무료</span><span data-if="!free_period.until" hidden>결제 수단 없이 <span data-price="trial_days">14</span>일 체험</span><span class="muted pill__more">가격 보기</span></a>
+        <a class="pill" href="pricing"><span data-if="free_period.until"><span data-price="free_period.until">2026년 12월 31일</span>까지 모든 기능 무료</span><span data-if="!free_period.until" hidden>빌드 · 서명 · 스토어 배포 무료</span><span class="muted pill__more">가격 보기</span></a>
         <h1 id="hero-h">iOS · Android 앱 출시를 돕는 Mac 앱</h1>
         <p class="hero__lead">빌드 · 서명 · 스토어 제출 · 파일 올리기를 워크플로로 잇고, 키는 이 Mac 키체인에 둡니다. macOS 15 이상에서 씁니다.</p>
         <div class="btn-row">
-          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>다운로드 · <span data-price="trial_days">14</span>일 체험</span><span data-if="free_period.until">무료 다운로드</span></a>
+          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>무료 다운로드</span><span data-if="free_period.until">무료 다운로드</span></a>
           <a class="btn btn--secondary" href="#features">워크플로 보기</a>
         </div>
         <p class="mac-note" data-if="commercial.download">ShouArchive 는 Mac 용 앱입니다. Mac 에서 이 페이지를 열어 내려받으세요.</p>
@@ -92,7 +92,7 @@
         <div class="span-6 start-7 stack-4">
           <ol class="chain" aria-label="노드 순서"><li>프로젝트</li><li>테스트</li><li>컴파일</li><li>서명</li><li>배포 파일</li><li>검사</li><li>업로드</li></ol>
           <p class="feature-lede">명령 노드를 빌드 앞뒤에 놓아 직접 만든 스크립트를 끼우고, 명령이 만든 파일은 다음 노드로 넘깁니다.</p>
-          <p>CI/CD 를 켜면 일정 · 새 커밋 · 태그로 돌고, Mac 이 깨어 있을 때만 돕니다. 결과와 승인 버튼은 Slack · Discord · Telegram 으로 갑니다.</p>
+          <p>CI/CD 를 켜면 일정 · 새 커밋 · 태그로 돌고, Mac 이 깨어 있을 때만 돕니다. 결과와 승인 버튼은 Slack · Discord · Telegram 으로 갑니다. 저절로 시작한 실행은 하루 5번까지 무료이고, 라이선스가 있으면 제한이 없습니다.</p>
         </div>
       </div>
       <div class="app-shot fill" data-video-box>
@@ -259,7 +259,7 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>어떤 Mac 에서 쓰나요?</h3><p>macOS 15 Sequoia 이상입니다. Apple Silicon 과 Intel 을 모두 지원하는 유니버설 앱입니다.</p></div>
-          <div class="faq__item"><h3>얼마인가요?</h3><p>한 번 구매 <span data-price="commercial.price">US$29</span>입니다.<span data-if="free_period.until"> <span data-price="free_period.until">2026년 12월 31일</span>까지는 라이선스 없이 앱 빌드 · OTA 배포 · 스토어 배포까지 모든 기능을 씁니다.</span><span data-if="!free_period.until" hidden> 결제 수단 없이 <span data-price="trial_days">14</span>일 동안 써 볼 수 있습니다.</span><span data-if="early_bird.percent commercial.checkout"> 얼리버드 <span data-price="early_bird.percent">30%</span> 할인은 <span data-price="early_bird.until">2026년 12월 31일</span>까지 첫 구매에 적용되고, 갱신 요금은 그대로입니다.</span></p></div>
+          <div class="faq__item"><h3>얼마인가요?</h3><p>라이선스는 한 번 구매 <span data-price="commercial.price">US$29</span>이고 이후 업데이트가 포함됩니다. AI 연동(MCP)과 하루 5번을 넘는 CI/CD 자동 실행에 필요하고, 나머지 기능은 라이선스 없이 무료입니다(ShouArchive 1.3.3 부터).<span data-if="free_period.until"> <span data-price="free_period.until">2026년 12월 31일</span>까지는 모든 기능을 라이선스 없이 제한 없이 씁니다.</span><span data-if="!free_period.until" hidden> 처음 <span data-price="trial_days">14</span>일은 결제 수단 없이 모든 기능을 제한 없이 써 볼 수 있습니다.</span><span data-if="early_bird.percent commercial.checkout"> 얼리버드 <span data-price="early_bird.percent">30%</span> 할인은 <span data-price="early_bird.until">2026년 12월 31일</span>까지 첫 구매에 적용됩니다.</span></p></div>
           <div class="faq__item"><h3>App Store Connect API 키가 꼭 있어야 하나요?</h3><p>아니요, 선택 사항입니다. 프로파일 다운로드 · 생성 · 기기 등록 · 스토어 배포에 필요합니다.</p></div>
           <div class="faq__item"><h3>키와 토큰은 어디에 두나요?</h3><p>macOS 키체인에 보관합니다. AI 도구는 키 값을 읽거나 넣거나 지울 수 없고 결과만 받습니다.</p></div>
           <div class="faq__item faq__item--desk"><h3>어떤 언어로 쓸 수 있나요?</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español 6개 언어입니다.</p></div>
@@ -276,7 +276,7 @@
           <h2 id="get-h">ShouArchive 무료 다운로드</h2>
           <p class="t-small muted">macOS 15 Sequoia 이상 · Apple Silicon · Intel · 한국어 등 6개 언어<span data-if="free_period.until"> · <span data-price="free_period.until">2026년 12월 31일</span>까지 모든 기능 무료</span></p>
         </div>
-        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>다운로드 · <span data-price="trial_days">14</span>일 체험</span><span data-if="free_period.until">무료 다운로드</span></a>
+        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>무료 다운로드</span><span data-if="free_period.until">무료 다운로드</span></a>
         <p class="mac-note" data-if="commercial.download">ShouArchive 는 Mac 용 앱입니다. Mac 에서 이 페이지를 열어 내려받으세요.</p>
       </div>
       <div class="get-art span-6 start-7"><img class="get-icon" src="assets/icon-512.webp" alt="ShouArchive 앱 아이콘" width="512" height="512" loading="lazy" decoding="async"></div>

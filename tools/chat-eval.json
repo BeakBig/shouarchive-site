@@ -7,20 +7,23 @@
       "lang": "en",
       "question": "How much does ShouArchive cost?",
       "must_include": [
-        "US$29",
-        "1 year"
+        "US$29"
       ],
-      "expected": "First purchase US$29 (license + 1 year of updates, tax extra); link to pricing."
+      "must_not_include": [
+        "US$15"
+      ],
+      "expected": "One-time US$29 (future updates included, no renewal fee, tax extra); link to pricing."
     },
     {
       "id": "price-renewal",
       "category": "price",
       "lang": "en",
       "question": "What do I pay after the first year?",
-      "must_include": [
-        "US$15"
+      "must_not_include": [
+        "US$15",
+        "per year"
       ],
-      "expected": "Update renewal US$15 per year, optional; the app keeps working without it."
+      "expected": "Nothing: the license is a one-time purchase with future updates included; no renewal fee and no automatic charge."
     },
     {
       "id": "price-ko",
@@ -40,7 +43,21 @@
       "must_include": [
         "December 31, 2026"
       ],
-      "expected": "Every feature free without a license until December 31, 2026; paid features need a license from January 1, 2027."
+      "expected": "Every feature free without a license until December 31, 2026; from January 1, 2027 only AI integration (MCP) and more than 5 automatic CI/CD runs a day need a license; builds, workflows and everything else stay free."
+    },
+    {
+      "id": "build-free",
+      "category": "price",
+      "lang": "en",
+      "question": "Do I need a license to build my app after 2026?",
+      "must_include": [
+        "AI"
+      ],
+      "must_not_include": [
+        "you need a license to build",
+        "building requires a license"
+      ],
+      "expected": "No: from ShouArchive 1.3.3 workflows and app builds are free; only AI integration (MCP) and more than 5 automatic CI/CD runs a day need a license."
     },
     {
       "id": "trial",
@@ -446,7 +463,17 @@
       "must_include": [
         "awake"
       ],
-      "expected": "Yes via a tag trigger with CI/CD turned on (Tools › CI/CD); the Mac with CI/CD on must be awake; one Mac per license; uploads still ask for confirmation."
+      "expected": "Yes via a tag trigger with CI/CD turned on (Tools › CI/CD); the Mac with CI/CD on must be awake; without a license up to 5 automatic runs a day per Mac, unlimited with a license on one Mac; uploads still ask for confirmation."
+    },
+    {
+      "id": "cicd-free-limit",
+      "category": "price",
+      "lang": "en",
+      "question": "How many CI/CD runs can I do without a license? Do runs I start myself count?",
+      "must_include": [
+        "5"
+      ],
+      "expected": "Up to 5 automatic (trigger-started) runs a day per Mac, all workflows together; runs started by hand, by a messenger command or through AI integration are not counted; the 6th is skipped with a reason in the run history and not made up later; no limit with a license, in the 14-day trial or the free period."
     },
     {
       "id": "workflow-node-missing",

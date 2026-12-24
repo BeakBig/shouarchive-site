@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ダウンロード — ShouArchive</title>
-  <meta name="description" content="ShouArchive のダウンロード。macOS 15 以降 · .dmg で直接配布 · ライセンスが必要なのは AI 連携だけで、2026年12月31日までは全機能が無料。">
+  <meta name="description" content="ShouArchive のダウンロード。macOS 15 以降 · .dmg で直接配布 · ライセンスが必要なのは AI 連携と 1 日 5 回を超える CI/CD の自動実行だけで、2026年12月31日までは全機能が無料。">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ダウンロード — ShouArchive">
-  <meta property="og:description" content=".dmg で直接配布 · 2026年12月31日まで全機能が無料 · その後も AI 連携以外は無料。">
+  <meta property="og:description" content=".dmg で直接配布 · 2026年12月31日まで全機能が無料 · その後もビルド · 署名 · ストア配信は無料。">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="ja_JP">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -46,7 +46,7 @@
       <h1>ダウンロード</h1>
       <p>ShouArchive はこのページから <code>.dmg</code> ファイルでダウンロードします。<span data-if="!commercial.download" hidden>価格は決まりましたが、まだ発売されていません。</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden>販売はまだ始まっていませんが、今すぐダウンロードして <span data-price="trial_days">14</span> 日間お試しいただけます。</span></p>
       <div class="note" data-if="free_period.until">
-        <p><strong><span data-price="free_period.until">2026年12月31日</span>までは無料期間です。</strong>ダウンロードして、ライセンスなしで全機能をお使いください。<span data-price="free_period.paid_from">2027年1月1日</span>からは、ライセンスが必要なのは AI 連携（MCP）だけです。ワークフロー・アプリビルド・アップロード・端末へのインストール・ストア配信などほかの機能は引き続き無料です（ShouArchive 1.3.3 から）。詳しくは<a href="pricing">価格</a>をご覧ください。</p>
+        <p><strong><span data-price="free_period.until">2026年12月31日</span>までは無料期間です。</strong>ダウンロードして、ライセンスなしで全機能をお使いください。<span data-price="free_period.paid_from">2027年1月1日</span>からは、ライセンスが必要なのは AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行だけです。ワークフロー・アプリビルド・アップロード・端末へのインストール・ストア配信などほかの機能は引き続き無料です（ShouArchive 1.3.3 から）。詳しくは<a href="pricing">価格</a>をご覧ください。</p>
       </div>
     </div>
   </section>
@@ -57,13 +57,13 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>近日公開</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until" hidden>ダウンロードして無料 · AI 連携は <span data-price="trial_days">14</span> 日間体験のあと <span data-price="commercial.price">US$29</span> のライセンスで</p>
-          <p class="plan-for" data-if="free_period.until">ダウンロードして <span data-price="free_period.until">2026年12月31日</span>まで全機能が無料 · その後も無料、AI 連携だけ <span data-price="commercial.price">US$29</span> のライセンス</p>
+          <p class="plan-for" data-if="!free_period.until" hidden>ダウンロードして無料 · AI 連携と CI/CD の自動実行の無制限は、<span data-price="trial_days">14</span> 日間体験のあと <span data-price="commercial.price">US$29</span> のライセンスで</p>
+          <p class="plan-for" data-if="free_period.until">ダウンロードして <span data-price="free_period.until">2026年12月31日</span>まで全機能が無料 · その後も無料、AI 連携と CI/CD の自動実行の無制限だけ <span data-price="commercial.price">US$29</span> のライセンス</p>
           <ul class="plan-feats">
             <li><strong>インストールファイル</strong> — このページから <code>.dmg</code> でダウンロードします。<span data-if="!commercial.download" hidden>発売と同時に公開します。</span></li>
-            <li data-if="!free_period.until" hidden><strong>体験版</strong> — ダウンロードして起動すると、AI 連携の <span data-price="trial_days">14</span> 日間の体験期間がすぐに始まります。支払い方法は不要です。</li>
+            <li data-if="!free_period.until" hidden><strong>体験版</strong> — ダウンロードして起動すると、全機能を制限なく使える <span data-price="trial_days">14</span> 日間の体験期間がすぐに始まります。支払い方法は不要です。</li>
             <li data-if="free_period.until"><strong>無料期間</strong> — <span data-price="free_period.until">2026年12月31日</span>までは、ダウンロードして起動すればライセンスなしで全機能を使えます。支払い方法は不要です。</li>
-            <li><strong>ライセンス</strong> — AI 連携を使うには、決済後にメールで届いたライセンスキーを「設定 › ライセンス」に入力します。キー 1 つで Mac <span data-price="commercial.devices">2</span> 台。</li>
+            <li><strong>ライセンス</strong> — AI 連携を使う場合や、CI/CD の自動実行を 1 日 5 回を超えて使う場合は、決済後にメールで届いたライセンスキーを「設定 › ライセンス」に入力します。キー 1 つで Mac <span data-price="commercial.devices">2</span> 台。</li>
             <li><strong>アップデート</strong> — アプリ内で新しいバージョンを確認してインストールします。ライセンスは不要です。</li>
           </ul>
           <div class="plan-actions">
@@ -103,12 +103,12 @@
       <div class="faq">
         <details open data-if="!free_period.until" hidden>
           <summary>体験期間が終わってから購入した場合、再インストールが必要ですか？</summary>
-          <p>いいえ。体験中のアプリの「設定 › ライセンス」に、決済後に届いたキーを入力すれば、すぐに AI 連携が再び使えるようになります。設定と履歴はそのまま残ります（キーがない間にロックされるのは AI 連携だけです）。</p>
+          <p>いいえ。体験中のアプリの「設定 › ライセンス」に、決済後に届いたキーを入力すれば、すぐに AI 連携が再び使えるようになり、CI/CD の自動実行の 1 日の制限もなくなります。設定と履歴はそのまま残ります（キーがない間は AI 連携がロックされ、CI/CD の自動実行は 1 日 5 回までです）。</p>
         </details>
 
         <details open data-if="free_period.until">
           <summary>無料期間が終わってから購入した場合、再インストールが必要ですか？</summary>
-          <p>いいえ。使っていたアプリの「設定 › ライセンス」に、決済後に届いたキーを入力すれば、すぐに AI 連携が再び使えるようになります。設定と履歴はそのまま残ります（キーがない間にロックされるのは AI 連携だけです）。</p>
+          <p>いいえ。使っていたアプリの「設定 › ライセンス」に、決済後に届いたキーを入力すれば、すぐに AI 連携が再び使えるようになり、CI/CD の自動実行の 1 日の制限もなくなります。設定と履歴はそのまま残ります（キーがない間は AI 連携がロックされ、CI/CD の自動実行は 1 日 5 回までです）。</p>
         </details>
 
         <details>

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下载 — ShouArchive</title>
-  <meta name="description" content="ShouArchive 下载。macOS 15 或更高版本 · 以 .dmg 直接发布 · 只有 AI 集成需要许可证，截至 2026年12月31日所有功能免费。">
+  <meta name="description" content="ShouArchive 下载。macOS 15 或更高版本 · 以 .dmg 直接发布 · 只有 AI 集成和每天超过 5 次的 CI/CD 自动运行需要许可证，截至 2026年12月31日所有功能免费。">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="下载 — ShouArchive">
-  <meta property="og:description" content="以 .dmg 直接发布 · 截至 2026年12月31日，所有功能免费 · 之后除 AI 集成外仍然免费。">
+  <meta property="og:description" content="以 .dmg 直接发布 · 截至 2026年12月31日，所有功能免费 · 之后构建 · 签名 · 商店分发仍然免费。">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -46,7 +46,7 @@
       <h1>下载</h1>
       <p>ShouArchive 在本页以 <code>.dmg</code> 文件提供下载。<span data-if="!commercial.download" hidden>价格已经确定，但尚未推出。</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden>尚未开始销售，现在可以先下载并试用 <span data-price="trial_days">14</span> 天。</span></p>
       <div class="note" data-if="free_period.until">
-        <p><strong>免费期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>下载后无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起，只有 AI 集成（MCP）需要许可证，工作流、应用构建、上传应用、设备安装、商店分发等其他功能仍然免费（从 ShouArchive 1.3.3 起）。详情见<a href="pricing">价格</a>。</p>
+        <p><strong>免费期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>下载后无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起，只有 AI 集成（MCP）和每天超过 5 次的 CI/CD 自动运行需要许可证，工作流、应用构建、上传应用、设备安装、商店分发等其他功能仍然免费（从 ShouArchive 1.3.3 起）。详情见<a href="pricing">价格</a>。</p>
       </div>
     </div>
   </section>
@@ -57,13 +57,13 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>即将推出</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until" hidden>下载即可免费使用 · AI 集成试用 <span data-price="trial_days">14</span> 天后以 <span data-price="commercial.price">US$29</span> 许可证使用</p>
-          <p class="plan-for" data-if="free_period.until">下载后所有功能免费使用至 <span data-price="free_period.until">2026年12月31日</span> · 之后仍免费，仅 AI 集成需 <span data-price="commercial.price">US$29</span> 许可证</p>
+          <p class="plan-for" data-if="!free_period.until" hidden>下载即可免费使用 · AI 集成和无限次 CI/CD 自动运行在试用 <span data-price="trial_days">14</span> 天后需 <span data-price="commercial.price">US$29</span> 许可证</p>
+          <p class="plan-for" data-if="free_period.until">下载后所有功能免费使用至 <span data-price="free_period.until">2026年12月31日</span> · 之后仍免费，仅 AI 集成和无限次 CI/CD 自动运行需 <span data-price="commercial.price">US$29</span> 许可证</p>
           <ul class="plan-feats">
             <li><strong>安装文件</strong> — 在本页面下载 <code>.dmg</code>。<span data-if="!commercial.download" hidden>将在推出时一并上线。</span></li>
-            <li data-if="!free_period.until" hidden><strong>试用</strong> — 下载并运行后，AI 集成的 <span data-price="trial_days">14</span> 天试用立即开始，无需付款方式。</li>
+            <li data-if="!free_period.until" hidden><strong>试用</strong> — 下载并运行后，<span data-price="trial_days">14</span> 天试用立即开始，所有功能不受限制，无需付款方式。</li>
             <li data-if="free_period.until"><strong>免费期</strong> — 至 <span data-price="free_period.until">2026年12月31日</span>，下载并运行后无需许可证即可使用所有功能，无需付款方式。</li>
-            <li><strong>许可证</strong> — 要使用 AI 集成，请在「设置 › 许可证」中填入付款后邮件收到的许可证密钥。一个密钥可用于 <span data-price="commercial.devices">2</span> 台 Mac。</li>
+            <li><strong>许可证</strong> — 要使用 AI 集成，或让 CI/CD 每天自动运行超过 5 次，请在「设置 › 许可证」中填入付款后邮件收到的许可证密钥。一个密钥可用于 <span data-price="commercial.devices">2</span> 台 Mac。</li>
             <li><strong>更新</strong> — 在应用中检查并安装新版本，无需许可证。</li>
           </ul>
           <div class="plan-actions">
@@ -103,12 +103,12 @@
       <div class="faq">
         <details open data-if="!free_period.until" hidden>
           <summary>试用结束后购买，需要重新安装吗？</summary>
-          <p>不需要。在试用中的应用里打开「设置 › 许可证」，填入付款后收到的密钥，AI 集成就会立即重新开启。设置和记录会原样保留（没有密钥时只锁定 AI 集成）。</p>
+          <p>不需要。在试用中的应用里打开「设置 › 许可证」，填入付款后收到的密钥，AI 集成就会立即重新开启，CI/CD 自动运行的每日限制也会解除。设置和记录会原样保留（没有密钥时 AI 集成会锁定，CI/CD 自动运行每天最多 5 次）。</p>
         </details>
 
         <details open data-if="free_period.until">
           <summary>免费期结束后购买，需要重新安装吗？</summary>
-          <p>不需要。在正在使用的应用里打开「设置 › 许可证」，填入付款后收到的密钥，AI 集成就会立即重新开启。设置和记录会原样保留（没有密钥时只锁定 AI 集成）。</p>
+          <p>不需要。在正在使用的应用里打开「设置 › 许可证」，填入付款后收到的密钥，AI 集成就会立即重新开启，CI/CD 自动运行的每日限制也会解除。设置和记录会原样保留（没有密钥时 AI 集成会锁定，CI/CD 自动运行每天最多 5 次）。</p>
         </details>
 
         <details>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive: iOS · Android アプリのリリースを支える Mac アプリ</title>
-  <meta name="description" content="ビルド · 署名 · ストア申請 · ファイルのアップロードをワークフローでつなぎ、キーはこの Mac のキーチェーンに保管します。macOS 15 以降 · ライセンスが必要なのは AI 連携だけで、2026年12月31日までは全機能が無料。">
+  <meta name="description" content="ビルド · 署名 · ストア申請 · ファイルのアップロードをワークフローでつなぎ、キーはこの Mac のキーチェーンに保管します。macOS 15 以降 · ライセンスが必要なのは AI 連携と 1 日 5 回を超える CI/CD の自動実行だけで、2026年12月31日までは全機能が無料。">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -62,7 +62,7 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="pricing"><span data-if="free_period.until"><span data-price="free_period.until">2026年12月31日</span>まで全機能が無料</span><span data-if="!free_period.until" hidden>AI 連携以外の全機能が無料</span><span class="muted pill__more">価格を見る</span></a>
+        <a class="pill" href="pricing"><span data-if="free_period.until"><span data-price="free_period.until">2026年12月31日</span>まで全機能が無料</span><span data-if="!free_period.until" hidden>ビルド · 署名 · ストア配信は無料</span><span class="muted pill__more">価格を見る</span></a>
         <h1 id="hero-h">iOS · Android アプリのリリースを支える Mac アプリ</h1>
         <p class="hero__lead">ビルド · 署名 · ストア申請 · ファイルのアップロードをワークフローでつなぎ、キーはこの Mac のキーチェーンに保管します。macOS 15 以降で使えます。</p>
         <div class="btn-row">
@@ -87,7 +87,7 @@
         <div class="span-6 start-7 stack-4">
           <ol class="chain" aria-label="ノードの順序"><li>プロジェクト</li><li>テスト</li><li>コンパイル</li><li>署名</li><li>配布ファイル</li><li>検査</li><li>アップロード</li></ol>
           <p class="feature-lede">コマンドノードをビルドの前後に置いて自作のスクリプトを挟み、コマンドが作ったファイルは次のノードに渡せます。</p>
-          <p>CI/CD をオンにすると、スケジュール · 新しいコミット · タグをきっかけに実行されます。動くのは Mac が起きているときだけです。結果と承認ボタンは Slack · Discord · Telegram に届きます。</p>
+          <p>CI/CD をオンにすると、スケジュール · 新しいコミット · タグをきっかけに実行されます。動くのは Mac が起きているときだけです。結果と承認ボタンは Slack · Discord · Telegram に届きます。自動で始まった実行は 1 日 5 回まで無料で、ライセンスがあれば制限はありません。</p>
         </div>
       </div>
       <div class="app-shot fill" data-video-box>
@@ -254,7 +254,7 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>どの Mac で使えますか?</h3><p>macOS 15 Sequoia 以降です。Apple Silicon と Intel の両方に対応したユニバーサル アプリです。</p></div>
-          <div class="faq__item"><h3>いくらですか?</h3><p>AI 連携（MCP）を使うライセンスは、買い切りで <span data-price="commercial.price">US$29</span> です。ほかの機能はライセンスなしで無料です（ShouArchive 1.3.3 から）。<span data-if="free_period.until"> <span data-price="free_period.until">2026年12月31日</span>までは、AI 連携を含む全機能をライセンスなしで使えます。</span><span data-if="!free_period.until" hidden> AI 連携は支払い方法なしで <span data-price="trial_days">14</span> 日間お試しいただけます。</span><span data-if="early_bird.percent commercial.checkout"> 早期購入 <span data-price="early_bird.percent">30%</span> オフは<span data-price="early_bird.until">2026年12月31日</span>までの初回購入に適用され、更新料金は変わりません。</span></p></div>
+          <div class="faq__item"><h3>いくらですか?</h3><p>ライセンスは買い切りで <span data-price="commercial.price">US$29</span>、今後のアップデートも含まれます。AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行に必要で、ほかの機能はライセンスなしで無料です（ShouArchive 1.3.3 から）。<span data-if="free_period.until"> <span data-price="free_period.until">2026年12月31日</span>までは、全機能をライセンスなしで制限なく使えます。</span><span data-if="!free_period.until" hidden> 最初の <span data-price="trial_days">14</span> 日間は、支払い方法なしで全機能を制限なくお試しいただけます。</span><span data-if="early_bird.percent commercial.checkout"> 早期購入 <span data-price="early_bird.percent">30%</span> オフは<span data-price="early_bird.until">2026年12月31日</span>までの初回購入に適用されます。</span></p></div>
           <div class="faq__item"><h3>App Store Connect API キーは必須ですか?</h3><p>いいえ、任意です。プロファイルのダウンロード · 作成、デバイスの登録、ストア配信に必要です。</p></div>
           <div class="faq__item"><h3>キーとトークンはどこに保管しますか?</h3><p>macOS のキーチェーンに保管します。AI ツールはキーの値を読んだり、追加したり、削除したりできず、結果だけを受け取ります。</p></div>
           <div class="faq__item faq__item--desk"><h3>どの言語で使えますか?</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español の 6 言語です。</p></div>

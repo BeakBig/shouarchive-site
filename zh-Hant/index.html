@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive：協助上架 iOS · Android App 的 Mac 應用程式</title>
-  <meta name="description" content="將建置 · 簽署 · 提交商店 · 上傳檔案串成工作流程，金鑰存放在這台 Mac 的鑰匙圈中。需要 macOS 15 或以上版本 · 只有 AI 整合需要授權，至 2026年12月31日所有功能免費。">
+  <meta name="description" content="將建置 · 簽署 · 提交商店 · 上傳檔案串成工作流程，金鑰存放在這台 Mac 的鑰匙圈中。需要 macOS 15 或以上版本 · 只有 AI 整合和每天超過 5 次的 CI/CD 自動執行需要授權，至 2026年12月31日所有功能免費。">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -62,7 +62,7 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="pricing"><span data-if="free_period.until">至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免費</span><span data-if="!free_period.until" hidden>除 AI 整合外，所有功能免費</span><span class="muted pill__more">查看價格</span></a>
+        <a class="pill" href="pricing"><span data-if="free_period.until">至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免費</span><span data-if="!free_period.until" hidden>建置 · 簽署 · 商店發佈免費</span><span class="muted pill__more">查看價格</span></a>
         <h1 id="hero-h">協助上架 iOS · Android App 的 Mac 應用程式</h1>
         <p class="hero__lead">將建置 · 簽署 · 提交商店 · 上傳檔案串成工作流程，金鑰存放在這台 Mac 的鑰匙圈中。適用於 macOS 15 以上版本。</p>
         <div class="btn-row">
@@ -87,7 +87,7 @@
         <div class="span-6 start-7 stack-4">
           <ol class="chain" aria-label="節點順序"><li>專案</li><li>測試</li><li>編譯</li><li>簽署</li><li>發布檔案</li><li>檢查</li><li>上傳</li></ol>
           <p class="feature-lede">把命令節點放在建置前後，就能插入自己寫的指令碼；命令產生的檔案會交給下一個節點。</p>
-          <p>開啟 CI/CD 後，工作流程會依排程、新提交或標籤執行，且只在 Mac 處於喚醒狀態時執行。結果和核准按鈕會傳送到 Slack · Discord · Telegram。</p>
+          <p>開啟 CI/CD 後，工作流程會依排程、新提交或標籤執行，且只在 Mac 處於喚醒狀態時執行。結果和核准按鈕會傳送到 Slack · Discord · Telegram。自動啟動的執行每天最多 5 次免費，有授權則沒有限制。</p>
         </div>
       </div>
       <div class="app-shot fill" data-video-box>
@@ -254,7 +254,7 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>可以在哪些 Mac 上使用？</h3><p>需要 macOS 15 Sequoia 或以上版本。這是同時支援 Apple Silicon 和 Intel 的通用 App。</p></div>
-          <div class="faq__item"><h3>多少錢？</h3><p>使用 AI 整合（MCP）的授權為一次購買 <span data-price="commercial.price">US$29</span>。其他功能無需授權即可免費使用（自 ShouArchive 1.3.3 起）。<span data-if="free_period.until"> 至 <span data-price="free_period.until">2026年12月31日</span>，包含 AI 整合在內的所有功能無需授權即可使用。</span><span data-if="!free_period.until" hidden> AI 整合無需付款方式，可試用 <span data-price="trial_days">14</span> 天。</span><span data-if="early_bird.percent commercial.checkout"> 早鳥優惠 <span data-price="early_bird.percent">30%</span> 折扣適用於至 <span data-price="early_bird.until">2026年12月31日</span> 的首次購買，續訂價格不變。</span></p></div>
+          <div class="faq__item"><h3>多少錢？</h3><p>授權為一次購買 <span data-price="commercial.price">US$29</span>，包含後續更新。AI 整合（MCP）和每天超過 5 次的 CI/CD 自動執行需要授權，其他功能無需授權即可免費使用（自 ShouArchive 1.3.3 起）。<span data-if="free_period.until"> 至 <span data-price="free_period.until">2026年12月31日</span>，所有功能無需授權即可不受限制地使用。</span><span data-if="!free_period.until" hidden> 前 <span data-price="trial_days">14</span> 天無需付款方式，即可不受限制地試用所有功能。</span><span data-if="early_bird.percent commercial.checkout"> 早鳥優惠 <span data-price="early_bird.percent">30%</span> 折扣適用於至 <span data-price="early_bird.until">2026年12月31日</span> 的首次購買。</span></p></div>
           <div class="faq__item"><h3>一定要有 App Store Connect API 金鑰嗎？</h3><p>不是必須的。下載 · 建立描述檔、註冊裝置和商店發佈時才需要。</p></div>
           <div class="faq__item"><h3>金鑰和權杖存放在哪裡？</h3><p>存放在 macOS 鑰匙圈中。AI 工具不能讀取、寫入或刪除金鑰的值，只能拿到結果。</p></div>
           <div class="faq__item faq__item--desk"><h3>支援哪些語言？</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español，共 6 種語言。</p></div>

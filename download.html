@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>다운로드 — ShouArchive</title>
-  <meta name="description" content="ShouArchive 다운로드. macOS 15 이상 · .dmg 로 직접 배포 · 2026년 12월 31일까지 모든 기능 무료.">
+  <meta name="description" content="ShouArchive 다운로드. macOS 15 이상 · .dmg 로 직접 배포 · AI 연동만 라이선스가 필요하고, 2026년 12월 31일까지는 모든 기능 무료.">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="다운로드 — ShouArchive">
-  <meta property="og:description" content=".dmg 로 직접 배포 · 2026년 12월 31일까지 모든 기능 무료.">
+  <meta property="og:description" content=".dmg 로 직접 배포 · 2026년 12월 31일까지 모든 기능 무료 · 그 뒤에도 AI 연동 말고는 무료.">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="ko_KR">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icon-64.png">
@@ -46,7 +46,7 @@
       <h1>다운로드</h1>
       <p>ShouArchive 는 이 페이지에서 <code>.dmg</code> 파일로 내려받습니다.<span data-if="!commercial.download" hidden> 가격은 정해졌고, 아직 출시되지 않았습니다.</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden> 판매는 아직 시작하지 않았고, 지금은 내려받아 <span data-price="trial_days">14</span>일 동안 체험할 수 있습니다.</span></p>
       <div class="note" data-if="free_period.until">
-        <p><strong><span data-price="free_period.until">2026년 12월 31일</span>까지는 무료 기간입니다.</strong> 내려받아 라이선스 없이 모든 기능을 쓰세요. <span data-price="free_period.paid_from">2027년 1월 1일</span>부터는 앱 빌드(워크플로 · 라이브러리 · IPA 정리 · Mac 앱 직접 배포)와 AI 연동에만 라이선스가 필요하고, 업로드 · 기기 설치 · 다시 서명 · OTA 배포 · 스토어 배포는 계속 무료입니다 — 자세한 내용은 <a href="pricing">가격</a>에 있습니다.</p>
+        <p><strong><span data-price="free_period.until">2026년 12월 31일</span>까지는 무료 기간입니다.</strong> 내려받아 라이선스 없이 모든 기능을 쓰세요. <span data-price="free_period.paid_from">2027년 1월 1일</span>부터는 AI 연동(MCP)에만 라이선스가 필요하고, 워크플로 · 앱 빌드 · 업로드 · 기기 설치 · 스토어 배포를 비롯한 나머지 기능은 계속 무료입니다(ShouArchive 1.3.3 부터) — 자세한 내용은 <a href="pricing">가격</a>에 있습니다.</p>
       </div>
     </div>
   </section>
@@ -57,14 +57,14 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>출시 예정</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until" hidden>내려받아 <span data-price="trial_days">14</span>일 체험 · 마음에 들면 <span data-price="commercial.price">US$29</span> 로 구매</p>
-          <p class="plan-for" data-if="free_period.until">내려받아 <span data-price="free_period.until">2026년 12월 31일</span>까지 무료 · 그 뒤에는 <span data-price="commercial.price">US$29</span> 로 구매</p>
+          <p class="plan-for" data-if="!free_period.until" hidden>내려받아 무료로 · AI 연동은 <span data-price="trial_days">14</span>일 체험 뒤 <span data-price="commercial.price">US$29</span> 라이선스로</p>
+          <p class="plan-for" data-if="free_period.until">내려받아 <span data-price="free_period.until">2026년 12월 31일</span>까지 모든 기능 무료 · 그 뒤에도 무료, AI 연동만 <span data-price="commercial.price">US$29</span> 라이선스</p>
           <ul class="plan-feats">
             <li><strong>설치 파일</strong> — 이 페이지에서 <code>.dmg</code> 로 내려받습니다.<span data-if="!commercial.download" hidden> 출시와 함께 올라갑니다.</span></li>
-            <li data-if="!free_period.until" hidden><strong>체험</strong> — 내려받아 실행하면 <span data-price="trial_days">14</span>일 체험이 바로 시작됩니다. 결제 수단은 필요 없습니다.</li>
+            <li data-if="!free_period.until" hidden><strong>체험</strong> — 내려받아 실행하면 AI 연동 <span data-price="trial_days">14</span>일 체험이 바로 시작됩니다. 결제 수단은 필요 없습니다.</li>
             <li data-if="free_period.until"><strong>무료 기간</strong> — <span data-price="free_period.until">2026년 12월 31일</span>까지는 내려받아 실행하면 라이선스 없이 모든 기능을 씁니다. 결제 수단은 필요 없습니다.</li>
-            <li><strong>라이선스</strong> — 결제 후 이메일로 받은 라이선스 키를 설정 › 라이선스 에 넣습니다. 키 하나로 Mac <span data-price="commercial.devices">2</span>대.</li>
-            <li><strong>업데이트</strong> — 업데이트 기간 동안 앱 안에서 확인하고 설치합니다. 기간이 끝나도 그때까지 나온 버전은 계속 씁니다.</li>
+            <li><strong>라이선스</strong> — AI 연동을 쓰려면 결제 후 이메일로 받은 라이선스 키를 설정 › 라이선스 에 넣습니다. 키 하나로 Mac <span data-price="commercial.devices">2</span>대.</li>
+            <li><strong>업데이트</strong> — 앱 안에서 새 버전을 확인하고 설치합니다. 라이선스가 없어도 됩니다.</li>
           </ul>
           <div class="plan-actions">
             <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">다운로드 (.dmg)</a>
@@ -103,12 +103,12 @@
       <div class="faq">
         <details open data-if="!free_period.until" hidden>
           <summary>체험이 끝난 뒤 사면 다시 설치해야 하나요?</summary>
-          <p>아니요. 체험하던 앱의 설정 › 라이선스 에 결제 후 받은 키를 넣으면 바로 모든 기능이 다시 열립니다. 설정과 기록은 그대로 남아 있습니다(키가 없는 동안 잠기는 것은 앱 빌드(Mac 앱 직접 배포 포함)와 AI 연동뿐입니다).</p>
+          <p>아니요. 체험하던 앱의 설정 › 라이선스 에 결제 후 받은 키를 넣으면 바로 AI 연동이 다시 열립니다. 설정과 기록은 그대로 남아 있습니다(키가 없는 동안 잠기는 것은 AI 연동뿐입니다).</p>
         </details>
 
         <details open data-if="free_period.until">
           <summary>무료 기간이 끝난 뒤 사면 다시 설치해야 하나요?</summary>
-          <p>아니요. 쓰던 앱의 설정 › 라이선스 에 결제 후 받은 키를 넣으면 바로 모든 기능이 다시 열립니다. 설정과 기록은 그대로 남아 있습니다(키가 없는 동안 잠기는 것은 앱 빌드(Mac 앱 직접 배포 포함)와 AI 연동뿐입니다).</p>
+          <p>아니요. 쓰던 앱의 설정 › 라이선스 에 결제 후 받은 키를 넣으면 바로 AI 연동이 다시 열립니다. 설정과 기록은 그대로 남아 있습니다(키가 없는 동안 잠기는 것은 AI 연동뿐입니다).</p>
         </details>
 
         <details>

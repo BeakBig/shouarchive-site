@@ -40,7 +40,21 @@
       "must_include": [
         "December 31, 2026"
       ],
-      "expected": "Every feature free without a license until December 31, 2026; paid features need a license from January 1, 2027."
+      "expected": "Every feature free without a license until December 31, 2026; from January 1, 2027 only AI integration (MCP) needs a license; builds, workflows and everything else stay free."
+    },
+    {
+      "id": "build-free",
+      "category": "price",
+      "lang": "en",
+      "question": "Do I need a license to build my app after 2026?",
+      "must_include": [
+        "AI"
+      ],
+      "must_not_include": [
+        "you need a license to build",
+        "building requires a license"
+      ],
+      "expected": "No: from ShouArchive 1.3.3 workflows and app builds are free; only AI integration (MCP) needs a license."
     },
     {
       "id": "trial",

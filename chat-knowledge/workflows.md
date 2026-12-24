@@ -5,6 +5,7 @@ This guide describes screens inside the ShouArchive app. It is not a page on the
 
 ## What a workflow is
 A workflow is a chain of nodes on a canvas that ShouArchive runs one after another on this Mac: for example test, compile, sign, make an IPA, inspect, upload, fill in store info, submit. Each workflow belongs to a registered project. Open it from Project › Workflows (the project menu), then "New Workflow…" to create one: pick the project, then a template.
+Workflows, app builds and CI/CD need no license (from ShouArchive 1.3.3); only AI integration (MCP) does. Creating or running workflows through an AI tool is part of AI integration.
 Nodes use the same build, signing and store code as the rest of the app, with the keys registered in the app. Starting a workflow by hand: "Run from Start" runs everything with the current project folder (or committed code); "Run with Values…" is described below.
 
 ## Node types

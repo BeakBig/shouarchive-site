@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive: publica apps de iOS y Android desde el Mac</title>
-  <meta name="description" content="Encadena compilación, firma, envío a las tiendas y subida de archivos en un flujo de trabajo. Las claves se quedan en el llavero de este Mac. Requiere macOS 15 o posterior · todas las funciones gratis hasta el 31 de diciembre de 2026.">
+  <meta name="description" content="Encadena compilación, firma, envío a las tiendas y subida de archivos en un flujo de trabajo. Las claves se quedan en el llavero de este Mac. Requiere macOS 15 o posterior · solo la integración con IA necesita licencia, y todas las funciones son gratis hasta el 31 de diciembre de 2026.">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -52,7 +52,7 @@
       <label class="lang-switch"><span class="visually-hidden">Idioma</span><select class="lang-select" aria-label="Idioma"><option value="../">한국어</option><option value="../en/">English</option><option value="../ja/">日本語</option><option value="../zh-Hans/">简体中文</option><option value="../zh-Hant/">繁體中文</option><option value="../es/" selected>Español</option></select></label>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span></a>
+      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Descarga gratis</span><span data-if="free_period.until">Descarga gratis</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -62,11 +62,11 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="pricing"><span data-if="free_period.until">Todas las funciones gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span></span><span data-if="!free_period.until" hidden>Prueba de <span data-price="trial_days">14</span> días sin método de pago</span><span class="muted pill__more">Ver precios</span></a>
+        <a class="pill" href="pricing"><span data-if="free_period.until">Todas las funciones gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span></span><span data-if="!free_period.until" hidden>Todo gratis salvo la integración con IA</span><span class="muted pill__more">Ver precios</span></a>
         <h1 id="hero-h">Publica apps de iOS y Android desde el Mac</h1>
         <p class="hero__lead">Encadena compilación, firma, envío a las tiendas y subida de archivos en un flujo de trabajo. Las claves se quedan en el llavero de este Mac. Funciona en macOS 15 o posterior.</p>
         <div class="btn-row">
-          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span></a>
+          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>Descarga gratis</span><span data-if="free_period.until">Descarga gratis</span></a>
           <a class="btn btn--secondary" href="#features">Ver el flujo de trabajo</a>
         </div>
         <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
@@ -254,7 +254,7 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>¿En qué Mac funciona?</h3><p>macOS 15 Sequoia o posterior. Es una app universal que funciona tanto en Apple Silicon como en Intel.</p></div>
-          <div class="faq__item"><h3>¿Cuánto cuesta?</h3><p>Compra única de <span data-price="commercial.price">US$29</span>.<span data-if="free_period.until"> Hasta el <span data-price="free_period.until">31 de diciembre de 2026</span> puedes usar todas las funciones sin licencia, incluidas la compilación de apps y la integración con IA. La subida de apps, la instalación en dispositivos y la distribución OTA y en tiendas siguen siendo gratuitas después.</span><span data-if="!free_period.until" hidden> Puedes probarla <span data-price="trial_days">14</span> días sin método de pago.</span><span data-if="early_bird.percent commercial.checkout"> El descuento de lanzamiento del <span data-price="early_bird.percent">30%</span> se aplica a la primera compra hasta el <span data-price="early_bird.until">31 de diciembre de 2026</span>; la renovación no cambia.</span></p></div>
+          <div class="faq__item"><h3>¿Cuánto cuesta?</h3><p>La licencia para la integración con IA (MCP) es una compra única de <span data-price="commercial.price">US$29</span>. Todo lo demás es gratis sin licencia (a partir de ShouArchive 1.3.3).<span data-if="free_period.until"> Hasta el <span data-price="free_period.until">31 de diciembre de 2026</span> puedes usar todas las funciones sin licencia, incluida la integración con IA.</span><span data-if="!free_period.until" hidden> Puedes probar la integración con IA <span data-price="trial_days">14</span> días sin método de pago.</span><span data-if="early_bird.percent commercial.checkout"> El descuento de lanzamiento del <span data-price="early_bird.percent">30%</span> se aplica a la primera compra hasta el <span data-price="early_bird.until">31 de diciembre de 2026</span>; la renovación no cambia.</span></p></div>
           <div class="faq__item"><h3>¿Es imprescindible una clave de la API de App Store Connect?</h3><p>No, es opcional. Hace falta para descargar o crear perfiles, registrar dispositivos y distribuir en la tienda.</p></div>
           <div class="faq__item"><h3>¿Dónde se guardan las claves y los tokens?</h3><p>En el llavero de macOS. Las herramientas de IA no pueden leer, añadir ni borrar los valores de las claves; solo reciben los resultados.</p></div>
           <div class="faq__item faq__item--desk"><h3>¿En qué idiomas está disponible?</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español: seis idiomas.</p></div>
@@ -271,7 +271,7 @@
           <h2 id="get-h">Descarga ShouArchive gratis</h2>
           <p class="t-small muted">macOS 15 Sequoia o posterior · Apple Silicon · Intel · 6 idiomas<span data-if="free_period.until"> · Todas las funciones gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span></span></p>
         </div>
-        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>Descargar · prueba de <span data-price="trial_days">14</span> días</span><span data-if="free_period.until">Descarga gratis</span></a>
+        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>Descarga gratis</span><span data-if="free_period.until">Descarga gratis</span></a>
         <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
       </div>
       <div class="get-art span-6 start-7"><img class="get-icon" src="../assets/icon-512.webp" alt="Icono de la app ShouArchive" width="512" height="512" loading="lazy" decoding="async"></div>

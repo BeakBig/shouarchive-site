@@ -70,20 +70,20 @@
       <h2 id="trial">3. Prueba</h2>
       <ul>
         <li><strong>La prueba de <span data-price="trial_days">14</span> días se inicia dentro de la app sin ningún método de pago.</strong> No se cobra nada automáticamente ni durante la prueba ni cuando termina, así que no hay ningún importe que reembolsar.</li>
-        <li>Si la prueba termina sin clave, puedes seguir usando la gestión de perfiles (incluidas la descarga, la creación y el registro de dispositivos), la inspección de artefactos, la gestión de claves de API, el historial, la subida de apps, la instalación en dispositivos, el refirmado, la distribución OTA y la publicación en tiendas; los flujos de trabajo, la compilación de apps, la cola de tareas, la biblioteca, la limpieza de IPA, la distribución directa de apps para Mac (firma con Developer ID, notarización, DMG) y la integración con IA vuelven a estar disponibles al comprar.</li>
+        <li>Si la prueba termina sin clave, solo se bloquea la integración con IA (MCP), que se vuelve a activar al comprar. Puedes seguir usando la gestión de perfiles (incluidas la descarga, la creación y el registro de dispositivos), la inspección de artefactos, la gestión de claves de API, el historial, los flujos de trabajo, la compilación de apps, la cola de tareas, la biblioteca, la limpieza de IPA, la distribución directa de apps para Mac (firma con Developer ID, notarización, DMG), la subida de apps, la instalación en dispositivos, el refirmado, la distribución OTA y la publicación en tiendas (a partir de ShouArchive 1.3.3).</li>
       </ul>
 
       <h2 id="first">4. Reembolso de la compra inicial</h2>
       <ul>
         <li><strong>Dentro de los <span data-price="commercial.refund_days">14</span> días siguientes al pago, el reembolso es íntegro.</strong> No preguntamos el motivo, aunque ya hayas usado la app.</li>
-        <li>Tras el reembolso, <strong>esa licencia se revoca, se desvinculan todos los Mac registrados y se cancela también la renovación automática de las actualizaciones (suscripción).</strong> La app queda bloqueada como al terminar la prueba (solo quedan las funciones indicadas en la sección 3). La misma clave no se puede volver a usar.</li>
+        <li>Tras el reembolso, <strong>esa licencia se revoca, se desvinculan todos los Mac registrados y se cancela también la renovación automática de las actualizaciones (suscripción).</strong> La integración con IA queda bloqueada como al terminar la prueba (las funciones indicadas en la sección 3 siguen disponibles). La misma clave no se puede volver a usar.</li>
         <li>La compra inicial incluye la licencia y 1 año de actualizaciones, así que se reembolsan las dos cosas juntas.</li>
       </ul>
 
       <h2 id="renewal">5. Reembolso de la renovación de actualizaciones</h2>
       <ul>
         <li><strong>La renovación de 1 año de actualizaciones también se reembolsa íntegramente dentro de los <span data-price="commercial.refund_days">14</span> días siguientes al pago.</strong> Da igual que se haya cobrado por la renovación automática o que la hayas renovado tú.</li>
-        <li>Tras el reembolso, <strong>solo el periodo de actualizaciones vuelve a la fecha anterior a la renovación.</strong> La licencia y los Mac registrados se mantienen y puedes seguir usando la app: las versiones publicadas dentro del periodo resultante se siguen pudiendo usar, y las publicadas después requieren volver a renovar para instalarse.</li>
+        <li>Tras el reembolso, <strong>solo el periodo de actualizaciones vuelve a la fecha anterior a la renovación.</strong> La licencia y los Mac registrados se mantienen y puedes seguir usando la app: las funciones de pago añadidas dentro del periodo resultante se siguen pudiendo usar, y las añadidas después requieren volver a renovar para activarse.</li>
         <li>Un <strong>reembolso parcial</strong>, por ejemplo solo de los impuestos, no afecta a la licencia ni al periodo de actualizaciones.</li>
       </ul>
 
@@ -116,7 +116,7 @@
       <p><strong>Anulación del cargo por la entidad emisora de la tarjeta (contracargo o chargeback)</strong> — si se presenta contra la compra inicial, la licencia se revoca (los Mac registrados se conservan, de modo que si el contracargo se revierte, la licencia se restablece automáticamente). Si se presenta contra un pago de renovación, solo el periodo de actualizaciones vuelve a la fecha anterior a la renovación y se desactiva la renovación automática. Te pedimos que primero solicites el reembolso por el procedimiento anterior: se tramita más rápido.</p>
 
       <h2 id="monthly">10. Suscripción mensual</h2>
-      <p>La suscripción mensual sale a la venta el <span data-price="monthly.from">1 de enero de 2027</span>. No es una licencia perpetua: todas las funciones funcionan solo durante el periodo pagado.</p>
+      <p>La suscripción mensual sale a la venta el <span data-price="monthly.from">1 de enero de 2027</span>. No es una licencia perpetua: las funciones de pago (integración con IA) funcionan solo durante el periodo pagado.</p>
       <ul>
         <li><strong>Los pagos de la suscripción mensual no se reembolsan.</strong> Cada mes pagado se puede usar hasta el final de ese periodo de facturación. Esto no afecta a los casos de la sección 7 ni a los reembolsos que correspondan por la ley de tu país o por la política de reembolso de Paddle (sección 2); si se reembolsa un pago, la suscripción termina en ese momento y las funciones de pago se bloquean (la clave no cambia, así que puedes volver a suscribirte).</li>
         <li data-if="monthly.presale.first_day"><strong>Las suscripciones anticipadas se reembolsan íntegramente hasta el <span data-price="monthly.presale.until">31 de diciembre de 2026</span>.</strong> Si te suscribiste antes del inicio de venta de la suscripción mensual (primeros <span data-price="monthly.presale.months">3</span> pagos de <span data-price="monthly.presale.price">US$2</span>; el primer pago cubre el primer mes tras el periodo gratuito; siguiente pago el <span data-price="monthly.presale.next_bill">1 de febrero de 2027</span>), pide el reembolso hasta el <span data-price="monthly.presale.until">31 de diciembre de 2026</span> y te devolvemos todo lo pagado (cómo pedirlo: sección 8). La suscripción termina al reembolsarse. Los pagos posteriores siguen la regla anterior.</li>

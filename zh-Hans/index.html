@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive：帮助发布 iOS · Android 应用的 Mac 应用</title>
-  <meta name="description" content="把构建 · 签名 · 提交商店 · 上传文件串成工作流，密钥保存在这台 Mac 的钥匙串中。需要 macOS 15 或更高版本 · 截至 2026年12月31日，所有功能免费。">
+  <meta name="description" content="把构建 · 签名 · 提交商店 · 上传文件串成工作流，密钥保存在这台 Mac 的钥匙串中。需要 macOS 15 或更高版本 · 只有 AI 集成需要许可证，截至 2026年12月31日所有功能免费。">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -52,7 +52,7 @@
       <label class="lang-switch"><span class="visually-hidden">语言</span><select class="lang-select" aria-label="语言"><option value="../">한국어</option><option value="../en/">English</option><option value="../ja/">日本語</option><option value="../zh-Hans/" selected>简体中文</option><option value="../zh-Hant/">繁體中文</option><option value="../es/">Español</option></select></label>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>下载 · <span data-price="trial_days">14</span> 天试用</span><span data-if="free_period.until">免费下载</span></a>
+      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>免费下载</span><span data-if="free_period.until">免费下载</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -62,11 +62,11 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="pricing"><span data-if="free_period.until">截至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免费</span><span data-if="!free_period.until" hidden>无需支付方式，试用 <span data-price="trial_days">14</span> 天</span><span class="muted pill__more">查看价格</span></a>
+        <a class="pill" href="pricing"><span data-if="free_period.until">截至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免费</span><span data-if="!free_period.until" hidden>除 AI 集成外，所有功能免费</span><span class="muted pill__more">查看价格</span></a>
         <h1 id="hero-h">帮助发布 iOS · Android 应用的 Mac 应用</h1>
         <p class="hero__lead">把构建 · 签名 · 提交商店 · 上传文件串成工作流，密钥保存在这台 Mac 的钥匙串中。适用于 macOS 15 及以上版本。</p>
         <div class="btn-row">
-          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>下载 · <span data-price="trial_days">14</span> 天试用</span><span data-if="free_period.until">免费下载</span></a>
+          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>免费下载</span><span data-if="free_period.until">免费下载</span></a>
           <a class="btn btn--secondary" href="#features">查看工作流</a>
         </div>
         <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 应用。请在 Mac 上打开本页面下载。</p>
@@ -254,7 +254,7 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>可以在哪些 Mac 上使用？</h3><p>需要 macOS 15 Sequoia 或更高版本。这是同时支持 Apple Silicon 和 Intel 的通用应用。</p></div>
-          <div class="faq__item"><h3>多少钱？</h3><p>一次购买 <span data-price="commercial.price">US$29</span>。<span data-if="free_period.until"> 截至 <span data-price="free_period.until">2026年12月31日</span>，无需许可证即可使用应用构建、AI 集成在内的所有功能。之后上传、设备安装、OTA 分发和商店分发也无需许可证。</span><span data-if="!free_period.until" hidden> 无需支付方式，可试用 <span data-price="trial_days">14</span> 天。</span><span data-if="early_bird.percent commercial.checkout"> 早鸟优惠 <span data-price="early_bird.percent">30%</span> 折扣适用于截至 <span data-price="early_bird.until">2026年12月31日</span> 的首次购买，续订价格不变。</span></p></div>
+          <div class="faq__item"><h3>多少钱？</h3><p>使用 AI 集成（MCP）的许可证为一次购买 <span data-price="commercial.price">US$29</span>。其他功能无需许可证即可免费使用（从 ShouArchive 1.3.3 起）。<span data-if="free_period.until"> 截至 <span data-price="free_period.until">2026年12月31日</span>，包括 AI 集成在内的所有功能无需许可证即可使用。</span><span data-if="!free_period.until" hidden> AI 集成无需支付方式，可试用 <span data-price="trial_days">14</span> 天。</span><span data-if="early_bird.percent commercial.checkout"> 早鸟优惠 <span data-price="early_bird.percent">30%</span> 折扣适用于截至 <span data-price="early_bird.until">2026年12月31日</span> 的首次购买，续订价格不变。</span></p></div>
           <div class="faq__item"><h3>一定要有 App Store Connect API 密钥吗？</h3><p>不是必须的。下载 · 创建描述文件、注册设备和商店分发时才需要。</p></div>
           <div class="faq__item"><h3>密钥和令牌存放在哪里？</h3><p>保存在 macOS 钥匙串中。AI 工具不能读取、写入或删除密钥的值，只能拿到结果。</p></div>
           <div class="faq__item faq__item--desk"><h3>支持哪些语言？</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español，共 6 种语言。</p></div>
@@ -271,7 +271,7 @@
           <h2 id="get-h">免费下载 ShouArchive</h2>
           <p class="t-small muted">macOS 15 Sequoia 或更高版本 · Apple Silicon · Intel · 共 6 种语言<span data-if="free_period.until"> · 截至 <span data-price="free_period.until">2026年12月31日</span>，所有功能免费</span></p>
         </div>
-        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>下载 · <span data-price="trial_days">14</span> 天试用</span><span data-if="free_period.until">免费下载</span></a>
+        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>免费下载</span><span data-if="free_period.until">免费下载</span></a>
         <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 应用。请在 Mac 上打开本页面下载。</p>
       </div>
       <div class="get-art span-6 start-7"><img class="get-icon" src="../assets/icon-512.webp" alt="ShouArchive 应用图标" width="512" height="512" loading="lazy" decoding="async"></div>

@@ -70,20 +70,20 @@
       <h2 id="trial">3. Trial</h2>
       <ul>
         <li><strong>The <span data-price="trial_days">14</span>-day trial starts inside the app with no payment method.</strong> Nothing is charged automatically during or after the trial, so there is nothing to refund.</li>
-        <li>If the trial ends without a key, profile management (including download, creation and device registration), file inspection, API key management, history, app upload, device installation, re-signing, OTA distribution and store publishing keep working; workflows, app build, job queue, library, IPA cleanup, direct distribution of Mac apps (Developer ID signing, notarization, DMG) and AI integration open up again once you buy.</li>
+        <li>If the trial ends without a key, only AI integration (MCP) locks, and it opens up again once you buy. Profile management (including download, creation and device registration), file inspection, API key management, history, workflows, app build, job queue, library, IPA cleanup, direct distribution of Mac apps (Developer ID signing, notarization, DMG), app upload, device installation, re-signing, OTA distribution and store publishing keep working (from ShouArchive 1.3.3).</li>
       </ul>
 
       <h2 id="first">4. Refunds for the first purchase</h2>
       <ul>
         <li><strong>Within <span data-price="commercial.refund_days">14</span> days of payment, we refund in full.</strong> No reason is asked. It's fine if you have already used the app.</li>
-        <li>Once refunded, <strong>the license is revoked, every registered Mac is deactivated, and automatic update renewal (the subscription) is cancelled.</strong> The app locks as if the trial had ended (only the features listed in Section 3 remain). The same key cannot be used again.</li>
+        <li>Once refunded, <strong>the license is revoked, every registered Mac is deactivated, and automatic update renewal (the subscription) is cancelled.</strong> AI integration locks as if the trial had ended (the features listed in Section 3 keep working). The same key cannot be used again.</li>
         <li>The first purchase includes both the license and 1 year of updates, so both are refunded together.</li>
       </ul>
 
       <h2 id="renewal">5. Refunds for update renewals</h2>
       <ul>
         <li><strong>A 1-year update renewal is also refunded in full within <span data-price="commercial.refund_days">14</span> days of payment.</strong> This applies the same way to automatic and manual renewals.</li>
-        <li>Once refunded, <strong>only your update period moves back to the date before the renewal.</strong> Your license and registered Macs stay and the app keeps working — versions released within the restored period remain usable, and versions released after it require renewing again before they can be installed.</li>
+        <li>Once refunded, <strong>only your update period moves back to the date before the renewal.</strong> Your license and registered Macs stay and the app keeps working — paid features added within the restored period remain usable, and paid features added after it require renewing again to unlock.</li>
         <li>A <strong>partial refund</strong>, such as a refund of tax only, does not affect your license or update period.</li>
       </ul>
 
@@ -116,7 +116,7 @@
       <p><strong>Chargebacks (asking your card issuer to cancel the payment)</strong> — a chargeback on the first purchase revokes the license (registered Macs remain, so if the chargeback is reversed the license is restored automatically). A chargeback on a renewal payment only moves the update period back to before the renewal and turns off auto-renewal. Please request a refund the way described above first — it is processed faster.</p>
 
       <h2 id="monthly">10. Monthly subscription</h2>
-      <p>The monthly subscription goes on sale on <span data-price="monthly.from">January 1, 2027</span>. It is not a perpetual license: every feature works only for the period you’ve paid for.</p>
+      <p>The monthly subscription goes on sale on <span data-price="monthly.from">January 1, 2027</span>. It is not a perpetual license: paid features (AI integration) work only for the period you’ve paid for.</p>
       <ul>
         <li><strong>Monthly subscription payments are not refunded.</strong> A month you’ve paid for stays usable until the end of that billing period. This does not affect the cases in Section 7, or refunds made under the law of your country or Paddle’s refund policy (Section 2) — if a payment is refunded, the subscription ends at that point and paid features lock (the key stays the same, so you can subscribe again).</li>
         <li data-if="monthly.presale.first_day"><strong>Early subscriptions are fully refundable until <span data-price="monthly.presale.until">December 31, 2026</span>.</strong> If you subscribed before the monthly plan’s regular start (first <span data-price="monthly.presale.months">3</span> payments at <span data-price="monthly.presale.price">US$2</span>; the first payment covers the first month after the free period; next payment on <span data-price="monthly.presale.next_bill">February 1, 2027</span>), request a refund by <span data-price="monthly.presale.until">December 31, 2026</span> and we refund everything you paid (how to request: Section 8). The subscription ends when it is refunded. Later payments follow the rule above.</li>

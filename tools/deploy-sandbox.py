@@ -112,7 +112,8 @@ def main():
         sys.exit('node_modules 가 없습니다 — 저장소 루트에서 npm install 을 먼저 실행하세요')
     os.symlink(os.path.join(ROOT, 'node_modules'), os.path.join(out, 'node_modules'))
 
-    run([sys.executable, '-B', os.path.join(out, 'tools', 'check-site.py')], out,
+    # 시험용이라 공개 전에 채울 값(시행일 · 운영 가격 id)은 경고로만 본다
+    run([sys.executable, '-B', os.path.join(out, 'tools', 'check-site.py'), '--dev'], out,
         env=dict(os.environ, SKIP_CHAT_CONTEXT_CHECK='1'))
 
     if dry:

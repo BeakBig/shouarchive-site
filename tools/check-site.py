@@ -2,7 +2,8 @@
 """사이트를 훑어보는 점검 스크립트. 페이지를 고친 뒤 실행하세요.
 
 ```bash
-python3 tools/check-site.py
+python3 tools/check-site.py         # 배포용 — 공개하면 안 되는 것이 남아 있으면 실패
+python3 tools/check-site.py --dev   # 개발 중 — 그것들은 경고로만 알린다 (공개 전에 채울 값이 아직 없을 때)
 ```
 
 확인하는 것
@@ -22,6 +23,10 @@ python3 tools/check-site.py
   7. 25 MiB 를 넘는 파일이 없는가 (Workers 정적 파일 한도 · README 「주의」 절)
   8. 인라인 <script> 가 없는가 — 루트 _headers 의 CSP(script-src 'self')가 막습니다. 스크립트는 assets/ 파일로만
   9. 루트 _headers · 404.html 이 있고 .assetsignore 가 _headers 를 빼지 않는가
+
+공개하면 안 되는 것 (기본은 문제 · 종료 코드 1, `--dev` 면 경고)
+  - 채우지 않은 자리 표시(class="placeholder" — 「[공개일]」 등)가 페이지에 남아 있다
+  - 운영(production) 영구 라이선스 가격 id 가 비었거나 잘못됐다 — 영구 라이선스를 살 수 없다
 
 경고(종료 코드를 바꾸지 않음)
   - pricing.json 의 paddle.environment 가 sandbox 이거나 client_token 이 test_ 로 시작하면 — 공개 결제 페이지가
@@ -57,6 +62,10 @@ MIXED_OK = {  # 언어마다 허용하지 않는 문자 체계 — 한자를 쓰
 }
 LANG_NAMES = ['한국어', 'English', '日本語', '简体中文', '繁體中文', 'Español', 'Korean', 'Chinese', 'Japonese', 'Spanish', '한국어']
 
+DEV = '--dev' in sys.argv[1:]  # 개발 중 확인 — 공개 전에 채울 값은 경고로만
+if set(sys.argv[1:]) - {'--dev'}:
+    sys.exit('쓰는 법: python3 tools/check-site.py [--dev]')
+
 problems = []
 warnings = []
 
@@ -65,6 +74,10 @@ def report(kind, path, detail):
 
 def warn(kind, path, detail):
     warnings.append(f'[{kind}] {path} — {detail}')
+
+def report_release(kind, path, detail):
+    """공개하면 안 되는 것 — 배포용 확인에서는 문제, --dev 에서는 경고"""
+    (warn if DEV else report)(kind, path, detail)
 
 def path_for(lang, page):
     return os.path.join(ROOT, page if lang == 'ko' else f'{lang}/{page}')
@@ -446,13 +459,38 @@ def check_sandbox_warning():
              '출시 전에 production 토큰으로 바꾸고 서버의 샌드박스 라이선스 · 결제 · Mac 기록을 정리할 것 — README 「출시 체크리스트」')
 
 def check_perpetual_price():
-    """쓰는 묶음에 영구 라이선스 가격 id(price_perpetual)가 비었거나 월 구독과 같으면 경고 — 구매 페이지가 결제를 열지 않는다."""
+    """영구 라이선스 가격 id(price_perpetual)가 비었거나 다른 가격과 같으면 구매 페이지가 결제를 열지 않는다 — 운영과 지금 쓰는 묶음을 본다."""
     paddle = json.load(open(os.path.join(ROOT, 'tools', 'pricing.json'), encoding='utf-8')).get('paddle') or {}
-    active = paddle.get(paddle.get('environment')) or {}
-    price = active.get('price_perpetual')
-    if paddle.get('checkout_open') and (not price or price == active.get('price_monthly')):
-        warn('결제', 'tools/pricing.json', 'paddle.%s.price_perpetual 이 비어 있거나 월 구독 가격과 같습니다 — 영구 라이선스를 살 수 없습니다. '
-             'Paddle 에서 US$29 1회 가격을 만들고 라이선스 서버와 같은 id 를 넣을 것 — README 「1.3.3 공개 때 함께 할 일」' % paddle.get('environment'))
+    if not paddle.get('checkout_open'):
+        return
+    sandbox_price = (paddle.get('sandbox') or {}).get('price_perpetual')
+    for name in sorted({'production', paddle.get('environment') or 'production'}):
+        bundle = paddle.get(name) or {}
+        price = str(bundle.get('price_perpetual') or '').strip()
+        if not price:
+            why = '이 비어 있습니다'
+        elif not re.fullmatch(r'pri_[0-9a-z]+', price):
+            why = '이 Paddle 가격 id(pri_…) 모양이 아닙니다'
+        elif price == bundle.get('price_monthly'):
+            why = '이 월 구독 가격과 같습니다'
+        elif name == 'production' and price == sandbox_price:
+            why = '이 sandbox 가격과 같습니다'
+        else:
+            continue
+        report_release('결제', 'tools/pricing.json', f'paddle.{name}.price_perpetual {why} — 영구 라이선스를 살 수 없습니다. '
+                       'Paddle 에서 US$29 1회 가격을 만들고 라이선스 서버와 같은 id 를 넣을 것 — README 「1.3.3 공개 때 함께 할 일」')
+
+def check_placeholders():
+    """채우지 않은 자리 표시(「[공개일]」 등)가 남은 페이지 — 그대로 공개하면 주황색 글자가 방문자에게 보인다."""
+    for lang in LANGS:
+        for page in PAGES:
+            path = path_for(lang, page)
+            if not os.path.exists(path):
+                continue
+            found = re.findall(r'<[a-z0-9]+[^>]*class="[^"]*\bplaceholder\b[^"]*"[^>]*>([^<]*)', open(path, encoding='utf-8').read())
+            if found:
+                report_release('자리 표시', os.path.relpath(path, ROOT), f'채우지 않은 자리 {len(found)}곳: {" · ".join(dict.fromkeys(found))} '
+                               '— tools/pricing.json 의 값을 채우고 fill-pricing.py')
 
 def check_release_notes(feed):
     """news.json 의 ShouArchive 업데이트 내역이 변경 사항 페이지(6개 언어)와 같은지 — 원본은 changelog.html, 맞추기는 tools/sync-releases.py"""
@@ -553,6 +591,7 @@ check_sizes()
 check_deploy_files()
 check_sandbox_warning()
 check_perpetual_price()
+check_placeholders()
 check_news()
 
 for line in warnings:

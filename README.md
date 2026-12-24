@@ -37,7 +37,7 @@ ShouArchive(macOS) 의 소개 · 지원 · 개인정보 처리방침 페이지�
 | `tools/localize-nav.py` | 모든 페이지의 6개 언어 전환 메뉴 · 헤더 · 푸터 링크 · `canonical` · `hreflang`(절대 주소, 확장자 없음) 을 다시 맞추고 `assets/nav.js` 를 넣는 스크립트 (페이지를 고치거나 언어를 더하면 다시 실행) |
 | `tools/pricing.json` · `tools/fill-pricing.py` | 가격 · 링크 · Paddle 공개 설정 · 판매자 정보 · 방문 통계 토큰(`analytics.cf_beacon_token` — Cloudflare Web Analytics, 쿠키 없음. 비컨은 `localize-nav.py` 가 토큰이 있을 때만 넣는다 · 2026-10-21)의 유일한 출처와, 그 값을 페이지에 넣는 스크립트 |
 | `tools/mail-links.py` | 모든 페이지의 support 메일 링크에 제목 「[ShouArchive][<페이지 코드>] <제목>」(제목이 없으면 언어별 「문의」 — 앱의 문의 메일 `[ShouArchive][이슈] …` 과 같은 모양)과 본문 맨 아래 「보낸 페이지: 주소 (코드)」 를 붙이는 스크립트. 페이지 코드(언어 무관, 메일 필터가 쓴다): `W-HOME` 홈 · `W-PRICE` 가격 · `W-DL` 다운로드 · `W-SUP` 지원 · `W-PRIV` 개인정보 · `W-TERMS` 약관 · `W-REFUND` 환불 · `W-BUY` 구매 · `W-ACT` 앱에서 등록 · `W-KEY` 키 다시 받기 · `W-ROTATE` 키 바꾸기 · `W-ERASE` 개인정보 삭제 · `W-BILL` 결제 수단 바꾸기 · `W-LOG` 변경 사항 · `W-404` 없는 페이지. 메일 링크를 더하거나 페이지를 고치면 다시 실행(여러 번 돌려도 같다) |
-| `tools/check-site.py` | 사이트 전체 점검 — 6개 언어 × 14개 페이지 구조 · 링크(확장자 없는 주소) · 번역 누락 · 가격 키 · Paddle 설정 · 인라인 스크립트(CSP) · `_headers` · `404.html` · 25 MiB 한도. `paddle.*` 가 샌드박스면 **경고**(종료 코드는 그대로) |
+| `tools/check-site.py` | 사이트 전체 점검 — 6개 언어 × 14개 페이지 구조 · 링크(확장자 없는 주소) · 번역 누락 · 가격 키 · Paddle 설정 · 인라인 스크립트(CSP) · `_headers` · `404.html` · 25 MiB 한도. `paddle.*` 가 샌드박스면 **경고**(종료 코드는 그대로). 채우지 않은 자리 표시(「[공개일]」 등) · 비어 있는 운영 `price_perpetual` 은 **실패** — 개발 중에는 `--dev` 를 붙이면 경고로만 알린다 |
 
 ShouArchive 는 이 사이트에서만 판매합니다 (2026-10-15 결정 — Mac App Store 판은 출시하지 않고 제출을 거둬들임). 그래서 `pricing.json` 에는 `appstore.*` 키가 없고, 6개 언어 페이지 모두 `commercial.*` · `seller.*` 키만 씁니다(`fill-pricing.py` 가 없는 키를 만나면 코드 1 로 알립니다).
 
@@ -143,7 +143,7 @@ python3 tools/fill-pricing.py   # pricing.json → 모든 언어 페이지
 python3 tools/localize-nav.py    # 언어 전환 · 헤더 · 푸터 · canonical · hreflang 다시 맞추기
 python3 tools/mail-links.py      # support 메일 링크에 페이지 코드 · 「보낸 페이지」 줄
 python3 tools/sync-releases.py   # 변경 사항 페이지 → news.json 의 ShouArchive 업데이트 내역
-python3 tools/check-site.py      # 6개 언어 × 14개 페이지 구조 · 링크 · 번역 · CSP · 용량 점검
+python3 tools/check-site.py      # 6개 언어 × 14개 페이지 구조 · 링크 · 번역 · CSP · 용량 점검 (공개 전에 채울 값이 아직 없으면 --dev)
 ```
 
 페이지에 쓰는 표시 다섯 가지:
@@ -375,12 +375,19 @@ python3 tools/deploy-sandbox.py --dry-run  # 만들기만
 
 이 브랜치(`feature/free-tier-site`)의 글은 앱 1.3.3 이 지금 앱(1.3.2)보다 넓힌 무료 범위 — 키가 없으면 **AI 연동(MCP)이 잠기고 CI/CD 자동 실행은 하루 5번까지** — 와 갱신 없는 US$29 한 번 구매를 적은 것이라, **앱 1.3.3 을 공개하는 날 함께** `deploy` 에 합친다. 먼저 나가면 1.3.2 와 맞지 않는다.
 
-0. **새 가격 id** — Paddle(sandbox · production)에 영구 라이선스 US$29 1회 가격을 만들고(값은 라이선스 서버 README 「영구 price 만들기」), 라이선스 서버 `SANDBOX_PRICE_PERPETUAL` · `PRODUCTION_PRICE_PERPETUAL` 과 이 저장소 `tools/pricing.json` 의 `paddle.sandbox.price_perpetual` · `paddle.production.price_perpetual` 에 **같은 id** 를 넣고 `python3 tools/fill-pricing.py`. 비어 있으면 구매 페이지가 결제를 열지 않는다(check-site 가 경고). 예전 가격(US$14 + 매년 US$15)은 이 사이트를 배포한 뒤 보관(archive)한다 — 그전 사이트의 예비 길이 그 가격을 직접 연다. **sandbox 는 만들어 두 저장소에 넣었다(2026-12-25) — production 만 남았다.**
+**결제 순서 — 이 차례를 지킨다.** 서버가 먼저, 사이트는 앱과 같은 날이다.
+1. **Paddle 새 가격** — 운영(production)에 영구 라이선스 US$29 · 1회 · 수량 1 가격을 만든다(값은 라이선스 서버 README 「영구 price 만들기」). sandbox 는 만들어 두 저장소에 넣었다(2026-12-25).
+2. **가격 id 를 채운 서버 배포** — 같은 id 를 라이선스 서버 `PRODUCTION_PRICE_PERPETUAL`(두 자리)과 이 저장소 `tools/pricing.json` 의 `paddle.production.price_perpetual` 에 넣고(여기는 `python3 tools/fill-pricing.py`), 서버 저장소에서 `npm run check:price -- production` 이 통과한 뒤 서버를 배포한다. **id 가 빈 채로 서버를 배포하지 않는다** — 서버가 거래를 못 만들면 지금 공개된 사이트가 예비 길로 예전 조합(US$14 + 매년 US$15)의 결제를 연다.
+3. **결제창 확인** — 공개된 사이트의 구매 단추로 결제창을 열어 **US$20.30(얼리버드 30%) · 항목 하나 · 반복 결제 없음**인지 본다(결제하지 않는다). 운영 얼리버드 할인은 적용 가격 제한(`restrict_to`)이 없고 2027-01-02 00:00 UTC 까지라 새 가격에도 붙는다(2026-12-25 확인). 얼리버드가 끝난 뒤(2027-01-01 부터)라면 US$29 다.
+4. **예전 가격 보관** — 3 이 맞으면 US$14 · US$15 가격을 Paddle 에서 보관(archive)한다. 예비 길이 예전 조합을 더 열지 못한다. 서버의 `*_PRICE_LICENSE` · `*_PRICE_UPDATES` 값은 지우지 않는다(이미 있는 결제 · 구독을 알아보고 남은 업데이트 구독을 해지하는 데 쓴다).
+5. **사이트** — 앱 1.3.3 을 공개하는 날 `deploy` 에 합친다. 그 전에 아래를 끝낸다.
+
+**사이트를 합치기 전에**
 1. **시행일** — `tools/pricing.json` 의 `legal.terms_effective` · `legal.privacy_effective` 에 공개하는 날을 언어별로 넣고(`free_period` 와 같은 꼴, ja 는 띄어 씀) `python3 tools/fill-pricing.py` 를 돌린다. 지금은 `null` 이라 아래 자리에 주황색 「[공개일]」(언어별)이 보인다 — 6개 언어 모두:
    - `terms.html` · `refund.html` — 머리(「시행일 …」)와 바닥 `meta` 줄 (약관 1 · 3.2 · 4.3 · 4.5 · 11항, 환불 3 · 4 · 5 · 10항 바뀜)
-   - `privacy.html` — 머리, 16항 「… 판에서 바뀐 점」 새 줄(12항 「거부 방법과 결과」를 바꾼 것), 바닥 `meta` 줄
+   - `privacy.html` — 머리, 16항 「… 판에서 바뀐 점」 새 줄, 바닥 `meta` 줄
    - 넣은 뒤 `grep -rn 'data-price="legal\.' --include=*.html . | grep placeholder` 가 아무것도 내지 않아야 한다.
 2. **변경 사항 · 업데이트 내역** — `changelog.html`(6개 언어)에 1.3.3 「무료 범위 넓힘 · CI/CD 자동 실행 하루 5번(라이선스가 있으면 제한 없음) · 업데이트 갱신 없앰 · 올리기 · 설치… 창」을 적고 `python3 tools/sync-releases.py`.
 3. **물어보기 지식** — `chat-knowledge/` 의 `based-on: 1.3.2` 를 1.3.3 으로, `python3 tools/sync-chat-knowledge.py --ref 1.3.3`, `python3 tools/build-chat-context.py`.
-4. **검사** — `python3 tools/check-site.py`, `python3 tools/build-chat-context.py --check`.
+4. **검사** — `python3 tools/check-site.py`(`--dev` 없이 — 「[공개일]」 · 빈 가격 id 가 남아 있으면 실패한다), `python3 tools/build-chat-context.py --check`.
 5. **약관 변경 알림** — 1.3.3 업데이트 내역(앱 · `changelog.html`)과 홈페이지 변경 사항에 적는다. 판매된 라이선스가 없어 메일 · 환불 안내 없음(사용자 2026-12-25).

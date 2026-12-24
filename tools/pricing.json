@@ -76,7 +76,7 @@
     "license_api": "https://license.beakbig.com",
     "sandbox": {
       "client_token": "test_928a76416bd3a848b5a28307512",
-      "price_perpetual": "",
+      "price_perpetual": "pri_01mamcdq6804ep77vn77aq8a1v",
       "price_monthly": "pri_01m6d0ecky46pgvd76rjeh4s3j",
       "early_bird_discount": "dsc_01m66023cv9wkx0vp4jpgp7pcg"
     },

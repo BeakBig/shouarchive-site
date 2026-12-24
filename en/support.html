@@ -100,7 +100,7 @@
 
         <details>
           <summary>Where is the API key stored, and where is it sent?</summary>
-          <p>The <code>.p8</code> file stays wherever you keep it; the app only remembers a reference to it (a security-scoped bookmark). Request tokens are signed on your Mac, and the key itself is never sent anywhere — the app talks only to Apple's App Store Connect API (<code>api.appstoreconnect.apple.com</code>). Removing a key in the app does not delete the <code>.p8</code> file.</p>
+          <p>The <code>.p8</code> file stays wherever you keep it; the app only remembers a reference to it (a security-scoped bookmark). Request tokens are signed on your Mac, and the key itself is never sent anywhere — only the signed token goes to Apple's App Store Connect API (<code>api.appstoreconnect.apple.com</code>). Removing a key in the app does not delete the <code>.p8</code> file.</p>
         </details>
 
         <details>
@@ -122,7 +122,7 @@
 
         <details>
           <summary>Does inspecting a file change it or upload it?</summary>
-          <p>No. The file is <strong>read only</strong>: the original is never modified, no result file is written next to it, and nothing is sent to any server. Results are shown in the app window only.</p>
+          <p>No. The file is <strong>read only</strong>: the original is never modified, no result file is written next to it, and nothing is sent to any server. Results are shown in the app window only. Only when you press “Look Up” for libraries are values such as the names and versions of the libraries you selected sent to public repositories, OSV and similar services (Privacy Policy, Section 3).</p>
         </details>
 
         <details>

@@ -51,7 +51,7 @@
   <section class="doc">
     <div class="wrap">
       <div class="note">
-        <p><strong>摘要。</strong>应用没有跟踪 · 广告 · 账户，也不内置分析 SDK。从 1.2.0 起，应用每天只发送一次无法识别个人的<strong>使用汇总</strong>（当天是否打开过应用，以及之前几天打开过的界面和各功能的使用次数）（第 5 项）。从 1.3.2 起可在设置 › 通用中关闭。本网站只使用不用 Cookie 的访问统计（Cloudflare Web Analytics — 不识别个人的汇总数据）（第 6 项）。网站的“提问”（AI 助手 ShouBill）在使用前会征求同意，使用后问题会发送到 Anthropic 的 Claude API，并且为防止滥用，Cloudflare Turnstile 会确认您是真人（第 6 项）。检查的文件只在 Mac 上读取。App Store Connect · Google Play 功能使用你亲自登记的密钥直接连接 Apple · Google。开启 AI 集成后，只会把你所连接的 AI 工具调用的功能的结果交给该工具（第 3 项）。发送给销售者的只有验证许可证时的<strong>许可证密钥 · 设备标识值 · Mac 型号 · 应用版本</strong>、注册、重新获取、更换密钥或删除记录时的购买邮箱地址（第 5 项）、作为记录商户处理支付的 <strong>Paddle</strong> 转交的购买信息（第 7 项），以及您通过咨询邮件直接发来的内容（第 17 项）。</p>
+        <p><strong>摘要。</strong>应用没有跟踪 · 广告 · 账户，也不内置分析 SDK。从 1.2.0 起，应用每天只发送一次无法识别个人的<strong>使用汇总</strong>（当天是否打开过应用，以及之前几天打开过的界面和各功能的使用次数）（第 5 项）。从 1.3.2 起可在设置 › 通用中关闭。本网站只使用不用 Cookie 的访问统计（Cloudflare Web Analytics — 不识别个人的汇总数据）（第 6 项）。网站的“提问”（AI 助手 ShouBill）在使用前会征求同意，使用后问题会发送到 Anthropic 的 Claude API，并且为防止滥用，Cloudflare Turnstile 会确认您是真人（第 6 项）。检查的文件只在 Mac 上读取。App Store Connect · Google Play 功能使用你亲自登记的密钥直接连接 Apple · Google。库的“检查最新版本”以及许可证 · 漏洞等查询，会把库的名称 · 版本等值直接发送到公共仓库和 OSV 等（第 3 项）。开启 AI 集成后，只会把你所连接的 AI 工具调用的功能的结果交给该工具（第 3 项）。发送给销售者的只有验证许可证时的<strong>许可证密钥 · 设备标识值 · Mac 型号 · 应用版本</strong>、注册、重新获取、更换密钥或删除记录时的购买邮箱地址（第 5 项）、作为记录商户处理支付的 <strong>Paddle</strong> 转交的购买信息（第 7 项），以及您通过咨询邮件直接发来的内容（第 17 项）。</p>
       </div>
 
       <h2>1. 不收集的信息</h2>
@@ -67,13 +67,15 @@
       <p>产物检查和描述文件管理所处理的文件（IPA · APK · AAB · <code>.mobileprovision</code>）只在你的 Mac 上读取。文件内容以及由此得出的信息（Bundle ID · 签名证书 · 权限列表等）只显示在应用窗口中，不会传输到任何地方。产物检查不会修改原文件。通过构建 · 导出生成的文件只保存在你选择的文件夹中。</p>
 
       <h2>3. 网络使用</h2>
-      <p>应用只在以下情况下连接网络。发往 Apple · Google 的请求不经过销售者的服务器，直接从你的 Mac 发出。</p>
+      <p>应用只在以下情况下连接网络。发往 Apple · Google 以及库的仓库 · 查询服务的请求不经过销售者的服务器，直接从你的 Mac 发出。</p>
       <table>
         <thead><tr><th>功能</th><th>连接的地方</th><th>发送的内容</th></tr></thead>
         <tbody>
           <tr><td>描述文件列表 · 下载 · 创建 · 续期，设备列表 · 注册，App Store 商店分发</td><td>Apple App Store Connect API（<code>api.appstoreconnect.apple.com</code>）</td><td>由应用签名的身份验证令牌，以及你选择或输入的值（描述文件类型 · Bundle ID · 证书 · 设备名称 · UDID · 商店信息 · 截图等）</td></tr>
           <tr><td>Google Play 上传 · 商店分发</td><td>Google Play Developer API（<code>androidpublisher.googleapis.com</code> · <code>oauth2.googleapis.com</code>）</td><td>用服务账号密钥签名的身份验证请求，以及你选择的 AAB · APK · 商店信息 · 截图</td></tr>
           <tr><td>构建 · 上传应用 · 设备安装</td><td>Apple · Google 的开发工具（<code>xcodebuild</code> · <code>gradle</code> 等）所连接的地方</td><td>这些工具按各自的方式通信。下载依赖项的仓库（Maven 等）也包括在内</td></tr>
+          <tr><td>库的“检查最新版本”（库界面）</td><td>Swift Package 的 Git 仓库 · Google Maven（<code>dl.google.com</code>）· Maven Central（<code>repo1.maven.org</code>）· Gradle Plugin Portal（<code>plugins.gradle.org</code>）</td><td>Gradle 库 · 插件发送组和名称。Swift Package 则使用这台 Mac 的 Git · SSH 设置读取该仓库的标签列表。按下“检查最新版本”时连接；另外，如果中断的网络恢复时库界面处于打开状态，尚未检查到的项目会自动检查。</td></tr>
+          <tr><td>库的许可证 · 漏洞 · 最新版本 · 依赖项查询（从 1.3.3 起 — 产物检查（Android）· 库界面 · AI 集成）</td><td>Google Maven（<code>dl.google.com</code>）· Maven Central（<code>repo1.maven.org</code>）· OSV（<code>api.osv.dev</code>）· GitHub（<code>api.github.com</code>）· CocoaPods（<code>cdn.cocoapods.org</code> → <code>cdn.jsdelivr.net</code>）</td><td>向 Google Maven · Maven Central 发送库的组 · 名称 · 版本，向 OSV 发送名称 · 版本（Swift Package 还包括提交号）和漏洞编号。向 GitHub 发送仓库名称 · 提交号，向 CocoaPods 发送 pod 名称 · 版本，这两项仅在这台 Mac 上没有许可证文件时发送。不发送应用名称 · 项目 · 文件 · 电子邮件 · 许可证密钥。请求头中只放入仅含应用名称的 User-Agent；由于连接的特性，各服务器能看到 IP 地址。<strong>如果你自己选中了公司内部 · 私有仓库的库，其名称也可能被发送</strong>，界面会提示你排除它们后再查询。仅当你选中库并按下“查询”时，或在 AI 集成中开启“允许执行请求”并在批准窗口中批准时（若已将该工具设为“无需批准即执行”则不弹出窗口）才会发送，不会自动查询。</td></tr>
           <tr><td>许可证激活 · 验证 · 解除，已注册 Mac 列表，重新获取密钥 · 更换密钥，开始支付 · 管理付款链接，免费期查询，使用汇总（1.2.0 起）</td><td>销售者的许可证服务器</td><td>第 5 项</td></tr>
           <tr><td>检查更新 · 下载安装文件</td><td>销售者发布的更新列表（<code>shouarchive.beakbig.com</code>） · 安装文件（<code>download.beakbig.com</code>，Cloudflare R2）</td><td>普通的网页请求（包含应用名称 · 版本的 User-Agent）。只接收更新列表，不发送其他值。下载安装文件时，IP 地址和 User-Agent 会为传送文件而由 Cloudflare 处理。应用会在第二次启动时询问是否开启自动检查；开启后会在启动应用时以及每天检查一次更新列表。可在 设置 › 通用 中关闭。</td></tr>
           <tr><td>获取资讯</td><td>销售者发布的资讯列表（<code>shouarchive.beakbig.com</code>）</td><td>普通的网页请求（包含应用名称 · 版本的 User-Agent）。只接收资讯列表，不发送其他值。在打开应用和打开“资讯”标签页时（每 6 小时最多一次）以及点按刷新时获取。可在 设置 › 通用 中关闭自动获取。</td></tr>
@@ -88,7 +90,7 @@
       <p>在 工具 › MCP 中允许连接后（默认关闭），你在这台 Mac 上使用的 AI 工具（Claude Code · Cursor 等）会运行 ShouArchive，并在同一台 Mac 内与其交互。ShouArchive 不会直接向任何 AI 服务发送内容。</p>
       <ul>
         <li>交给 AI 工具的只有该工具所调用功能的结果（描述文件列表 · 产物检查结果 · App Store Connect · Google Play 状态等）。API 密钥正文 · 密钥文件路径 · Issuer ID 不会交出。AI 工具如何处理收到的结果（是否发送到 AI 服务等），遵循你所使用的 AI 工具 · 服务的政策。</li>
-        <li>执行请求（重新创建描述文件 · 更改商店信息 · 提交审核等）仅在开启“允许执行请求”时才会发送，且只发送你在 ShouArchive 批准窗口中逐条请求批准的内容，或你为某个工具设为“无需批准即执行”的内容，发往上表中的 Apple · Google API。</li>
+        <li>执行请求（重新创建描述文件 · 更改商店信息 · 提交审核等）仅在开启“允许执行请求”时才会发送，且只发送你在 ShouArchive 批准窗口中逐条请求批准的内容，或你为某个工具设为“无需批准即执行”的内容，发往上表中的 Apple · Google API（库查询则发往上表中的仓库 · OSV 等）。</li>
         <li>在“安装到 AI 工具”中点按“安装”或“移除”，只会在该 AI 工具的设置文件（例如 Claude 桌面版、Cursor 的 mcpServers）中加入或删去 ShouArchive 条目，并在更改前把原文件备份到同一文件夹。Claude Code 则通过 Claude Code 的命令（claude mcp）加入和移除。这些操作只在这台 Mac 内进行，不会发送到任何地方。</li>
       </ul>
 
@@ -103,6 +105,7 @@
         <li><code>.p8</code> 文件和构建产物等你自己放置的文件，应用不会删除。</li>
         <li>产物检查的记录（已检查文件的路径、应用信息、结果、备注）以及构建时读取的 Swift 编译设置仅保存在这台 Mac 上。检查记录可在“检查记录”中清除。</li>
         <li>在作为使用汇总发送之前暂存的值（最近 8 天内按日期记录的已打开界面名称和各功能次数）只保存在这台 Mac 上，已发送日期的值会被删除。</li>
+        <li>库的许可证 · 漏洞等查询结果（库的名称 · 版本和结果）只保存在这台 Mac 的 <code>~/Library/Application Support/ShouArchive/library-insight.json</code> 中。不包含应用名称、项目名称和文件路径。</li>
       </ul>
 
       <h2>5. 许可证验证 — 发送的信息</h2>
@@ -173,7 +176,7 @@
       <p>除此之外，没有其他通过网络通信的第三方 SDK。</p>
 
       <h2>9. 共享与出售</h2>
-      <p>销售者共享个人信息的对象只有第 6 项所述的许可证服务器（Cloudflare）· 密钥发送服务（Resend）· “提问”回答（Anthropic · Cloudflare Turnstile）和第 7 项所述的 Paddle，不会出售或交给其他第三方。第 3 项所述与 Apple · Google 的通信是应你的请求、使用你自己的账户和密钥进行的。应用安装文件（DMG）从 Cloudflare R2 下载。网站的下载按钮和固定链接会经过一次许可证服务器，卖家只按日期统计下载次数，并在链接带有来源标记（例如 <code>?ref=hn</code>）时按该标记统计下载次数，不记录是谁下载的（如 IP 地址）。该标记不保存在 Cookie 或浏览器存储中，只通过本网站内的链接地址延续。</p>
+      <p>销售者共享个人信息的对象只有第 6 项所述的许可证服务器（Cloudflare）· 密钥发送服务（Resend）· “提问”回答（Anthropic · Cloudflare Turnstile）和第 7 项所述的 Paddle，不会出售或交给其他第三方。第 3 项所述与 Apple · Google 的通信是应你的请求、使用你自己的账户和密钥进行的。第 3 项的库“检查最新版本”和查询从你的 Mac 直接发往各仓库 · 服务，不经过销售者；各服务按其自身政策处理收到的值。应用安装文件（DMG）从 Cloudflare R2 下载。网站的下载按钮和固定链接会经过一次许可证服务器，卖家只按日期统计下载次数，并在链接带有来源标记（例如 <code>?ref=hn</code>）时按该标记统计下载次数，不记录是谁下载的（如 IP 地址）。该标记不保存在 Cookie 或浏览器存储中，只通过本网站内的链接地址延续。</p>
 
       <h2>10. 儿童</h2>
       <p>ShouArchive 是面向软件开发者的工具，不面向儿童。我们不会在知情的情况下收集未满 14 周岁者的个人信息。</p>
@@ -204,7 +207,7 @@
       <li><strong>何时 · 如何</strong> — 在激活 · 许可证验证 · 查看已注册 Mac 列表 · 重新获取密钥 · 更换密钥 · 删除个人信息 · 开始支付（购买 · 续订）· 请求管理付款链接时，以及发送第 6 项所列邮件时，通过网络发送。“提问”会在同意后点击提问框时（真人确认）和发送问题时发送。所有传输均通过 HTTPS 进行。</li>
       <li><strong>保护措施</strong> — Cloudflare 遵守数据处理条款（含 EU 标准合同条款），Resend 在数据处理附录中纳入 EU 标准合同条款并参加欧盟-美国数据隐私框架，Paddle 作为记录商户按其自身的隐私政策处理支付信息。Anthropic 按商业条款和数据处理附录处理，并且不会将通过 API 收到的内容用于模型训练。</li>
       <li><strong>拒绝方式与结果</strong> — 不使用许可证时不会发生跨境传输。此时试用期结束后只有 AI 集成不能使用，描述文件管理 · 产物检查 · 应用构建 · 上传 · 设备安装 · 分发等其他功能可以继续使用。“提问”在不同意时不会发送，也可以通过支持邮件提出同样的咨询。撤回同意（“撤回同意”）后不再发送，已发送的问题由 Anthropic 按上表的期限删除。</li>
-      <li>发往 Apple · Google 的请求会直接进入各公司的服务器（第 3 项）。</li>
+      <li>发往 Apple · Google 的请求以及库的“检查最新版本” · 查询请求会直接进入各服务的服务器（第 3 项）。</li>
       </ul>
 
       <h2>13. 处理依据</h2>
@@ -237,7 +240,7 @@
 
       <h2>16. 变更</h2>
       <p>如果本政策有变更，新版本会连同新的生效日期一起发布在本页面，并在下方说明变更之处。如果应用处理数据的方式确实发生了变化，应用的更新说明中也会予以说明。如需以前的版本，请联系我们，我们会发送给您。</p>
-      <p><strong><span class="placeholder" data-price="legal.privacy_effective">[发布日期]</span>版的变更之处</strong> — 按应用 1.3.3 的免费范围，更新了试用期结束后仍可使用的功能（第 12 项“拒绝方式与结果”）。现在没有密钥时不能使用的只有 AI 集成。</p>
+      <p><strong><span class="placeholder" data-price="legal.privacy_effective">[发布日期]</span>版的变更之处</strong> — 按应用 1.3.3 的免费范围，更新了试用期结束后仍可使用的功能（第 12 项“拒绝方式与结果”）。现在没有密钥时不能使用的只有 AI 集成。另外，写明了应用 1.3.3 的库许可证 · 漏洞 · 最新版本 · 依赖项查询，以及原有的库“检查最新版本”所产生的连接（第 3 · 4 · 9 · 12 项）。</p>
       <p><strong>2026年12月16日版的变更之处</strong> — 新增了处理依据（第 13 项）· 销毁程序与方法（第 14 项）· 安全保障措施（第 15 项）。在跨境传输（第 12 项）中写明了各接收方的联系方式 · 项目 · 保存期限。更正了删除后留下的记录、管理操作记录（1 年）、删除个人信息的申请记录（30 天）的保存说明（第 6 项）。新增了销售者传给 Paddle 的值（第 7 项）、关闭使用统计（第 5 项 · 第 11 项，应用 1.3.2）、咨询邮件的保存期限和权益受侵害时的救济机构（第 17 项）。“提问”在使用前会征求同意（第 6 项 · 第 12 项 · 第 13 项）。</p>
 
       <h2>17. 联系方式</h2>

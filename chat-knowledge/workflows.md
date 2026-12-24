@@ -67,7 +67,7 @@ Schedule, branch new commit and tag triggers run without anyone pressing a butto
 
 ## Messengers: results, approvals, chat commands
 Set up under Tools › CI/CD. "Turn On CI/CD" must be on for messengers to work.
-- Result notices: when a run succeeds, fails, stops, or waits for confirmation you get a Mac notification and optionally a Slack or Discord webhook message or a Telegram bot message. They hold a summary only (workflow, trigger, time, result or the failing node in plain words); no raw logs and no file paths.
+- Result notices: when a run succeeds, fails, stops, or waits for confirmation you get a Mac notification and optionally a Slack or Discord webhook message or a Telegram bot message. They hold a summary only (workflow, trigger, time, result or the failing node in plain words); no raw logs, and file paths on this Mac are removed (if a folder or file name contains a space, the part after the space may remain).
 - Messenger approval: when a run waits for confirmation, Approve and Reject buttons go to Slack, Discord or Telegram, and only a configured approver's first answer counts. The Mac connects outward to the messenger; there is no public server or open port. Slack needs a bot token and an app token (Socket Mode), Discord a bot token, Telegram a bot and chat. Each messenger has a "How to Get These" guide in the app, and the app can find channels and approver ids for you.
 - Chat command: while CI/CD is on, send /shouarchive in Slack or Discord, or /run in Telegram, to get the runnable workflows as buttons. Pressing one runs it on this Mac, the result comes back as a notice, only approvers can use it, and nodes with "Ask before running" still ask.
 - Tokens and webhook addresses are stored in the Mac keychain.

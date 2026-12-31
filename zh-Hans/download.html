@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下载 — ShouArchive</title>
-  <meta name="description" content="ShouArchive 下载。macOS 15 或更高版本 · 以 .dmg 直接发布 · 只有 AI 集成和每天超过 5 次的 CI/CD 自动运行需要许可证，截至 2026年12月31日所有功能免费。">
+  <meta name="description" content="ShouArchive 下载。macOS 15 或更高版本 · 以 .dmg 直接发布 · 只有 AI 集成和每天超过 5 次的 CI/CD 自动运行需要许可证，其他功能免费。">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="下载 — ShouArchive">
-  <meta property="og:description" content="以 .dmg 直接发布 · 截至 2026年12月31日，所有功能免费 · 之后构建 · 签名 · 商店分发仍然免费。">
+  <meta property="og:description" content="以 .dmg 直接发布 · 构建 · 签名 · 商店分发免费。">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="zh_CN">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -45,8 +45,8 @@
     <div class="wrap">
       <h1>下载</h1>
       <p>ShouArchive 在本页以 <code>.dmg</code> 文件提供下载。<span data-if="!commercial.download" hidden>价格已经确定，但尚未推出。</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden>尚未开始销售，现在可以先下载并试用 <span data-price="trial_days">14</span> 天。</span></p>
-      <div class="note" data-if="free_period.until">
-        <p><strong>免费期至 <span data-price="free_period.until">2026年12月31日</span>。</strong>下载后无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">2027年1月1日</span> 起，只有 AI 集成（MCP）和每天超过 5 次的 CI/CD 自动运行需要许可证，工作流、应用构建、上传应用、设备安装、商店分发等其他功能仍然免费（从 ShouArchive 1.3.3 起）。详情见<a href="pricing">价格</a>。</p>
+      <div class="note" data-if="free_period.until" hidden>
+        <p><strong>免费期至 <span data-price="free_period.until">—</span>。</strong>下载后无需许可证即可使用所有功能。自 <span data-price="free_period.paid_from">—</span> 起，只有 AI 集成（MCP）和每天超过 5 次的 CI/CD 自动运行需要许可证，工作流、应用构建、上传应用、设备安装、商店分发等其他功能仍然免费（从 ShouArchive 1.3.3 起）。详情见<a href="pricing">价格</a>。</p>
       </div>
     </div>
   </section>
@@ -57,12 +57,12 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>即将推出</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until" hidden>下载即可免费使用 · AI 集成和无限次 CI/CD 自动运行在试用 <span data-price="trial_days">14</span> 天后需 <span data-price="commercial.price">US$29</span> 许可证</p>
-          <p class="plan-for" data-if="free_period.until">下载后所有功能免费使用至 <span data-price="free_period.until">2026年12月31日</span> · 之后仍免费，仅 AI 集成和无限次 CI/CD 自动运行需 <span data-price="commercial.price">US$29</span> 许可证</p>
+          <p class="plan-for" data-if="!free_period.until">下载即可免费使用 · AI 集成和无限次 CI/CD 自动运行在试用 <span data-price="trial_days">14</span> 天后需 <span data-price="commercial.price">US$29</span> 许可证</p>
+          <p class="plan-for" data-if="free_period.until" hidden>下载后所有功能免费使用至 <span data-price="free_period.until">—</span> · 之后仍免费，仅 AI 集成和无限次 CI/CD 自动运行需 <span data-price="commercial.price">US$29</span> 许可证</p>
           <ul class="plan-feats">
             <li><strong>安装文件</strong> — 在本页面下载 <code>.dmg</code>。<span data-if="!commercial.download" hidden>将在推出时一并上线。</span></li>
-            <li data-if="!free_period.until" hidden><strong>试用</strong> — 下载并运行后，<span data-price="trial_days">14</span> 天试用立即开始，所有功能不受限制，无需付款方式。</li>
-            <li data-if="free_period.until"><strong>免费期</strong> — 至 <span data-price="free_period.until">2026年12月31日</span>，下载并运行后无需许可证即可使用所有功能，无需付款方式。</li>
+            <li data-if="!free_period.until"><strong>试用</strong> — 下载并运行后，<span data-price="trial_days">14</span> 天试用立即开始，所有功能不受限制，无需付款方式。</li>
+            <li data-if="free_period.until" hidden><strong>免费期</strong> — 至 <span data-price="free_period.until">—</span>，下载并运行后无需许可证即可使用所有功能，无需付款方式。</li>
             <li><strong>许可证</strong> — 要使用 AI 集成，或让 CI/CD 每天自动运行超过 5 次，请在「设置 › 许可证」中填入付款后邮件收到的许可证密钥。一个密钥可用于 <span data-price="commercial.devices">2</span> 台 Mac。</li>
             <li><strong>更新</strong> — 在应用中检查并安装新版本，无需许可证。</li>
           </ul>
@@ -71,7 +71,7 @@
             <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 应用。请在 Mac 上打开本页面下载。</p>
             <a class="btn outline" href="pricing" data-live-show>价格 · 购买说明</a>
           </div>
-          <p class="plan-foot" data-if="free_period.until"><strong>免费试用至 <span data-price="free_period.until">2026年12月31日</span></strong></p>
+          <p class="plan-foot" data-if="free_period.until" hidden><strong>免费试用至 <span data-price="free_period.until">—</span></strong></p>
           <p class="plan-foot" data-if="!commercial.download" hidden>目前还没有可下载的文件。推出日期确定后，我们会在这里放上文件。如有疑问，请发送邮件至 <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-DL%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fdownload%20%28W-DL%29">support@shouarchive.beakbig.com</a>。</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout !free_period.until" hidden>尚未开始销售。现在可以先下载试用，开始销售时会在<a href="pricing">价格页面</a>公布。</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout free_period.until" hidden>尚未开始销售。现在是免费期，下载后即可使用所有功能，开始销售时会在<a href="pricing">价格页面</a>公布。</p>
@@ -101,12 +101,12 @@
     <div class="wrap">
       <h2>关于下载的常见问题</h2>
       <div class="faq">
-        <details open data-if="!free_period.until" hidden>
+        <details open data-if="!free_period.until">
           <summary>试用结束后购买，需要重新安装吗？</summary>
           <p>不需要。在试用中的应用里打开「设置 › 许可证」，填入付款后收到的密钥，AI 集成就会立即重新开启，CI/CD 自动运行的每日限制也会解除。设置和记录会原样保留（没有密钥时 AI 集成会锁定，CI/CD 自动运行每天最多 5 次）。</p>
         </details>
 
-        <details open data-if="free_period.until">
+        <details open data-if="free_period.until" hidden>
           <summary>免费期结束后购买，需要重新安装吗？</summary>
           <p>不需要。在正在使用的应用里打开「设置 › 许可证」，填入付款后收到的密钥，AI 集成就会立即重新开启，CI/CD 自动运行的每日限制也会解除。设置和记录会原样保留（没有密钥时 AI 集成会锁定，CI/CD 自动运行每天最多 5 次）。</p>
         </details>
@@ -129,8 +129,8 @@
     <div class="wrap">
       <h2>立即获取</h2>
       <p data-if="!commercial.download" hidden>推出日期确定后，我们会在本页放上文件。价格和试用条件请查看价格页面。</p>
-      <p data-if="commercial.download !free_period.until" hidden>下载后，无需付款方式即可试用 <span data-price="trial_days">14</span> 天。</p>
-      <p data-if="commercial.download free_period.until">下载后，至 <span data-price="free_period.until">2026年12月31日</span> 无需许可证即可免费使用所有功能。</p>
+      <p data-if="commercial.download !free_period.until">下载后，无需付款方式即可试用 <span data-price="trial_days">14</span> 天。</p>
+      <p data-if="commercial.download free_period.until" hidden>下载后，至 <span data-price="free_period.until">—</span> 无需许可证即可免费使用所有功能。</p>
       <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">下载 (.dmg)</a>
       <p class="mac-note" data-if="commercial.download">ShouArchive 是 Mac 应用。请在 Mac 上打开本页面下载。</p>
       <a class="btn" href="pricing" data-live-hide hidden>查看价格</a>

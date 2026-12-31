@@ -329,7 +329,8 @@ Paddle 공식 문서(developer.paddle.com · paddle.com/help · paddle.com/legal
    `paddle.production.early_bird_discount` 에 넣는다(sandbox 할인 `dsc_01m66023cv9wkx0vp4jpgp7pcg` 는 2026-10-30 에 만들어 넣어 둠).
    `early_bird.percent` 가 채워져 있으면 판매가 열리는 순간 가격 · 결제 · 홈에 얼리버드 줄이 보인다.
    **끝나면(2027-01-01)** `early_bird.percent` 를 `null` 로, `free_period.until` · `paid_from` 도 `null` 로 비우고
-   `fill-pricing.py` → 배포. 서버는 마지막 날(`EARLY_BIRD_LAST_DAY`)이 지나면 저절로 할인을 붙이지 않는다.
+   `fill-pricing.py` → 배포. (2027-01-01 에 함: 자동으로 안 바뀌는 곳은 홈 · 다운로드의 meta, 지원 페이지 CI/CD 답,
+   `chat-knowledge/` · `src/prompt.ts` · `tools/chat-eval.json` 이었다.) 서버는 마지막 날(`EARLY_BIRD_LAST_DAY`)이 지나면 저절로 할인을 붙이지 않는다.
 10. [ ] Paddle 라이브 대시보드 › Retain 설정 Step 4 「Check Paddle.js installation」 에 `https://shouarchive.beakbig.com/en/billing` 을 넣고 Check → Step 5 Live. 1번(라이브 client token)이 배포된 뒤에야 통과한다 — 샌드박스 토큰으로는 라이브 Retain 이 설치를 알아보지 못한다. Step 1 – 3(보내는 사람 `support@shouarchive.beakbig.com` 확인)은 2026-10-23 에 끝냈다.
 
 ## 올리기

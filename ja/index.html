@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ShouArchive: iOS · Android アプリのリリースを支える Mac アプリ</title>
-  <meta name="description" content="ビルド · 署名 · ストア申請 · ファイルのアップロードをワークフローでつなぎ、キーはこの Mac のキーチェーンに保管します。macOS 15 以降 · ライセンスが必要なのは AI 連携と 1 日 5 回を超える CI/CD の自動実行だけで、2026年12月31日までは全機能が無料。">
+  <meta name="description" content="ビルド · 署名 · ストア申請 · ファイルのアップロードをワークフローでつなぎ、キーはこの Mac のキーチェーンに保管します。macOS 15 以降 · ライセンスが必要なのは AI 連携と 1 日 5 回を超える CI/CD の自動実行だけで、ほかの機能は無料。">
   <meta name="theme-color" content="#F3EFE6">
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
@@ -52,7 +52,7 @@
       <label class="lang-switch"><span class="visually-hidden">言語</span><select class="lang-select" aria-label="言語"><option value="../">한국어</option><option value="../en/">English</option><option value="../ja/" selected>日本語</option><option value="../zh-Hans/">简体中文</option><option value="../zh-Hant/">繁體中文</option><option value="../es/">Español</option></select></label>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>無料ダウンロード</span><span data-if="free_period.until">無料ダウンロード</span></a>
+      <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until">無料ダウンロード</span><span data-if="free_period.until" hidden>無料ダウンロード</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
@@ -62,11 +62,11 @@
   <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
-        <a class="pill" href="pricing"><span data-if="free_period.until"><span data-price="free_period.until">2026年12月31日</span>まで全機能が無料</span><span data-if="!free_period.until" hidden>ビルド · 署名 · ストア配信は無料</span><span class="muted pill__more">価格を見る</span></a>
+        <a class="pill" href="pricing"><span data-if="free_period.until" hidden><span data-price="free_period.until">—</span>まで全機能が無料</span><span data-if="!free_period.until">ビルド · 署名 · ストア配信は無料</span><span class="muted pill__more">価格を見る</span></a>
         <h1 id="hero-h">iOS · Android アプリのリリースを支える Mac アプリ</h1>
         <p class="hero__lead">ビルド · 署名 · ストア申請 · ファイルのアップロードをワークフローでつなぎ、キーはこの Mac のキーチェーンに保管します。macOS 15 以降で使えます。</p>
         <div class="btn-row">
-          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until" hidden>無料ダウンロード</span><span data-if="free_period.until">無料ダウンロード</span></a>
+          <a class="btn btn--primary mac-only" href="download"><span data-if="!free_period.until">無料ダウンロード</span><span data-if="free_period.until" hidden>無料ダウンロード</span></a>
           <a class="btn btn--secondary" href="#features">ワークフローを見る</a>
         </div>
         <p class="mac-note" data-if="commercial.download">ShouArchive は Mac 用アプリです。Mac でこのページを開いてダウンロードしてください。</p>
@@ -254,7 +254,7 @@
         </div>
         <div class="faq span-6 start-7">
           <div class="faq__item"><h3>どの Mac で使えますか?</h3><p>macOS 15 Sequoia 以降です。Apple Silicon と Intel の両方に対応したユニバーサル アプリです。</p></div>
-          <div class="faq__item"><h3>いくらですか?</h3><p>ライセンスは買い切りで <span data-price="commercial.price">US$29</span>、今後のアップデートも含まれます。AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行に必要で、ほかの機能はライセンスなしで無料です（ShouArchive 1.3.3 から）。<span data-if="free_period.until"> <span data-price="free_period.until">2026年12月31日</span>までは、全機能をライセンスなしで制限なく使えます。</span><span data-if="!free_period.until" hidden> 最初の <span data-price="trial_days">14</span> 日間は、支払い方法なしで全機能を制限なくお試しいただけます。</span><span data-if="early_bird.percent commercial.checkout"> 早期購入 <span data-price="early_bird.percent">30%</span> オフは<span data-price="early_bird.until">2026年12月31日</span>までの初回購入に適用されます。</span></p></div>
+          <div class="faq__item"><h3>いくらですか?</h3><p>ライセンスは買い切りで <span data-price="commercial.price">US$29</span>、今後のアップデートも含まれます。AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行に必要で、ほかの機能はライセンスなしで無料です（ShouArchive 1.3.3 から）。<span data-if="free_period.until" hidden> <span data-price="free_period.until">—</span>までは、全機能をライセンスなしで制限なく使えます。</span><span data-if="!free_period.until"> 最初の <span data-price="trial_days">14</span> 日間は、支払い方法なしで全機能を制限なくお試しいただけます。</span><span data-if="early_bird.percent commercial.checkout" hidden> 早期購入 <span data-price="early_bird.percent">—</span> オフは<span data-price="early_bird.until">2026年12月31日</span>までの初回購入に適用されます。</span></p></div>
           <div class="faq__item"><h3>App Store Connect API キーは必須ですか?</h3><p>いいえ、任意です。プロファイルのダウンロード · 作成、デバイスの登録、ストア配信に必要です。</p></div>
           <div class="faq__item"><h3>キーとトークンはどこに保管しますか?</h3><p>macOS のキーチェーンに保管します。AI ツールはキーの値を読んだり、追加したり、削除したりできず、結果だけを受け取ります。</p></div>
           <div class="faq__item faq__item--desk"><h3>どの言語で使えますか?</h3><p>한국어 · English · 日本語 · 简体中文 · 繁體中文 · Español の 6 言語です。</p></div>
@@ -269,9 +269,9 @@
       <div class="closing__cta close--type span-5">
         <div class="section-head">
           <h2 id="get-h">ShouArchive を無料でダウンロード</h2>
-          <p class="t-small muted">macOS 15 Sequoia 以降 · Apple Silicon · Intel · 6 言語<span data-if="free_period.until"> · <span data-price="free_period.until">2026年12月31日</span>まで全機能が無料</span></p>
+          <p class="t-small muted">macOS 15 Sequoia 以降 · Apple Silicon · Intel · 6 言語<span data-if="free_period.until" hidden> · <span data-price="free_period.until">—</span>まで全機能が無料</span></p>
         </div>
-        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until" hidden>無料ダウンロード</span><span data-if="free_period.until">無料ダウンロード</span></a>
+        <a class="btn btn--primary btn--xl mac-only" href="download"><span data-if="!free_period.until">無料ダウンロード</span><span data-if="free_period.until" hidden>無料ダウンロード</span></a>
         <p class="mac-note" data-if="commercial.download">ShouArchive は Mac 用アプリです。Mac でこのページを開いてダウンロードしてください。</p>
       </div>
       <div class="get-art span-6 start-7"><img class="get-icon" src="../assets/icon-512.webp" alt="ShouArchive のアプリアイコン" width="512" height="512" loading="lazy" decoding="async"></div>

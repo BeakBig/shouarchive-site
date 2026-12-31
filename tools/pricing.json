@@ -24,26 +24,12 @@
   },
   "_free_period": "무료 기간 — 이 날(포함, 이용자 Mac 의 시간대)까지 라이선스 없이 모든 기능이 열린다. 앱에 든 날짜는 2026-12-31 이고, 라이선스 서버의 FREE_PERIOD_LAST_DAY 로 늘릴 수 있다(늘리기만 · 앱 계약 §2.19). until = 마지막 날, paid_from = 라이선스가 필요해지는 날 — 언어별 표시 문자열. 늘리면 서버 값과 함께 둘 다 바꾼다. 기간이 끝나면 null 로 비운다 — data-if=\"free_period.until\" 인 안내(홈 · 가격 · 다운로드 · 약관 4.3 · 지원 FAQ)가 모두 숨겨지고, 그동안 data-if=\"!free_period.until\" 로 숨겨 둔 「14일 체험」 문장(홈 버튼 · 다운로드 · 가격 머리말과 안내)과 무료 기간 문장이 서로 자리를 바꾼다.",
   "free_period": {
-    "until": {
-      "ko": "2026년 12월 31일",
-      "en": "December 31, 2026",
-      "es": "31 de diciembre de 2026",
-      "ja": "2026年12月31日",
-      "zh-Hans": "2026年12月31日",
-      "zh-Hant": "2026年12月31日"
-    },
-    "paid_from": {
-      "ko": "2027년 1월 1일",
-      "en": "January 1, 2027",
-      "es": "1 de enero de 2027",
-      "ja": "2027年1月1日",
-      "zh-Hans": "2027年1月1日",
-      "zh-Hant": "2027年1月1日"
-    }
+    "until": null,
+    "paid_from": null
   },
   "_early_bird": "얼리버드 — 영구 라이선스 구매 할인. percent 가 채워져 있고 판매가 열려 있으면(commercial.checkout) 가격 · 결제 · 홈 페이지의 얼리버드 줄(data-if=\"early_bird.percent commercial.checkout\")이 보인다. price = 할인된 구매 금액(가격 · 결제 페이지에서 원래 금액에 취소선을 긋고 옆에 보인다 — commercial.price 와 percent 로 Paddle 이 계산한 금액, check-site 가 맞는지 본다), until = 마지막 날(언어별 표시), last_day = YYYY-MM-DD(이 날 포함 · 세계 어디서든 끝날 때까지, 다음 날 12:00 UTC). 실제 할인은 라이선스 서버(vars EARLY_BIRD_DISCOUNT_ID · EARLY_BIRD_LAST_DAY)가 결제에 붙인다 — 마지막 날을 서로 같게 둔다. 할인 id 는 paddle 의 sandbox · production 묶음(early_bird_discount)에 있다 — 서버에 닿지 못해 결제 페이지가 직접 Paddle 결제를 열 때(예비 길)만 쓰고, percent 가 비어 있으면 쓰지 않는다. 끝나면 percent 를 null 로 비우고 다시 배포한다(check-site 가 기간이 지났는데 남아 있으면 문제로 잡는다).",
   "early_bird": {
-    "percent": "30%",
+    "percent": null,
     "price": "US$20.30",
     "until": {
       "ko": "2026년 12월 31일",

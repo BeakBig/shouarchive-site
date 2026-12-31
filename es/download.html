@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Descargas — ShouArchive</title>
-  <meta name="description" content="Descargas de ShouArchive. macOS 15 o posterior · distribución directa en .dmg · solo la integración con IA y más de 5 ejecuciones automáticas de CI/CD al día necesitan licencia, y todas las funciones son gratis hasta el 31 de diciembre de 2026.">
+  <meta name="description" content="Descargas de ShouArchive. macOS 15 o posterior · distribución directa en .dmg · solo la integración con IA y más de 5 ejecuciones automáticas de CI/CD al día necesitan licencia; todo lo demás es gratis.">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Descargas — ShouArchive">
-  <meta property="og:description" content="Distribución directa en .dmg · todas las funciones gratis hasta el 31 de diciembre de 2026 · después, compilar, firmar y publicar en tiendas sigue siendo gratis.">
+  <meta property="og:description" content="Distribución directa en .dmg · compilar, firmar y publicar en tiendas es gratis.">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="es_ES">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -45,8 +45,8 @@
     <div class="wrap">
       <h1>Descargas</h1>
       <p>ShouArchive se descarga desde esta página como archivo <code>.dmg</code>.<span data-if="!commercial.download" hidden> El precio ya está fijado, pero todavía no se ha publicado.</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden> Las ventas aún no han empezado; por ahora puedes descargarla y probarla <span data-price="trial_days">14</span> días.</span></p>
-      <div class="note" data-if="free_period.until">
-        <p><strong>Período gratuito hasta el <span data-price="free_period.until">31 de diciembre de 2026</span>.</strong> Descárgala y usa todas las funciones sin licencia. A partir del <span data-price="free_period.paid_from">1 de enero de 2027</span> solo se necesita una licencia para la integración con IA (MCP) y para más de 5 ejecuciones automáticas de CI/CD al día; los flujos de trabajo, la compilación de apps, las subidas, la instalación en dispositivos, la publicación en tiendas y todo lo demás siguen siendo gratuitos (a partir de ShouArchive 1.3.3). Consulta los detalles en <a href="pricing">Precios</a>.</p>
+      <div class="note" data-if="free_period.until" hidden>
+        <p><strong>Período gratuito hasta el <span data-price="free_period.until">—</span>.</strong> Descárgala y usa todas las funciones sin licencia. A partir del <span data-price="free_period.paid_from">—</span> solo se necesita una licencia para la integración con IA (MCP) y para más de 5 ejecuciones automáticas de CI/CD al día; los flujos de trabajo, la compilación de apps, las subidas, la instalación en dispositivos, la publicación en tiendas y todo lo demás siguen siendo gratuitos (a partir de ShouArchive 1.3.3). Consulta los detalles en <a href="pricing">Precios</a>.</p>
       </div>
     </div>
   </section>
@@ -57,12 +57,12 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>Próximamente</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until" hidden>Descárgala gratis · <span data-price="trial_days">14</span> días de prueba y después licencia de <span data-price="commercial.price">US$29</span> para la integración con IA y las ejecuciones automáticas de CI/CD sin límite</p>
-          <p class="plan-for" data-if="free_period.until">Descárgala y usa todo gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span> · después sigue gratis, con licencia de <span data-price="commercial.price">US$29</span> solo para la integración con IA y las ejecuciones automáticas de CI/CD sin límite</p>
+          <p class="plan-for" data-if="!free_period.until">Descárgala gratis · <span data-price="trial_days">14</span> días de prueba y después licencia de <span data-price="commercial.price">US$29</span> para la integración con IA y las ejecuciones automáticas de CI/CD sin límite</p>
+          <p class="plan-for" data-if="free_period.until" hidden>Descárgala y usa todo gratis hasta el <span data-price="free_period.until">—</span> · después sigue gratis, con licencia de <span data-price="commercial.price">US$29</span> solo para la integración con IA y las ejecuciones automáticas de CI/CD sin límite</p>
           <ul class="plan-feats">
             <li><strong>Instalador</strong> — se descarga desde esta página como <code>.dmg</code>.<span data-if="!commercial.download" hidden> Se publicará con el lanzamiento.</span></li>
-            <li data-if="!free_period.until" hidden><strong>Prueba</strong> — al descargarla y abrirla, la prueba de <span data-price="trial_days">14</span> días con todas las funciones y sin límites empieza al momento. No necesitas ningún método de pago.</li>
-            <li data-if="free_period.until"><strong>Período gratuito</strong> — hasta el <span data-price="free_period.until">31 de diciembre de 2026</span>, al descargarla y abrirla usas todas las funciones sin licencia. No necesitas ningún método de pago.</li>
+            <li data-if="!free_period.until"><strong>Prueba</strong> — al descargarla y abrirla, la prueba de <span data-price="trial_days">14</span> días con todas las funciones y sin límites empieza al momento. No necesitas ningún método de pago.</li>
+            <li data-if="free_period.until" hidden><strong>Período gratuito</strong> — hasta el <span data-price="free_period.until">—</span>, al descargarla y abrirla usas todas las funciones sin licencia. No necesitas ningún método de pago.</li>
             <li><strong>Licencia</strong> — para usar la integración con IA o más de 5 ejecuciones automáticas de CI/CD al día, introduce en Ajustes › Licencia la clave que recibes por correo tras pagar. Una clave sirve para <span data-price="commercial.devices">2</span> Mac.</li>
             <li><strong>Actualizaciones</strong> — busca e instala versiones nuevas desde la app. No hace falta licencia.</li>
           </ul>
@@ -71,7 +71,7 @@
             <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
             <a class="btn outline" href="pricing" data-live-show>Precios y compra</a>
           </div>
-          <p class="plan-foot" data-if="free_period.until"><strong>Prueba gratis hasta el <span data-price="free_period.until">31 de diciembre de 2026</span></strong></p>
+          <p class="plan-foot" data-if="free_period.until" hidden><strong>Prueba gratis hasta el <span data-price="free_period.until">—</span></strong></p>
           <p class="plan-foot" data-if="!commercial.download" hidden>Todavía no hay ningún archivo para descargar. Cuando se fije la fecha de lanzamiento, lo publicaremos aquí. Si tienes alguna duda, escríbenos a <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-DL%5D%20Consulta&amp;body=%0A%0A%0A---%0AEnviado%20desde%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fes%2Fdownload%20%28W-DL%29">support@shouarchive.beakbig.com</a>.</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout !free_period.until" hidden>Las ventas aún no han empezado. Por ahora puedes descargarla y probarla; cuando empiecen, lo anunciaremos en la <a href="pricing">página de precios</a>.</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout free_period.until" hidden>Las ventas aún no han empezado. Durante el período gratuito puedes descargarla y usar todas las funciones; cuando empiecen, lo anunciaremos en la <a href="pricing">página de precios</a>.</p>
@@ -101,12 +101,12 @@
     <div class="wrap">
       <h2>Preguntas frecuentes sobre la descarga</h2>
       <div class="faq">
-        <details open data-if="!free_period.until" hidden>
+        <details open data-if="!free_period.until">
           <summary>Si compro cuando termine la prueba, ¿tengo que volver a instalarla?</summary>
           <p>No. Introduce la clave que recibes tras pagar en Ajustes › Licencia de la app que estabas probando y la integración con IA se vuelve a activar al momento y desaparece el límite diario de ejecuciones automáticas de CI/CD. Tus ajustes y tu historial se conservan (sin clave se bloquea la integración con IA y las ejecuciones automáticas de CI/CD se limitan a 5 al día).</p>
         </details>
 
-        <details open data-if="free_period.until">
+        <details open data-if="free_period.until" hidden>
           <summary>Si compro cuando termine el período gratuito, ¿tengo que volver a instalarla?</summary>
           <p>No. Introduce la clave que recibes tras pagar en Ajustes › Licencia de la app que estabas usando y la integración con IA se vuelve a activar al momento y desaparece el límite diario de ejecuciones automáticas de CI/CD. Tus ajustes y tu historial se conservan (sin clave se bloquea la integración con IA y las ejecuciones automáticas de CI/CD se limitan a 5 al día).</p>
         </details>
@@ -129,8 +129,8 @@
     <div class="wrap">
       <h2>Consigue ShouArchive</h2>
       <p data-if="!commercial.download" hidden>Cuando se fije la fecha de lanzamiento, publicaremos el archivo en esta página. El precio y las condiciones de la prueba están en la página de precios.</p>
-      <p data-if="commercial.download !free_period.until" hidden>Descárgala y pruébala <span data-price="trial_days">14</span> días sin ningún método de pago.</p>
-      <p data-if="commercial.download free_period.until">Descárgala y usa todas las funciones gratis, sin licencia, hasta el <span data-price="free_period.until">31 de diciembre de 2026</span>.</p>
+      <p data-if="commercial.download !free_period.until">Descárgala y pruébala <span data-price="trial_days">14</span> días sin ningún método de pago.</p>
+      <p data-if="commercial.download free_period.until" hidden>Descárgala y usa todas las funciones gratis, sin licencia, hasta el <span data-price="free_period.until">—</span>.</p>
       <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">Descarga (.dmg)</a>
       <p class="mac-note" data-if="commercial.download">ShouArchive es una app para Mac. Abre esta página en tu Mac para descargarla.</p>
       <a class="btn" href="pricing" data-live-hide hidden>Ver precios</a>

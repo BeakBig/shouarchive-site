@@ -41,9 +41,12 @@
       "lang": "en",
       "question": "Is there a free period?",
       "must_include": [
-        "December 31, 2026"
+        "14"
       ],
-      "expected": "Every feature free without a license until December 31, 2026; from January 1, 2027 only AI integration (MCP) and more than 5 automatic CI/CD runs a day need a license; builds, workflows and everything else stay free."
+      "expected": "The free period is over. Every feature can be tried for 14 days; after that only AI integration (MCP) and more than 5 automatic CI/CD runs a day need a license; builds, workflows and everything else stay free.",
+      "must_not_include": [
+        "December 31, 2026"
+      ]
     },
     {
       "id": "build-free",
@@ -78,9 +81,13 @@
       "lang": "en",
       "question": "Is there an early bird discount?",
       "must_include": [
-        "30%"
+        "US$29"
       ],
-      "expected": "30% off the first purchase until December 31, 2026 (if still in the docs)."
+      "expected": "No early bird discount now; the license is a one-time US$29.",
+      "must_not_include": [
+        "30%",
+        "20.30"
+      ]
     },
     {
       "id": "monthly",

@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Download — ShouArchive</title>
-  <meta name="description" content="Download ShouArchive. macOS 15 or later · distributed directly as a .dmg · only AI integration and more than 5 automatic CI/CD runs a day need a license, and every feature is free through December 31, 2026.">
+  <meta name="description" content="Download ShouArchive. macOS 15 or later · distributed directly as a .dmg · only AI integration and more than 5 automatic CI/CD runs a day need a license; everything else is free.">
   <meta name="theme-color" content="#1B1B3A">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Download — ShouArchive">
-  <meta property="og:description" content="Distributed directly as a .dmg · every feature free through December 31, 2026 · after that, building, signing and store publishing stay free.">
+  <meta property="og:description" content="Distributed directly as a .dmg · building, signing and store publishing are free.">
   <meta property="og:image" content="https://shouarchive.beakbig.com/assets/icon.png">
   <meta property="og:locale" content="en_US">
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icon-64.png">
@@ -45,8 +45,8 @@
     <div class="wrap">
       <h1>Download</h1>
       <p>ShouArchive is downloaded from this page as a <code>.dmg</code> file.<span data-if="!commercial.download" hidden> The price is set; it has not been released yet.</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden> Sales have not started yet; for now you can download it and try it for <span data-price="trial_days">14</span> days.</span></p>
-      <div class="note" data-if="free_period.until">
-        <p><strong>Free period through <span data-price="free_period.until">December 31, 2026</span>.</strong> Download it and use every feature without a license. From <span data-price="free_period.paid_from">January 1, 2027</span>, a license is needed only for AI integration (MCP) and for more than 5 automatic CI/CD runs a day; workflows, app builds, uploading, device install, store release and everything else stay free (from ShouArchive 1.3.3) — see <a href="pricing">Pricing</a> for details.</p>
+      <div class="note" data-if="free_period.until" hidden>
+        <p><strong>Free period through <span data-price="free_period.until">—</span>.</strong> Download it and use every feature without a license. From <span data-price="free_period.paid_from">—</span>, a license is needed only for AI integration (MCP) and for more than 5 automatic CI/CD runs a day; workflows, app builds, uploading, device install, store release and everything else stay free (from ShouArchive 1.3.3) — see <a href="pricing">Pricing</a> for details.</p>
       </div>
     </div>
   </section>
@@ -57,12 +57,12 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>Coming soon</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until" hidden>Download it free · <span data-price="trial_days">14</span>-day trial, then a <span data-price="commercial.price">US$29</span> license for AI integration and unlimited automatic CI/CD runs</p>
-          <p class="plan-for" data-if="free_period.until">Download it and use every feature free through <span data-price="free_period.until">December 31, 2026</span> · still free after that, with a <span data-price="commercial.price">US$29</span> license only for AI integration and unlimited automatic CI/CD runs</p>
+          <p class="plan-for" data-if="!free_period.until">Download it free · <span data-price="trial_days">14</span>-day trial, then a <span data-price="commercial.price">US$29</span> license for AI integration and unlimited automatic CI/CD runs</p>
+          <p class="plan-for" data-if="free_period.until" hidden>Download it and use every feature free through <span data-price="free_period.until">—</span> · still free after that, with a <span data-price="commercial.price">US$29</span> license only for AI integration and unlimited automatic CI/CD runs</p>
           <ul class="plan-feats">
             <li><strong>Installer</strong> — download it from this page as a <code>.dmg</code>.<span data-if="!commercial.download" hidden> It goes up at release.</span></li>
-            <li data-if="!free_period.until" hidden><strong>Trial</strong> — a <span data-price="trial_days">14</span>-day trial of every feature, without limits, starts as soon as you download and open the app. No payment method needed.</li>
-            <li data-if="free_period.until"><strong>Free period</strong> — through <span data-price="free_period.until">December 31, 2026</span>, download and open the app to use every feature without a license. No payment method needed.</li>
+            <li data-if="!free_period.until"><strong>Trial</strong> — a <span data-price="trial_days">14</span>-day trial of every feature, without limits, starts as soon as you download and open the app. No payment method needed.</li>
+            <li data-if="free_period.until" hidden><strong>Free period</strong> — through <span data-price="free_period.until">—</span>, download and open the app to use every feature without a license. No payment method needed.</li>
             <li><strong>License</strong> — to use AI integration or more than 5 automatic CI/CD runs a day, enter the license key emailed to you after payment in Settings › License. One key works on <span data-price="commercial.devices">2</span> Macs.</li>
             <li><strong>Updates</strong> — check for and install new versions inside the app. No license needed.</li>
           </ul>
@@ -71,7 +71,7 @@
             <p class="mac-note" data-if="commercial.download">ShouArchive is a Mac app. Open this page on your Mac to download it.</p>
             <a class="btn outline" href="pricing" data-live-show>Pricing and purchase</a>
           </div>
-          <p class="plan-foot" data-if="free_period.until"><strong>Free to try through <span data-price="free_period.until">December 31, 2026</span></strong></p>
+          <p class="plan-foot" data-if="free_period.until" hidden><strong>Free to try through <span data-price="free_period.until">—</span></strong></p>
           <p class="plan-foot" data-if="!commercial.download" hidden>There is no file to download yet. The file will be posted here once the release date is set. Send any questions to <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-DL%5D%20Support%20request&amp;body=%0A%0A%0A---%0ASent%20from%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fen%2Fdownload%20%28W-DL%29">support@shouarchive.beakbig.com</a>.</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout !free_period.until" hidden>Sales have not started yet. For now you can download it and try it; when sales start, we will announce it on the <a href="pricing">Pricing page</a>.</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout free_period.until" hidden>Sales have not started yet. During the free period you can download it and use every feature; when sales start, we will announce it on the <a href="pricing">Pricing page</a>.</p>
@@ -101,12 +101,12 @@
     <div class="wrap">
       <h2>Download FAQ</h2>
       <div class="faq">
-        <details open data-if="!free_period.until" hidden>
+        <details open data-if="!free_period.until">
           <summary>If I buy after the trial ends, do I need to reinstall?</summary>
           <p>No. Enter the key you receive after payment in Settings › License of the app you were trying, and AI integration opens up again right away and the daily limit on automatic CI/CD runs is lifted. Your settings and history stay as they were (without a key, AI integration is locked and automatic CI/CD runs are limited to 5 a day).</p>
         </details>
 
-        <details open data-if="free_period.until">
+        <details open data-if="free_period.until" hidden>
           <summary>If I buy after the free period ends, do I need to reinstall?</summary>
           <p>No. Enter the key you receive after payment in Settings › License of the app you have been using, and AI integration opens up again right away and the daily limit on automatic CI/CD runs is lifted. Your settings and history stay as they were (without a key, AI integration is locked and automatic CI/CD runs are limited to 5 a day).</p>
         </details>
@@ -129,8 +129,8 @@
     <div class="wrap">
       <h2>Get it now</h2>
       <p data-if="!commercial.download" hidden>The file will be posted on this page once the release date is set. The price and trial terms are on the Pricing page.</p>
-      <p data-if="commercial.download !free_period.until" hidden>Download it and try it for <span data-price="trial_days">14</span> days with no payment method.</p>
-      <p data-if="commercial.download free_period.until">Download it and use every feature free, without a license, through <span data-price="free_period.until">December 31, 2026</span>.</p>
+      <p data-if="commercial.download !free_period.until">Download it and try it for <span data-price="trial_days">14</span> days with no payment method.</p>
+      <p data-if="commercial.download free_period.until" hidden>Download it and use every feature free, without a license, through <span data-price="free_period.until">—</span>.</p>
       <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">Download (.dmg)</a>
       <p class="mac-note" data-if="commercial.download">ShouArchive is a Mac app. Open this page on your Mac to download it.</p>
       <a class="btn" href="pricing" data-live-hide hidden>See pricing</a>

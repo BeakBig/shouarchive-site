@@ -44,9 +44,9 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>価格</h1>
-      <p>ShouArchive は、このサイトからダウンロードして使うアプリです。ShouArchive 1.3.3 からは、ライセンスが必要なのは AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行だけで、ほかの機能はライセンスなしで期間の制限なく無料です。<span data-if="!free_period.until" hidden>まず <span data-price="trial_days">14</span> 日間、支払い方法の登録なしで全機能を試し、気に入ったらライセンスをご購入ください。</span>ご本人の Apple・Google の開発者アカウントと証明書で、自分で作ったアプリをビルド・署名・配布する開発者ツールです。</p>
-      <div class="note" data-if="free_period.until">
-        <p><strong><span data-price="free_period.until">2026年12月31日</span>までは無料期間です。</strong>全機能をライセンスなしで制限なく使えます。<span data-price="free_period.paid_from">2027年1月1日</span>からは下の料金が適用され、ライセンスが必要なのは AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行だけです（ShouArchive 1.3.3 から — それより前のバージョンはロックされる機能が多いため、アップデートしてください）。無料期間の最後の <span data-price="trial_days">14</span> 日以内に初めて起動した場合は、初回起動から <span data-price="trial_days">14</span> 日まで体験期間が続きます。プロファイル管理・ビルド成果物検査・API キー管理・履歴・ワークフロー・アプリビルド・ジョブキュー・ライブラリ・IPA 整理・Mac アプリの直接配布・アプリのアップロード・端末へのインストール・再署名・OTA 配布・ストア配信は引き続き無料です。</p>
+      <p>ShouArchive は、このサイトからダウンロードして使うアプリです。ShouArchive 1.3.3 からは、ライセンスが必要なのは AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行だけで、ほかの機能はライセンスなしで期間の制限なく無料です。1.3.2 以前のバージョンではロックされる機能が多いため、アップデートしてください。<span data-if="!free_period.until">まず <span data-price="trial_days">14</span> 日間、支払い方法の登録なしで全機能を試し、気に入ったらライセンスをご購入ください。</span>ご本人の Apple・Google の開発者アカウントと証明書で、自分で作ったアプリをビルド・署名・配布する開発者ツールです。</p>
+      <div class="note" data-if="free_period.until" hidden>
+        <p><strong><span data-price="free_period.until">—</span>までは無料期間です。</strong>全機能をライセンスなしで制限なく使えます。<span data-price="free_period.paid_from">—</span>からは下の料金が適用され、ライセンスが必要なのは AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行だけです（ShouArchive 1.3.3 から — それより前のバージョンはロックされる機能が多いため、アップデートしてください）。無料期間の最後の <span data-price="trial_days">14</span> 日以内に初めて起動した場合は、初回起動から <span data-price="trial_days">14</span> 日まで体験期間が続きます。プロファイル管理・ビルド成果物検査・API キー管理・履歴・ワークフロー・アプリビルド・ジョブキュー・ライブラリ・IPA 整理・Mac アプリの直接配布・アプリのアップロード・端末へのインストール・再署名・OTA 配布・ストア配信は引き続き無料です。</p>
       </div>
     </div>
   </section>
@@ -97,8 +97,8 @@
           <p class="plan-badge soon" data-live-hide hidden>2027年1月1日 販売開始</p>
           <h2>ShouArchive ライセンス</h2>
           <p class="plan-for">AI 連携と CI/CD の自動実行の無制限を Web で一度購入して使い続けたい方</p>
-          <p class="price"><span class="price-was" data-price="commercial.price">US$29</span><span class="price-now" data-if="early_bird.percent commercial.checkout"> <span data-price="early_bird.price">US$20.30</span></span></p>
-          <p class="price-early" data-if="early_bird.percent commercial.checkout"><strong>早期購入 <span data-price="early_bird.percent">30%</span> オフ</strong> — <span data-price="early_bird.until">2026年12月31日</span>までの初回購入に適用</p>
+          <p class="price"><span class="price-was" data-price="commercial.price">US$29</span><span class="price-now" data-if="early_bird.percent commercial.checkout" hidden> <span data-price="early_bird.price">US$20.30</span></span></p>
+          <p class="price-early" data-if="early_bird.percent commercial.checkout" hidden><strong>早期購入 <span data-price="early_bird.percent">—</span> オフ</strong> — <span data-price="early_bird.until">2026年12月31日</span>までの初回購入に適用</p>
           <p class="price-note">買い切り · Mac <span data-price="commercial.devices">2</span> 台 · 今後のアップデート付き（税別）<br>更新料金も、自動で決済されるものもありません。</p>
           <ul class="plan-feats">
             <li><strong>AI 連携（MCP）</strong> — Claude Code · Cursor · Codex など MCP に対応した AI ツールから ShouArchive を使えます</li>
@@ -108,7 +108,7 @@
           <div class="plan-actions">
             <a class="btn" data-src="commercial.checkout" href="https://shouarchive.beakbig.com/checkout">購入する</a>
           </div>
-          <p class="plan-foot" data-live-hide hidden>購入は 2027 年 1 月 1 日から可能です。<span data-if="commercial.download !free_period.until" hidden>今すぐ<a href="download">ダウンロードページ</a>から入手して、<span data-price="trial_days">14</span> 日間お試しいただけます。</span><span data-if="commercial.download free_period.until">今すぐ<a href="download">ダウンロードページ</a>から入手して、<span data-price="free_period.until">2026年12月31日</span>まで全機能を無料でお使いいただけます。</span>ご不明な点は <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRICE%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%0A%0A%0A---%0A%E9%80%81%E4%BF%A1%E5%85%83%E3%83%9A%E3%83%BC%E3%82%B8%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fja%2Fpricing%20%28W-PRICE%29">support@shouarchive.beakbig.com</a> までお問い合わせください。</p>
+          <p class="plan-foot" data-live-hide hidden>購入は 2027 年 1 月 1 日から可能です。<span data-if="commercial.download !free_period.until">今すぐ<a href="download">ダウンロードページ</a>から入手して、<span data-price="trial_days">14</span> 日間お試しいただけます。</span><span data-if="commercial.download free_period.until" hidden>今すぐ<a href="download">ダウンロードページ</a>から入手して、<span data-price="free_period.until">—</span>まで全機能を無料でお使いいただけます。</span>ご不明な点は <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRICE%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%0A%0A%0A---%0A%E9%80%81%E4%BF%A1%E5%85%83%E3%83%9A%E3%83%BC%E3%82%B8%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fja%2Fpricing%20%28W-PRICE%29">support@shouarchive.beakbig.com</a> までお問い合わせください。</p>
           <p class="plan-foot" data-live-show>決済は <strong>Paddle</strong> が販売代理店として処理します。返金については<a href="refund">返金ポリシー</a>に記載しています。</p>
         </article>
       </div>
@@ -183,7 +183,7 @@
       <h2>今すぐ始める</h2>
       <p data-if="!commercial.download !commercial.checkout" hidden>発売後はこのページからダウンロードし、<span data-price="trial_days">14</span> 日間の体験版で試してからご購入いただけます。発売のお知らせをご希望の方は <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRICE%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%0A%0A%0A---%0A%E9%80%81%E4%BF%A1%E5%85%83%E3%83%9A%E3%83%BC%E3%82%B8%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fja%2Fpricing%20%28W-PRICE%29">support@shouarchive.beakbig.com</a> までご連絡ください。</p>
       <p data-if="commercial.download !commercial.checkout !free_period.until" hidden>今すぐダウンロードして、<span data-price="trial_days">14</span> 日間、支払い方法の登録なしでお試しいただけます。販売はまだ始まっていません — 始まったら、このページでライセンスを購入できます。</p>
-      <p data-if="commercial.download !commercial.checkout free_period.until" hidden>今すぐダウンロードして、<span data-price="free_period.until">2026年12月31日</span>までライセンスなしで全機能を無料でお使いいただけます。販売はまだ始まっていません — 始まったら、このページでライセンスを購入できます。</p>
+      <p data-if="commercial.download !commercial.checkout free_period.until" hidden>今すぐダウンロードして、<span data-price="free_period.until">—</span>までライセンスなしで全機能を無料でお使いいただけます。販売はまだ始まっていません — 始まったら、このページでライセンスを購入できます。</p>
       <p data-live-show>ダウンロードしてすぐにお使いください。全機能を <span data-price="trial_days">14</span> 日間、支払い方法の登録なしでお試しいただけます。気に入ったら<a href="pricing">ライセンス</a>を購入し、キーを入力するだけです。</p>
       <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">ダウンロード（.dmg）</a>
       <p class="mac-note" data-if="commercial.download">ShouArchive は Mac 用アプリです。Mac でこのページを開いてダウンロードしてください。</p>

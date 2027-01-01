@@ -1625,6 +1625,41 @@
       }
     },
     {
+      "id": "shouarchive-1.3.5",
+      "platforms": [
+        "shouarchive"
+      ],
+      "category": "update",
+      "version": "1.3.5",
+      "published": "2027-01-02",
+      "deadline": null,
+      "source": "ShouArchive",
+      "url": "https://shouarchive.beakbig.com/en/changelog#v1-3-5",
+      "urls": {
+        "ko": "https://shouarchive.beakbig.com/changelog#v1-3-5",
+        "ja": "https://shouarchive.beakbig.com/ja/changelog#v1-3-5",
+        "zh-Hans": "https://shouarchive.beakbig.com/zh-Hans/changelog#v1-3-5",
+        "zh-Hant": "https://shouarchive.beakbig.com/zh-Hant/changelog#v1-3-5",
+        "es": "https://shouarchive.beakbig.com/es/changelog#v1-3-5"
+      },
+      "title": {
+        "ko": "ShouArchive 1.3.5",
+        "en": "ShouArchive 1.3.5",
+        "ja": "ShouArchive 1.3.5",
+        "zh-Hans": "ShouArchive 1.3.5",
+        "zh-Hant": "ShouArchive 1.3.5",
+        "es": "ShouArchive 1.3.5"
+      },
+      "summary": {
+        "ko": "- App Store 분석 — 스토어 배포 › 분석에서 다운로드 · 매출 · 구독 숫자를 기간별로 봅니다. Apple 에 보고서를 한 번 신청해야 하고(Admin 역할의 API 키 필요), 첫 보고서는 보통 1~2일 뒤에 옵니다\n- AI 연동 — 연결한 AI 도구가 이 Mac 에 모아 둔 App Store 분석 숫자를 읽을 수 있습니다\n- 체험 없앰 — 새로 설치한 Mac 은 체험 기간 없이 처음부터 무료로 씁니다. 라이선스가 필요한 것은 전과 같이 AI 연동과 하루 5번이 넘는 CI/CD 자동 실행뿐입니다. 1.3.4 까지 이미 시작한 14일은 남은 날까지 그대로 이어집니다\n- 구매 안내 — 구매 안내 띠는 그날 무료 자동 실행 5번을 다 썼을 때만 뜹니다\n- 이용약관 · 환불 정책 · 개인정보 처리방침 — 위 내용에 맞춰 고쳤습니다(시행일 2027년 1월 2일)",
+        "en": "- App Store analytics — Store Release › Analysis shows downloads, sales and subscriptions by period. You request the reports from Apple once (an API key with the Admin role is needed), and the first reports usually arrive 1–2 days later\n- AI integration — AI tools you connect can read the App Store analytics collected on this Mac\n- No more trial — A newly installed Mac uses the app free from the start, with no trial period. As before, only AI integration and more than 5 automatic CI/CD runs a day need a license. A 14-day period already started on 1.3.4 or earlier carries on until it ends\n- Purchase notice — The purchase strip appears only when that day’s 5 free automatic runs are used up\n- Terms, Refund Policy and Privacy Policy — Updated to match (effective January 2, 2027)",
+        "ja": "- App Store 分析 — ストア配信 › 分析で、ダウンロード・売上・購読の数字を期間別に確認できます。Apple へのレポート申請が一度必要で（Admin ロールの API キーが必要）、最初のレポートは通常 1〜2 日後に届きます\n- AI 連携 — 接続した AI ツールが、この Mac に集めた App Store 分析の数字を読めます\n- 体験版を廃止 — 新しくインストールした Mac は、体験期間なしで最初から無料で使えます。ライセンスが必要なのは、これまでどおり AI 連携と 1 日 5 回を超える CI/CD の自動実行だけです。1.3.4 以前ですでに始まった 14 日間は、残りの日数までそのまま続きます\n- 購入案内 — 購入案内の帯は、その日の無料の自動実行 5 回を使い切ったときだけ表示されます\n- 利用規約・返金ポリシー・プライバシーポリシー — 上記に合わせて改めました（施行日 2027 年 1 月 2 日）",
+        "zh-Hans": "- App Store 分析 — 在“商店发布 › 分析”中按时间段查看下载、销售额和订阅数据。需要先向 Apple 申请一次报告（需要 Admin 角色的 API 密钥），首批报告通常在 1–2 天后送达\n- AI 集成 — 已连接的 AI 工具可以读取这台 Mac 上收集的 App Store 分析数据\n- 取消试用 — 新安装的 Mac 没有试用期，从一开始就免费使用。需要许可证的仍然只有 AI 集成和每天超过 5 次的 CI/CD 自动运行。在 1.3.4 或更早版本中已开始的 14 天会继续到期满为止\n- 购买提示 — 只有当天的 5 次免费自动运行用完时，才会显示购买提示条\n- 服务条款 · 退款政策 · 隐私政策 — 已按以上内容修改（生效日期 2027年1月2日）",
+        "zh-Hant": "- App Store 分析 — 在「商店發布 › 分析」中依期間查看下載、銷售額與訂閱數字。需要先向 Apple 申請一次報告（需要 Admin 角色的 API 金鑰），首批報告通常在 1–2 天後送達\n- AI 整合 — 已連接的 AI 工具可以讀取這台 Mac 上收集的 App Store 分析數字\n- 取消試用 — 新安裝的 Mac 沒有試用期間，從一開始就免費使用。需要授權的仍然只有 AI 整合和每天超過 5 次的 CI/CD 自動執行。在 1.3.4 或更早版本中已開始的 14 天會繼續到期滿為止\n- 購買提示 — 只有當天的 5 次免費自動執行用完時，才會顯示購買提示列\n- 服務條款 · 退款政策 · 隱私權政策 — 已依以上內容修改（生效日期 2027年1月2日）",
+        "es": "- Análisis de App Store — En Publicación en la tienda › Análisis puedes ver las descargas, las ventas y las suscripciones por periodo. Hay que solicitar los informes a Apple una vez (se necesita una clave de API con el rol Admin) y los primeros suelen llegar 1–2 días después\n- Integración con IA — Las herramientas de IA que conectes pueden leer los datos de análisis de App Store reunidos en este Mac\n- Sin prueba — Un Mac recién instalado usa la app gratis desde el principio, sin periodo de prueba. Como antes, solo necesitan licencia la integración con IA y más de 5 ejecuciones automáticas de CI/CD al día. Los 14 días ya iniciados con la 1.3.4 o una versión anterior continúan hasta que terminen\n- Aviso de compra — La franja de compra aparece solo cuando se agotan las 5 ejecuciones automáticas gratuitas del día\n- Términos, política de reembolso y política de privacidad — Actualizados en consecuencia (en vigor desde el 2 de enero de 2027)"
+      }
+    },
+    {
       "id": "shouarchive-1.3.4",
       "platforms": [
         "shouarchive"

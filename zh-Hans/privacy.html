@@ -44,7 +44,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>隐私政策</h1>
-      <p>ShouArchive (macOS) · 生效日期 <span data-price="legal.privacy_effective">2026年12月25日</span> · 开发者 · 销售者 Beakbig</p>
+      <p>ShouArchive (macOS) · 生效日期 <span data-price="legal.privacy_effective">2027年1月2日</span> · 开发者 · 销售者 Beakbig</p>
     </div>
   </section>
 
@@ -72,6 +72,7 @@
         <thead><tr><th>功能</th><th>连接的地方</th><th>发送的内容</th></tr></thead>
         <tbody>
           <tr><td>描述文件列表 · 下载 · 创建 · 续期，设备列表 · 注册，App Store 商店分发</td><td>Apple App Store Connect API（<code>api.appstoreconnect.apple.com</code>）以及该 API 返回的 Apple 截图上传 · 图片地址</td><td>由应用签名的身份验证令牌，以及你选择或输入的值（描述文件类型 · Bundle ID · 证书 · 设备名称 · UDID · 商店信息 · 截图 · 评论回复 · TestFlight 测试员的邮箱和姓名等）</td></tr>
+          <tr><td>App Store 分析报告（1.3.5 起 · 商店发布 › 分析）</td><td>Apple App Store Connect API（<code>api.appstoreconnect.apple.com</code>）以及该 API 返回的 Apple 报告下载地址</td><td>应用签名的认证令牌，以及应用和报告的标识符。仅在你点击申请时才发送报告申请；打开“分析”画面或点击“获取新报告”时下载。</td></tr>
           <tr><td>Google Play 上传 · 商店分发</td><td>Google Play Developer API（<code>androidpublisher.googleapis.com</code> · <code>oauth2.googleapis.com</code>）以及该 API 返回的商店图片地址（<code>googleusercontent.com</code>）</td><td>用服务账号密钥签名的身份验证请求，以及你选择或输入的 AAB · APK · 商店信息 · 截图 · 评论回复</td></tr>
           <tr><td>构建 · 上传应用 · 公证 · 设备安装</td><td>Apple · Google 的开发工具（<code>xcodebuild</code> · <code>altool</code> · <code>notarytool</code> · <code>gradle</code> 等）所连接的地方</td><td>这些工具按各自的方式通信。上传到 App Store 和公证时，你的应用文件会发送给 Apple。下载依赖项的仓库（Maven 等）也包括在内。工作流的“运行命令”会连接到你所写命令连接的地方</td></tr>
           <tr><td>查看项目仓库的分支 · 新提交 · 标签</td><td>项目中设置的 Git 远程仓库（GitHub 等）</td><td><code>git</code> 使用这台 Mac 的 Git · SSH 设置和登录信息连接，只读取内容。应用不会向仓库推送（push）。开启 CI/CD 且设有新提交 · 标签触发器期间，即使关闭应用也会约每 5 分钟连接一次；其他情况下，在重新读取 origin 分支列表或用 origin 分支构建时连接。按提交（在工作树中）构建带子模块的仓库时，也会获取子模块。</td></tr>
@@ -111,6 +112,7 @@
         <li>产物检查的记录（已检查文件的路径、应用信息、结果、备注）以及构建时读取的 Swift 编译设置仅保存在这台 Mac 上。检查记录可在“检查记录”中清除。</li>
         <li>在作为使用汇总发送之前暂存的值（最近 8 天内按日期记录的已打开界面名称和各功能次数）只保存在这台 Mac 上，已发送日期的值会被删除。</li>
         <li>库的许可证 · 漏洞等查询结果（库的名称 · 版本和结果）只保存在这台 Mac 的 <code>~/Library/Application Support/ShouArchive/library-insight.json</code> 中。不包含应用名称、项目名称和文件路径。</li>
+        <li>从 App Store 分析报告中提取的数据（下载 · 销售额 · 订阅）只保存在这台 Mac 的 <code>~/Library/Application Support/ShouArchive/StoreAnalytics/</code>，不会发送给卖家。</li>
         <li>没有许可证而使用 CI/CD 时统计的每天自动运行次数（日期 · 次数 · 是否已发送上限通知）只保存在这台 Mac 上，不会发送给销售者（自 1.3.3 起）。</li>
       </ul>
 
@@ -214,7 +216,7 @@
       <ul>
       <li><strong>何时 · 如何</strong> — 在激活 · 许可证验证 · 确认负责 CI/CD 的 Mac · 查看已注册 Mac 列表 · 重新获取密钥 · 更换密钥 · 删除个人信息 · 开始支付（购买 · 月度订阅）· 请求管理付款链接时，以及发送第 6 项所列邮件时，通过网络发送。“提问”会在同意后点击提问框时（真人确认）和发送问题时发送。所有传输均通过 HTTPS 进行。</li>
       <li><strong>保护措施</strong> — Cloudflare 遵守数据处理条款（含 EU 标准合同条款），Resend 在数据处理附录中纳入 EU 标准合同条款并参加欧盟-美国数据隐私框架，Paddle 作为记录商户按其自身的隐私政策处理支付信息。Anthropic 按商业条款和数据处理附录处理，并且不会将通过 API 收到的内容用于模型训练。</li>
-      <li><strong>拒绝方式与结果</strong> — 不使用许可证时不会发生跨境传输。此时试用期结束后AI 集成不能使用，CI/CD 自动运行每天最多 5 次，描述文件管理 · 产物检查 · 应用构建 · 上传 · 设备安装 · 分发等其他功能可以继续使用。“提问”在不同意时不会发送，也可以通过支持邮件提出同样的咨询。撤回同意（“撤回同意”）后不再发送，已发送的问题由 Anthropic 按上表的期限删除。</li>
+      <li><strong>拒绝方式与结果</strong> — 不使用许可证时不会发生跨境传输。此时 AI 集成不能使用，CI/CD 自动运行每天最多 5 次，描述文件管理 · 产物检查 · 应用构建 · 上传 · 设备安装 · 分发等其他功能可以继续使用。“提问”在不同意时不会发送，也可以通过支持邮件提出同样的咨询。撤回同意（“撤回同意”）后不再发送，已发送的问题由 Anthropic 按上表的期限删除。</li>
       <li>发往 Apple · Google 的请求，库的“检查最新版本” · 查询请求，以及 Git 仓库 · 消息应用 · 上传到其他位置的请求会直接进入各服务的服务器（第 3 项）。</li>
       </ul>
 
@@ -248,7 +250,8 @@
 
       <h2>16. 变更</h2>
       <p>如果本政策有变更，新版本会连同新的生效日期一起发布在本页面，并在下方说明变更之处。如果应用处理数据的方式确实发生了变化，应用的更新说明中也会予以说明。如需以前的版本，请联系我们，我们会发送给您。</p>
-      <p><strong><span data-price="legal.privacy_effective">2026年12月25日</span>版的变更之处</strong> — 按应用 1.3.3 的免费范围，更新了试用期结束后仍可使用的功能（第 12 项“拒绝方式与结果”）。现在没有密钥时，AI 集成不能使用，CI/CD 自动运行每天最多 5 次。许可证不再有更新续订，因此删去了用于续订的值和邮件（第 3 · 6 · 7 · 11 · 12 项）。另外，写明了应用 1.3.3 的库许可证 · 漏洞 · 最新版本 · 依赖项查询所产生的连接（第 3 · 4 · 9 · 12 项），以及“后台许可证验证”所发送的值（第 5 项）。还写明了应用 1.3.3 中发送到消息应用的 AI 执行请求新增的值和去掉文件路径的范围（第 3 项）、每天自动运行次数只保存在这台 Mac 上（第 4 项），以及“确认负责 CI/CD 的 Mac”的时机（第 5 项）。同时写明了月度订阅费用调整通知邮件（第 6 项）。</p>
+      <p><strong><span data-price="legal.privacy_effective">2027年1月2日</span>版的变更之处</strong> — 应用 1.3.5 取消了首次安装后的期间区分，因此修改了第 12 项“拒绝方式与结果”的表述。卖家收集的个人信息没有变化。另外，写明了应用 1.3.5 的 App Store 分析报告连接及其保存位置（第 3 · 4 项）。</p>
+      <p><strong>2026年12月25日版的变更之处</strong> — 按应用 1.3.3 的免费范围，更新了试用期结束后仍可使用的功能（第 12 项“拒绝方式与结果”）。现在没有密钥时，AI 集成不能使用，CI/CD 自动运行每天最多 5 次。许可证不再有更新续订，因此删去了用于续订的值和邮件（第 3 · 6 · 7 · 11 · 12 项）。另外，写明了应用 1.3.3 的库许可证 · 漏洞 · 最新版本 · 依赖项查询所产生的连接（第 3 · 4 · 9 · 12 项），以及“后台许可证验证”所发送的值（第 5 项）。还写明了应用 1.3.3 中发送到消息应用的 AI 执行请求新增的值和去掉文件路径的范围（第 3 项）、每天自动运行次数只保存在这台 Mac 上（第 4 项），以及“确认负责 CI/CD 的 Mac”的时机（第 5 项）。同时写明了月度订阅费用调整通知邮件（第 6 项）。</p>
       <p><strong>2026年12月25日版的变更之处</strong> — 补写了应用中早已存在、但本政策此前遗漏的行为；应用的行为并未因此次更新而改变。具体是：应用自 1.3.0 起就有的“确认负责 CI/CD 的 Mac”的发送时机 · 发送的值和服务器保存的内容（第 3 · 5 · 12 · 13 项），月度订阅付款日前后各一天内验证许可证的间隔（第 5 项），以及库的“检查最新版本”所产生的连接（第 3 · 9 · 12 项）。同时还补写了用于结果通知 · 批准 · 从聊天运行的消息应用（Slack · Discord · Telegram）、上传到其他位置、查看 Git 仓库、下载 bundletool、公证、发送给商店的值的具体内容（第 2 · 3 · 4 · 9 · 12 项），以及月度订阅的 Mac 台数（第 5 项）。</p>
       <p><strong>2026年12月16日版的变更之处</strong> — 新增了处理依据（第 13 项）· 销毁程序与方法（第 14 项）· 安全保障措施（第 15 项）。在跨境传输（第 12 项）中写明了各接收方的联系方式 · 项目 · 保存期限。更正了删除后留下的记录、管理操作记录（1 年）、删除个人信息的申请记录（30 天）的保存说明（第 6 项）。新增了销售者传给 Paddle 的值（第 7 项）、关闭使用统计（第 5 项 · 第 11 项，应用 1.3.2）、咨询邮件的保存期限和权益受侵害时的救济机构（第 17 项）。“提问”在使用前会征求同意（第 6 项 · 第 12 项 · 第 13 项）。</p>
 
@@ -258,7 +261,7 @@
       <p><strong>通过咨询邮件收到的信息</strong> — 您发送至 support@shouarchive.beakbig.com 的邮件（发件地址 · 主题 · 正文 · 附件）仅用于回复咨询和解决问题，并保存在销售者的邮箱中，回复完毕之日起满 1 年后删除。涉及退款 · 投诉 · 纠纷的邮件依《电子商务法》保存 3 年（第 14 项）。请勿在附件中包含密钥文件（<code>.p8</code>）或敏感信息。</p>
       <p><strong>权益受侵害时的救济</strong> — 因个人信息受侵害需要咨询或解决纠纷时，可向下列机构申请。个人信息纠纷调解委员会（无区号）1833-6972（<a href="https://www.kopico.go.kr" rel="noopener" target="_blank">www.kopico.go.kr</a>）· 个人信息侵害举报中心（无区号）118（<a href="https://privacy.kisa.or.kr" rel="noopener" target="_blank">privacy.kisa.or.kr</a>）· 警察厅（无区号）182（<a href="https://ecrm.police.go.kr" rel="noopener" target="_blank">ecrm.police.go.kr</a>）</p>
 
-      <p class="meta">生效日期：<span data-price="legal.privacy_effective">2026年12月25日</span> · 开发者 · 销售者：Beakbig</p>
+      <p class="meta">生效日期：<span data-price="legal.privacy_effective">2027年1月2日</span> · 开发者 · 销售者：Beakbig</p>
     </div>
   </section>
 </main>
@@ -276,7 +279,7 @@
       <a href="changelog">更新日志</a>
       <span class="footer-langs"><a href="../privacy" lang="ko" hreflang="ko">한국어</a> <a href="../en/privacy" lang="en" hreflang="en">English</a> <a href="../ja/privacy" lang="ja" hreflang="ja">日本語</a> <a href="../zh-Hans/privacy" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a> <a href="../zh-Hant/privacy" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a> <a href="../es/privacy" lang="es" hreflang="es">Español</a></span>
     </nav>
-    <div>© 2026 BeakBig</div>
+    <div>© 2026–2027 BeakBig</div>
     <p class="biz">Beakbig<br>代表：<span data-price="seller.owner">Hyunjin Kang</span><br>营业登记号：<span data-price="seller.reg_no">613-40-01820</span><br><span data-price="seller.address">31 Dongtansunhwan-daero 20-gil, Hwaseong-si, Gyeonggi-do, Republic of Korea</span><br>通信销售业申报：<span data-price="seller.mail_order">免申报</span><br>客服：<span data-price="seller.phone">+82-502-6682-9359</span> · <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E5%92%A8%E8%AF%A2&amp;body=%0A%0A%0A---%0A%E6%9D%A5%E8%87%AA%E9%A1%B5%E9%9D%A2%EF%BC%9A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fzh-Hans%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a></p>
     <p class="biz-links"><a href="terms">服务条款</a> <span aria-hidden="true">|</span> <a href="privacy">隐私政策</a></p>
   </div>

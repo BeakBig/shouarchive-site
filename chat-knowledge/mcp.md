@@ -1,4 +1,4 @@
-<!-- based-on: 1.3.4 -->
+<!-- based-on: 1.3.5 -->
 # AI integration (MCP) — in-app guide
 
 This guide describes screens inside the ShouArchive app. It is not a page on the website, so point to the in-app location, not a link.
@@ -6,7 +6,7 @@ This guide describes screens inside the ShouArchive app. It is not a page on the
 ## What it is
 ShouArchive can act as an MCP server for AI tools that support MCP, such as Claude Code, Claude Desktop, Codex (CLI and app), Cursor, Gemini CLI, VS Code (GitHub Copilot) and Windsurf. Other MCP tools that run a local stdio server can use it too. The AI tool starts ShouArchive itself with the `--mcp` argument; ShouArchive then runs without a window as a local server on the same Mac. No separate server, account or download is needed.
 Through it an AI tool can read and, with approval, change things ShouArchive already manages on that Mac: provisioning profiles and devices, artifact inspection (IPA, APK, AAB), App Store Connect (app info, store text, screenshots, review submission, release, TestFlight, customer reviews), Google Play (listing, images, tracks, reviews), projects, workflows (create, edit, run, stop), build history, dev notes and to-dos, OTA install pages, uploading a file to a configured upload destination, project caches, and messenger setup help.
-It needs a license (from ShouArchive 1.3.3, the only other thing that does is more than 5 automatic CI/CD runs a day): it works with a license, during the 14-day trial, and during any free period.
+It needs a license (from ShouArchive 1.3.3, the only other thing that does is more than 5 automatic CI/CD runs a day): it works with a license (and during a free period, if one is announced). There is no trial from app 1.3.5.
 
 ## Where to find it in the app
 Tools › MCP. The sub-bar at the bottom has two parts: "Run tools · approvals" (switches, connected AI tools, recent action requests, the list of tools and the approval mode of each) and "Connection settings" (how to connect each AI tool).

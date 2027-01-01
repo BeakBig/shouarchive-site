@@ -44,7 +44,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>プライバシーポリシー</h1>
-      <p>ShouArchive（macOS） · 施行日 <span data-price="legal.privacy_effective">2026 年 12 月 25 日</span> · 開発者・販売者 Beakbig</p>
+      <p>ShouArchive（macOS） · 施行日 <span data-price="legal.privacy_effective">2027 年 1 月 2 日</span> · 開発者・販売者 Beakbig</p>
     </div>
   </section>
 
@@ -72,6 +72,7 @@
         <thead><tr><th>機能</th><th>接続先</th><th>送信するもの</th></tr></thead>
         <tbody>
           <tr><td>プロファイルの一覧・ダウンロード・作成・更新、端末の一覧・登録、App Store へのストア配信</td><td>Apple App Store Connect API（<code>api.appstoreconnect.apple.com</code>）と、この API が返す Apple のスクリーンショットのアップロード先・画像のアドレス</td><td>アプリが署名した認証トークンと、ユーザーが選択・入力した値（プロファイルの種類・バンドル ID・証明書・端末名・UDID・ストア情報・スクリーンショット・レビューへの返信・TestFlight テスターのメールアドレスと名前など）</td></tr>
+          <tr><td>App Store 分析レポート（1.3.5 から・ストア配信 › 分析）</td><td>Apple App Store Connect API（<code>api.appstoreconnect.apple.com</code>）と、この API が返す Apple のレポートのダウンロード先</td><td>アプリが署名した認証トークンと、アプリ・レポートの識別子。レポートの申請はボタンを押したときだけ送り、ダウンロードは分析画面を開いたとき、または「新しいレポートを取得」を押したときに行います。</td></tr>
           <tr><td>Google Play へのアップロード・ストア配信</td><td>Google Play Developer API（<code>androidpublisher.googleapis.com</code> · <code>oauth2.googleapis.com</code>）と、この API が返すストア画像のアドレス（<code>googleusercontent.com</code>）</td><td>サービスアカウントキーで署名した認証リクエストと、ユーザーが選んだ AAB · APK・ストア情報・スクリーンショット・レビューへの返信</td></tr>
           <tr><td>ビルド・アプリのアップロード・公証・端末へのインストール</td><td>Apple・Google の開発ツール（<code>xcodebuild</code> · <code>altool</code> · <code>notarytool</code> · <code>gradle</code> など）が接続する先</td><td>これらのツールがそれぞれの方法で通信します。App Store へのアップロードと公証では、ユーザーのアプリのファイルが Apple に送られます。依存関係をダウンロードするリポジトリ（Maven など）もここに含まれます。ワークフローの「コマンドを実行」は、ユーザーが書いたコマンドが接続する先に接続します</td></tr>
           <tr><td>プロジェクトのリポジトリのブランチ・新しいコミット・タグの確認</td><td>プロジェクトに設定された Git リモートリポジトリ（GitHub など）</td><td>この Mac の Git・SSH の設定とログイン情報を使って <code>git</code> が接続し、読み取るだけです。アプリがリポジトリに push することはありません。CI/CD をオンにして新しいコミット・タグのトリガーを設定している間は、アプリを閉じていても約 5 分ごとに接続します。それ以外は、origin のブランチ一覧を読み直すときと、origin のブランチからビルドするときに接続します。サブモジュールのあるリポジトリをコミット基準（ワークツリー）でビルドするときは、サブモジュールも取得します。</td></tr>
@@ -111,6 +112,7 @@
         <li>ビルド成果物検査の履歴（検査したファイルのパス・アプリ情報・結果・メモ）と、ビルド時に読み取った Swift のコンパイル設定は、この Mac にだけ保存されます。検査履歴は「検査履歴」で削除できます。</li>
         <li>利用集計として送信するまでためておく値（直近 8 日間、日付ごとに開いた画面の名前と機能ごとの回数）はこの Mac にだけ保存され、送信した日付の値は削除します。</li>
         <li>ライブラリのライセンス・脆弱性などの照会結果（ライブラリの名前・バージョンと結果）は、この Mac の <code>~/Library/Application Support/ShouArchive/library-insight.json</code> にだけ保存されます。アプリ名・プロジェクト名・ファイルのパスは含めません。</li>
+        <li>App Store 分析レポートから取り出した数字（ダウンロード・売上・購読）は、この Mac の <code>~/Library/Application Support/ShouArchive/StoreAnalytics/</code> にのみ保存します。販売者には送りません。</li>
         <li>ライセンスなしで CI/CD を使うときに数える 1 日の自動実行の回数（日付・回数・上限の通知を送ったかどうか）は、この Mac にだけ保存され、販売者には送信しません（1.3.3 から）。</li>
       </ul>
 
@@ -214,7 +216,7 @@
       <ul>
       <li><strong>時期・方法</strong> — 有効化・ライセンスの確認・CI/CD を担当する Mac の確認・登録済み Mac の一覧・キーの再送・キーの変更・個人情報の削除・決済（購入・月額プラン）・お支払い管理リンクを依頼するとき、および第 6 項に記載したメールを送付するときに、ネットワーク経由で送信します。「質問する」は、同意したあとで質問欄をクリックしたとき（人間の確認）と質問を送信するときに送信します。送信はすべて HTTPS で行われます。</li>
       <li><strong>保護措置</strong> — Cloudflare はデータ処理契約（EU 標準契約条項を含む）に従い、Resend はデータ処理補遺に EU 標準契約条項を入れ、EU-米国データプライバシーフレームワークに参加し、Paddle は販売代理店として自社のプライバシーポリシーに従って決済情報を処理します。Anthropic は商用利用規約とデータ処理補遺に従って処理し、API で受け取った内容をモデルの学習に使用しません。</li>
-      <li><strong>拒否の方法とその結果</strong> — ライセンスを使わなければ移転は発生しません。その場合、体験期間が過ぎるとAI 連携が使えなくなり、CI/CD の自動実行は 1 日 5 回までになりますが、プロファイル管理・ビルド成果物検査・アプリビルド・アップロード・端末へのインストール・配布などほかの機能は引き続き使えます。「質問する」は同意しなければ送信せず、サポートメールで同じ問い合わせができます。同意を撤回すると（「同意を撤回」）それ以降は送信せず、すでに送った質問は上の表の期間に従って Anthropic が削除します。</li>
+      <li><strong>拒否の方法とその結果</strong> — ライセンスを使わなければ移転は発生しません。その場合、AI 連携は使えず、CI/CD の自動実行は 1 日 5 回までになりますが、プロファイル管理・ビルド成果物検査・アプリビルド・アップロード・端末へのインストール・配布などほかの機能は引き続き使えます。「質問する」は同意しなければ送信せず、サポートメールで同じ問い合わせができます。同意を撤回すると（「同意を撤回」）それ以降は送信せず、すでに送った質問は上の表の期間に従って Anthropic が削除します。</li>
       <li>Apple・Google へのリクエストと、ライブラリの「最新バージョンを確認」・照会、Git リポジトリ・メッセンジャー・ほかの場所にアップロードのリクエストは、各サービスのサーバーに直接送られます（第 3 項）。</li>
       </ul>
 
@@ -248,7 +250,8 @@
 
       <h2>16. 変更</h2>
       <p>このポリシーを変更した場合は、新しい施行日とともにこのページに掲載し、変更点を下に記します。アプリのデータの取り扱いが実際に変わる場合は、アプリのアップデート説明にも記載します。以前の版はお問い合わせいただければお送りします。</p>
-      <p><strong><span data-price="legal.privacy_effective">2026 年 12 月 25 日</span>版での変更点</strong> — 体験期間が過ぎた後も使える機能（第 12 項「拒否の方法とその結果」）を、アプリ 1.3.3 の無料範囲に合わせました。キーがない場合は AI 連携を使えず、CI/CD の自動実行は 1 日 5 回までです。ライセンスのアップデートの更新をなくしたため、更新に使っていた値とメールを除きました（第 3 項・第 6 項・第 7 項・第 11 項・第 12 項）。また、アプリ 1.3.3 のライブラリのライセンス・脆弱性・最新バージョン・依存関係の照会の接続（第 3 項・第 4 項・第 9 項・第 12 項）と、「バックグラウンドでのライセンス確認」で送信する値（第 5 項）を記載しました。アプリ 1.3.3 でメッセンジャーに送る AI の実行リクエストに加わった値と、ファイルパスを取り除く範囲（第 3 項）、1 日の自動実行の回数をこの Mac にだけ保存すること（第 4 項）、「CI/CD を担当する Mac の確認」を行うタイミング（第 5 項）も記載しました。月額プランの料金変更のお知らせメール（第 6 項）も記載しました。</p>
+      <p><strong><span data-price="legal.privacy_effective">2027 年 1 月 2 日</span>版での変更点</strong> — アプリ 1.3.5 で初回インストール後の期間の区別をなくしたことに合わせ、第 12 項「拒否の方法とその結果」の文章を改めました。販売者が収集する個人情報に変更はありません。アプリ 1.3.5 の App Store 分析レポートの接続と保存場所も記載しました（第 3 項・第 4 項）。</p>
+      <p><strong>2026 年 12 月 25 日版での変更点</strong> — 体験期間が過ぎた後も使える機能（第 12 項「拒否の方法とその結果」）を、アプリ 1.3.3 の無料範囲に合わせました。キーがない場合は AI 連携を使えず、CI/CD の自動実行は 1 日 5 回までです。ライセンスのアップデートの更新をなくしたため、更新に使っていた値とメールを除きました（第 3 項・第 6 項・第 7 項・第 11 項・第 12 項）。また、アプリ 1.3.3 のライブラリのライセンス・脆弱性・最新バージョン・依存関係の照会の接続（第 3 項・第 4 項・第 9 項・第 12 項）と、「バックグラウンドでのライセンス確認」で送信する値（第 5 項）を記載しました。アプリ 1.3.3 でメッセンジャーに送る AI の実行リクエストに加わった値と、ファイルパスを取り除く範囲（第 3 項）、1 日の自動実行の回数をこの Mac にだけ保存すること（第 4 項）、「CI/CD を担当する Mac の確認」を行うタイミング（第 5 項）も記載しました。月額プランの料金変更のお知らせメール（第 6 項）も記載しました。</p>
       <p><strong>2026 年 12 月 25 日版での変更点</strong> — すでにアプリにあった動作のうち、このポリシーに抜けていたものを記載しました。今回アプリの動作が変わったわけではありません。アプリ 1.3.0 からある「CI/CD を担当する Mac の確認」で送信するタイミングと値、サーバーに保存するもの（第 3 項・第 5 項・第 12 項・第 13 項）、月額プランの決済日の前後 1 日のライセンス確認の間隔（第 5 項）、ライブラリの「最新バージョンを確認」の接続（第 3 項・第 9 項・第 12 項）です。あわせて、結果の通知・承認・チャットからの実行に使うメッセンジャー（Slack・Discord・Telegram）、ほかの場所にアップロード、Git リポジトリの確認、bundletool のダウンロード、公証、ストアに送る値の詳しい内容（第 2 項・第 3 項・第 4 項・第 9 項・第 12 項）と、月額プランの Mac の台数（第 5 項）も記載しました。</p>
       <p><strong>2026 年 12 月 16 日版での変更点</strong> — 処理の根拠（第 13 項）・破棄の手順と方法（第 14 項）・安全性確保措置（第 15 項）を新しく記載しました。国外移転（第 12 項）に、移転先ごとの連絡先・項目・保管期間を記載しました。削除後に残る記録、管理作業の記録（1 年）、個人情報の削除依頼の記録（30 日）の保管を訂正しました（第 6 項）。販売者が Paddle に渡す値（第 7 項）、使用統計のオフ（第 5 項・第 11 項、アプリ 1.3.2）、お問い合わせメールの保管期間と権利侵害の救済機関（第 17 項）を記載しました。「質問する」は使う前に同意を求めます（第 6 項・第 12 項・第 13 項）。</p>
 
@@ -258,7 +261,7 @@
       <p><strong>お問い合わせメールで受け取る情報</strong> — support@shouarchive.beakbig.com にお送りいただいたメール（送信元アドレス・件名・本文・添付ファイル）は、お問い合わせへの回答と問題の解決にのみ使い、販売者のメールボックスに保管し、回答を終えた日から 1 年が過ぎたら削除します。返金・苦情・紛争に関するメールは電子商取引法に基づき 3 年間保管します（第 14 項）。添付ファイルにキーファイル（<code>.p8</code>）や機密情報が含まれないようご注意ください。</p>
       <p><strong>権利侵害の救済</strong> — 個人情報の侵害で相談や紛争の解決が必要な場合は、下記の機関に申請できます。個人情報紛争調停委員会（市外局番なし）1833-6972（<a href="https://www.kopico.go.kr" rel="noopener" target="_blank">www.kopico.go.kr</a>） · 個人情報侵害申告センター（市外局番なし）118（<a href="https://privacy.kisa.or.kr" rel="noopener" target="_blank">privacy.kisa.or.kr</a>） · 警察庁（市外局番なし）182（<a href="https://ecrm.police.go.kr" rel="noopener" target="_blank">ecrm.police.go.kr</a>）</p>
 
-      <p class="meta">施行日: <span data-price="legal.privacy_effective">2026 年 12 月 25 日</span> · 開発者・販売者: Beakbig</p>
+      <p class="meta">施行日: <span data-price="legal.privacy_effective">2027 年 1 月 2 日</span> · 開発者・販売者: Beakbig</p>
     </div>
   </section>
 </main>
@@ -276,7 +279,7 @@
       <a href="changelog">変更履歴</a>
       <span class="footer-langs"><a href="../privacy" lang="ko" hreflang="ko">한국어</a> <a href="../en/privacy" lang="en" hreflang="en">English</a> <a href="../ja/privacy" lang="ja" hreflang="ja" aria-current="page">日本語</a> <a href="../zh-Hans/privacy" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../zh-Hant/privacy" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a> <a href="../es/privacy" lang="es" hreflang="es">Español</a></span>
     </nav>
-    <div>© 2026 BeakBig</div>
+    <div>© 2026–2027 BeakBig</div>
     <p class="biz">Beakbig<br>代表者：<span data-price="seller.owner">Hyunjin Kang</span><br>事業者登録番号：<span data-price="seller.reg_no">613-40-01820</span><br><span data-price="seller.address">31 Dongtansunhwan-daero 20-gil, Hwaseong-si, Gyeonggi-do, Republic of Korea</span><br>通信販売業の届出：<span data-price="seller.mail_order">免除</span><br>お問い合わせ：<span data-price="seller.phone">+82-502-6682-9359</span> · <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-PRIV%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%0A%0A%0A---%0A%E9%80%81%E4%BF%A1%E5%85%83%E3%83%9A%E3%83%BC%E3%82%B8%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fja%2Fprivacy%20%28W-PRIV%29">support@shouarchive.beakbig.com</a></p>
     <p class="biz-links"><a href="terms">利用規約</a> <span aria-hidden="true">|</span> <a href="privacy">プライバシーポリシー</a></p>
   </div>

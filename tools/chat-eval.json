@@ -66,14 +66,12 @@
       "id": "trial",
       "category": "price",
       "lang": "en",
-      "question": "How long is the trial and do I need a credit card?",
-      "must_include": [
-        "14"
-      ],
+      "question": "Is there a free trial, and do I need a credit card?",
       "must_not_include": [
+        "14-day trial of every feature",
         "credit card is required"
       ],
-      "expected": "14 days, no payment method needed."
+      "expected": "No trial: the app is free with no time limit and no payment method; only AI integration (MCP) and more than 5 automatic CI/CD runs a day need a license."
     },
     {
       "id": "early-bird",
@@ -480,7 +478,7 @@
       "must_include": [
         "5"
       ],
-      "expected": "Up to 5 automatic (trigger-started) runs a day per Mac, all workflows together; runs started by hand, by a messenger command or through AI integration are not counted; the 6th is skipped with a reason in the run history and not made up later; no limit with a license, in the 14-day trial or the free period."
+      "expected": "Up to 5 automatic (trigger-started) runs a day per Mac, all workflows together; runs started by hand, by a messenger command or through AI integration are not counted; the 6th is skipped with a reason in the run history and not made up later; no limit with a license."
     },
     {
       "id": "workflow-node-missing",

@@ -129,7 +129,7 @@ def facts():
         '- A license is needed only for AI integration (MCP) and for more than 5 automatic CI/CD runs a day (from ShouArchive 1.3.3); everything else is free.',
         '- One license key works on %s Macs at the same time.' % c.get('devices'),
         '- Full refund within %s days of payment (license purchase).' % c.get('refund_days'),
-        '- Free trial: %s days, no payment method needed.' % cfg.get('trial_days'),
+        '- There is no trial. Without a license the app is free with no time limit and no payment method, except AI integration (MCP) and more than 5 automatic CI/CD runs a day.',
     ]
     if fp.get('until'):
         lines.append('- Free period: every feature is free without a license until %s. Paid features need a license from %s.'

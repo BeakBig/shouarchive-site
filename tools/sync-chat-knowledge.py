@@ -52,6 +52,7 @@ AREAS = [
     ('AgentTestFlight', 'TestFlight builds, test notes, beta review, testers'),
     ('AgentTestFlightGroups', 'TestFlight groups and build expiry'),
     ('AgentOfferCodes', 'App Store subscription offer codes (free coupons)'),
+    ('AgentAnalytics', 'App Store analytics: downloads, sales and subscriptions collected on this Mac'),
     ('AgentLibraries', 'Library lookup: licenses, vulnerabilities, latest versions'),
     ('AgentPlayStore', 'Google Play: checklist, listing, images, contact, data safety, track release'),
     ('AgentPlayStoreMore', 'Google Play: status, reviews, tracks, deleting images'),

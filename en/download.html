@@ -44,7 +44,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>Download</h1>
-      <p>ShouArchive is downloaded from this page as a <code>.dmg</code> file.<span data-if="!commercial.download" hidden> The price is set; it has not been released yet.</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden> Sales have not started yet; for now you can download it and try it for <span data-price="trial_days">14</span> days.</span></p>
+      <p>ShouArchive is downloaded from this page as a <code>.dmg</code> file.<span data-if="!commercial.download" hidden> The price is set; it has not been released yet.</span></p>
       <div class="note" data-if="free_period.until" hidden>
         <p><strong>Free period through <span data-price="free_period.until">—</span>.</strong> Download it and use every feature without a license. From <span data-price="free_period.paid_from">—</span>, a license is needed only for AI integration (MCP) and for more than 5 automatic CI/CD runs a day; workflows, app builds, uploading, device install, store release and everything else stay free (from ShouArchive 1.3.3) — see <a href="pricing">Pricing</a> for details.</p>
       </div>
@@ -57,11 +57,11 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>Coming soon</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until">Download it free · <span data-price="trial_days">14</span>-day trial, then a <span data-price="commercial.price">US$29</span> license for AI integration and unlimited automatic CI/CD runs</p>
+          <p class="plan-for" data-if="!free_period.until">Download it free · a <span data-price="commercial.price">US$29</span> license only for AI integration and unlimited automatic CI/CD runs</p>
           <p class="plan-for" data-if="free_period.until" hidden>Download it and use every feature free through <span data-price="free_period.until">—</span> · still free after that, with a <span data-price="commercial.price">US$29</span> license only for AI integration and unlimited automatic CI/CD runs</p>
           <ul class="plan-feats">
             <li><strong>Installer</strong> — download it from this page as a <code>.dmg</code>.<span data-if="!commercial.download" hidden> It goes up at release.</span></li>
-            <li data-if="!free_period.until"><strong>Trial</strong> — a <span data-price="trial_days">14</span>-day trial of every feature, without limits, starts as soon as you download and open the app. No payment method needed.</li>
+            <li data-if="!free_period.until"><strong>Free</strong> — build, sign, upload and release to the stores with no time limit. No payment method needed.</li>
             <li data-if="free_period.until" hidden><strong>Free period</strong> — through <span data-price="free_period.until">—</span>, download and open the app to use every feature without a license. No payment method needed.</li>
             <li><strong>License</strong> — to use AI integration or more than 5 automatic CI/CD runs a day, enter the license key emailed to you after payment in Settings › License. One key works on <span data-price="commercial.devices">2</span> Macs.</li>
             <li><strong>Updates</strong> — check for and install new versions inside the app. No license needed.</li>
@@ -102,8 +102,8 @@
       <h2>Download FAQ</h2>
       <div class="faq">
         <details open data-if="!free_period.until">
-          <summary>If I buy after the trial ends, do I need to reinstall?</summary>
-          <p>No. Enter the key you receive after payment in Settings › License of the app you were trying, and AI integration opens up again right away and the daily limit on automatic CI/CD runs is lifted. Your settings and history stay as they were (without a key, AI integration is locked and automatic CI/CD runs are limited to 5 a day).</p>
+          <summary>If I buy a license later, do I need to reinstall?</summary>
+          <p>No. Enter the key you receive after payment in Settings › License of the app you already use; AI integration opens right away and the daily limit on automatic CI/CD runs is lifted. Your settings and history stay as they are.</p>
         </details>
 
         <details open data-if="free_period.until" hidden>
@@ -128,8 +128,8 @@
   <section class="cta">
     <div class="wrap">
       <h2>Get it now</h2>
-      <p data-if="!commercial.download" hidden>The file will be posted on this page once the release date is set. The price and trial terms are on the Pricing page.</p>
-      <p data-if="commercial.download !free_period.until">Download it and try it for <span data-price="trial_days">14</span> days with no payment method.</p>
+      <p data-if="!commercial.download" hidden>The file will be posted on this page once the release date is set. The price is on the Pricing page.</p>
+      <p data-if="commercial.download !free_period.until">Download it and start using it, no payment method needed.</p>
       <p data-if="commercial.download free_period.until" hidden>Download it and use every feature free, without a license, through <span data-price="free_period.until">—</span>.</p>
       <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">Download (.dmg)</a>
       <p class="mac-note" data-if="commercial.download">ShouArchive is a Mac app. Open this page on your Mac to download it.</p>
@@ -151,7 +151,7 @@
       <a href="changelog">Changelog</a>
       <span class="footer-langs"><a href="../download" lang="ko" hreflang="ko">한국어</a> <a href="../en/download" lang="en" hreflang="en" aria-current="page">English</a> <a href="../ja/download" lang="ja" hreflang="ja">日本語</a> <a href="../zh-Hans/download" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../zh-Hant/download" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a> <a href="../es/download" lang="es" hreflang="es">Español</a></span>
     </nav>
-    <div>© 2026 BeakBig</div>
+    <div>© 2026–2027 BeakBig</div>
     <p class="biz">Beakbig<br>Representative: <span data-price="seller.owner">Hyunjin Kang</span><br>Business registration no.: <span data-price="seller.reg_no">613-40-01820</span><br><span data-price="seller.address">31 Dongtansunhwan-daero 20-gil, Hwaseong-si, Gyeonggi-do, Republic of Korea</span><br>Mail-order business registration: <span data-price="seller.mail_order">Exempt</span><br>Customer support: <span data-price="seller.phone">+82-502-6682-9359</span> · <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-DL%5D%20Support%20request&amp;body=%0A%0A%0A---%0ASent%20from%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fen%2Fdownload%20%28W-DL%29">support@shouarchive.beakbig.com</a></p>
     <p class="biz-links"><a href="terms">Terms of Service</a> <span aria-hidden="true">|</span> <a href="privacy">Privacy Policy</a></p>
   </div>

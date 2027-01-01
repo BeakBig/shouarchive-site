@@ -44,7 +44,7 @@
   <section class="page-hero">
     <div class="wrap">
       <h1>ダウンロード</h1>
-      <p>ShouArchive はこのページから <code>.dmg</code> ファイルでダウンロードします。<span data-if="!commercial.download" hidden>価格は決まりましたが、まだ発売されていません。</span><span data-if="commercial.download !commercial.checkout !free_period.until" hidden>販売はまだ始まっていませんが、今すぐダウンロードして <span data-price="trial_days">14</span> 日間お試しいただけます。</span></p>
+      <p>ShouArchive はこのページから <code>.dmg</code> ファイルでダウンロードします。<span data-if="!commercial.download" hidden>価格は決まりましたが、まだ発売されていません。</span></p>
       <div class="note" data-if="free_period.until" hidden>
         <p><strong><span data-price="free_period.until">—</span>までは無料期間です。</strong>ダウンロードして、ライセンスなしで全機能をお使いください。<span data-price="free_period.paid_from">—</span>からは、ライセンスが必要なのは AI 連携（MCP）と、1 日 5 回を超える CI/CD の自動実行だけです。ワークフロー・アプリビルド・アップロード・端末へのインストール・ストア配信などほかの機能は引き続き無料です（ShouArchive 1.3.3 から）。詳しくは<a href="pricing">価格</a>をご覧ください。</p>
       </div>
@@ -57,11 +57,11 @@
         <article class="plan coming">
           <p class="plan-badge soon" data-if="!commercial.download" hidden>近日公開</p>
           <h2>ShouArchive for Mac</h2>
-          <p class="plan-for" data-if="!free_period.until">ダウンロードして無料 · AI 連携と CI/CD の自動実行の無制限は、<span data-price="trial_days">14</span> 日間体験のあと <span data-price="commercial.price">US$29</span> のライセンスで</p>
+          <p class="plan-for" data-if="!free_period.until">ダウンロードして無料 · AI 連携と CI/CD の自動実行の無制限だけ <span data-price="commercial.price">US$29</span> のライセンスで</p>
           <p class="plan-for" data-if="free_period.until" hidden>ダウンロードして <span data-price="free_period.until">—</span>まで全機能が無料 · その後も無料、AI 連携と CI/CD の自動実行の無制限だけ <span data-price="commercial.price">US$29</span> のライセンス</p>
           <ul class="plan-feats">
             <li><strong>インストールファイル</strong> — このページから <code>.dmg</code> でダウンロードします。<span data-if="!commercial.download" hidden>発売と同時に公開します。</span></li>
-            <li data-if="!free_period.until"><strong>体験版</strong> — ダウンロードして起動すると、全機能を制限なく使える <span data-price="trial_days">14</span> 日間の体験期間がすぐに始まります。支払い方法は不要です。</li>
+            <li data-if="!free_period.until"><strong>無料</strong> — ビルド・署名・アップロード・ストア配信を期間の制限なく使えます。支払い方法は不要です。</li>
             <li data-if="free_period.until" hidden><strong>無料期間</strong> — <span data-price="free_period.until">—</span>までは、ダウンロードして起動すればライセンスなしで全機能を使えます。支払い方法は不要です。</li>
             <li><strong>ライセンス</strong> — AI 連携を使う場合や、CI/CD の自動実行を 1 日 5 回を超えて使う場合は、決済後にメールで届いたライセンスキーを「設定 › ライセンス」に入力します。キー 1 つで Mac <span data-price="commercial.devices">2</span> 台。</li>
             <li><strong>アップデート</strong> — アプリ内で新しいバージョンを確認してインストールします。ライセンスは不要です。</li>
@@ -73,7 +73,7 @@
           </div>
           <p class="plan-foot" data-if="free_period.until" hidden><strong><span data-price="free_period.until">—</span>まで無料でお試しいただけます</strong></p>
           <p class="plan-foot" data-if="!commercial.download" hidden>まだダウンロードできるファイルはありません。発売日が決まり次第、ここにファイルを公開します。ご不明な点は <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-DL%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%0A%0A%0A---%0A%E9%80%81%E4%BF%A1%E5%85%83%E3%83%9A%E3%83%BC%E3%82%B8%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fja%2Fdownload%20%28W-DL%29">support@shouarchive.beakbig.com</a> までお送りください。</p>
-          <p class="plan-foot" data-if="commercial.download !commercial.checkout !free_period.until" hidden>販売はまだ始まっていません。今はダウンロードして体験版としてお試しいただけます。販売を始めたら<a href="pricing">価格ページ</a>でお知らせします。</p>
+          <p class="plan-foot" data-if="commercial.download !commercial.checkout !free_period.until" hidden>販売はまだ始まっていません。今はダウンロードして無料でお使いいただけます。販売を始めたら<a href="pricing">価格ページ</a>でお知らせします。</p>
           <p class="plan-foot" data-if="commercial.download !commercial.checkout free_period.until" hidden>販売はまだ始まっていません。今は無料期間のため、ダウンロードして全機能をお使いいただけます。販売を始めたら<a href="pricing">価格ページ</a>でお知らせします。</p>
           <p class="plan-foot" data-if="commercial.download">ファイルは公開前に署名と <code>Gatekeeper</code> の確認を済ませています。ファイルを開けない場合は<a href="support">サポート</a>までお知らせください。</p>
           <p class="plan-foot" data-if="commercial.download_sha256">SHA-256: <code><span data-price="commercial.download_sha256">b285c22b733966b1879585fdfc19af4c6e4e734994ac273a4179a955d225f4ad</span></code></p>
@@ -102,8 +102,8 @@
       <h2>ダウンロードに関するよくある質問</h2>
       <div class="faq">
         <details open data-if="!free_period.until">
-          <summary>体験期間が終わってから購入した場合、再インストールが必要ですか？</summary>
-          <p>いいえ。体験中のアプリの「設定 › ライセンス」に、決済後に届いたキーを入力すれば、すぐに AI 連携が再び使えるようになり、CI/CD の自動実行の 1 日の制限もなくなります。設定と履歴はそのまま残ります（キーがない間は AI 連携がロックされ、CI/CD の自動実行は 1 日 5 回までです）。</p>
+          <summary>後からライセンスを購入した場合、再インストールが必要ですか？</summary>
+          <p>いいえ。お使いのアプリの「設定 › ライセンス」に、決済後に届いたキーを入力すれば、すぐに AI 連携が使えるようになり、CI/CD の自動実行の 1 日の制限もなくなります。設定と履歴はそのまま残ります。</p>
         </details>
 
         <details open data-if="free_period.until" hidden>
@@ -128,8 +128,8 @@
   <section class="cta">
     <div class="wrap">
       <h2>今すぐ入手</h2>
-      <p data-if="!commercial.download" hidden>発売日が決まり次第、このページにファイルを公開します。価格と体験版の条件は価格ページに記載しています。</p>
-      <p data-if="commercial.download !free_period.until">ダウンロードして <span data-price="trial_days">14</span> 日間、支払い方法の登録なしでお試しください。</p>
+      <p data-if="!commercial.download" hidden>発売日が決まり次第、このページにファイルを公開します。価格は価格ページに記載しています。</p>
+      <p data-if="commercial.download !free_period.until">ダウンロードして、支払い方法の登録なしですぐにお使いください。</p>
       <p data-if="commercial.download free_period.until" hidden>ダウンロードして、<span data-price="free_period.until">—</span>までライセンスなしで全機能を無料でお使いください。</p>
       <a class="btn mac-only" data-src="commercial.download_link" href="https://license.beakbig.com/download/latest">ダウンロード（.dmg）</a>
       <p class="mac-note" data-if="commercial.download">ShouArchive は Mac 用アプリです。Mac でこのページを開いてダウンロードしてください。</p>
@@ -151,7 +151,7 @@
       <a href="changelog">変更履歴</a>
       <span class="footer-langs"><a href="../download" lang="ko" hreflang="ko">한국어</a> <a href="../en/download" lang="en" hreflang="en">English</a> <a href="../ja/download" lang="ja" hreflang="ja" aria-current="page">日本語</a> <a href="../zh-Hans/download" lang="zh-Hans" hreflang="zh-Hans">简体中文</a> <a href="../zh-Hant/download" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a> <a href="../es/download" lang="es" hreflang="es">Español</a></span>
     </nav>
-    <div>© 2026 BeakBig</div>
+    <div>© 2026–2027 BeakBig</div>
     <p class="biz">Beakbig<br>代表者：<span data-price="seller.owner">Hyunjin Kang</span><br>事業者登録番号：<span data-price="seller.reg_no">613-40-01820</span><br><span data-price="seller.address">31 Dongtansunhwan-daero 20-gil, Hwaseong-si, Gyeonggi-do, Republic of Korea</span><br>通信販売業の届出：<span data-price="seller.mail_order">免除</span><br>お問い合わせ：<span data-price="seller.phone">+82-502-6682-9359</span> · <a href="mailto:support@shouarchive.beakbig.com?subject=%5BShouArchive%5D%5BW-DL%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B&amp;body=%0A%0A%0A---%0A%E9%80%81%E4%BF%A1%E5%85%83%E3%83%9A%E3%83%BC%E3%82%B8%3A%20https%3A%2F%2Fshouarchive.beakbig.com%2Fja%2Fdownload%20%28W-DL%29">support@shouarchive.beakbig.com</a></p>
     <p class="biz-links"><a href="terms">利用規約</a> <span aria-hidden="true">|</span> <a href="privacy">プライバシーポリシー</a></p>
   </div>

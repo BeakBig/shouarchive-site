@@ -1,4 +1,4 @@
-<!-- based-on: 1.3.5 -->
+<!-- based-on: 1.3.6 -->
 # Getting started with ShouArchive — in-app guide (first-run steps)
 
 This guide describes screens inside the ShouArchive app (version 1.3.3 and newer). It is not a page on the website. When a visitor asks where to begin, how to start or what to do first, answer with these steps in this order (see the rule for the numbered answer). Each step says what to do and why, and "Screen:" gives the path of the screen link from the table "Screen links: open a screen in the app" (use the link only where the rules allow it; otherwise say the place in words).

@@ -1,4 +1,4 @@
-<!-- based-on: 1.3.5 -->
+<!-- based-on: 1.3.6 -->
 # AI integration (MCP) — in-app guide
 
 This guide describes screens inside the ShouArchive app. It is not a page on the website, so point to the in-app location, not a link.
